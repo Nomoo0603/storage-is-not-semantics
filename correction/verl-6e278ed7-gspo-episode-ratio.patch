@@ -1,0 +1,273 @@
+diff --git a/verl/trainer/ppo/core_algos.py b/verl/trainer/ppo/core_algos.py
+index 7373009f..28e8d320 100644
+--- a/verl/trainer/ppo/core_algos.py
++++ b/verl/trainer/ppo/core_algos.py
+@@ -1578,12 +1578,24 @@ def compute_policy_loss_gspo(
+     loss_agg_mode: str = "seq-mean-token-mean",
+     config: Optional[ActorConfig] = None,
+     rollout_is_weights: torch.Tensor | None = None,
++    episode_log_ratio: torch.Tensor | None = None,
+ ) -> tuple[torch.Tensor, dict[str, Any]]:
+     """
+     Compute the clipped policy objective and related metrics for GSPO.
+ 
+     See https://arxiv.org/pdf/2507.18071 for more details.
+ 
++    episode_log_ratio (torch.Tensor, optional): shape (batch_size,). The mean log-ratio of the
++        whole episode each row belongs to, from ``compute_episode_log_ratio`` over every row of
++        that episode at the current parameters. If given, it replaces the per-row mean, so an
++        episode stored as several rows (multi-turn steps, compaction segments, chunks) gets one
++        episode-level ratio and clip decision. With ``loss_agg_mode="token-mean"`` the gradient
++        then equals that of the episode stored as one row, up to floating-point rounding of the
++        statistic. Under ``seq-mean-*`` modes each row is still weighted as a sequence, so the
++        gradient still depends on storage; ``ppo_loss`` refuses that combination. Sequence-level
++        rollout IS/RS weights are also computed per row and are not corrected here. If None
++        (default), the ratio is per row, unchanged.
++
+     Args:
+         old_log_prob (torch.Tensor):
+             Log-probabilities of actions under the old policy, shape (batch_size, response_length).
+@@ -1607,8 +1619,11 @@ def compute_policy_loss_gspo(
+     # compute sequence-level importance ratio:
+     # si(θ) = (π_θ(yi|x)/π_θold(yi|x))^(1/|yi|) =
+     # exp [(1/|y_i|) * Σ_t log(π_θ(y_i,t|x,y_i,<t)/π_θold(y_i,t|x,y_i,<t))]
+-    seq_lengths = torch.sum(response_mask, dim=-1).clamp(min=1)
+-    negative_approx_kl_seq = torch.sum(negative_approx_kl * response_mask, dim=-1) / seq_lengths
++    if episode_log_ratio is None:
++        seq_lengths = torch.sum(response_mask, dim=-1).clamp(min=1)
++        negative_approx_kl_seq = torch.sum(negative_approx_kl * response_mask, dim=-1) / seq_lengths
++    else:
++        negative_approx_kl_seq = episode_log_ratio.to(negative_approx_kl.dtype)
+ 
+     # Combined ratio at token level:
+     # s_i,t(θ) = sg[s_i(θ)] · π_θ(y_i,t|x, y_i,<t) / sg[π_θ(y_i,t|x, y_i,<t)]
+@@ -1646,6 +1661,60 @@ def compute_policy_loss_gspo(
+     return pg_loss, pg_metrics
+ 
+ 
++@torch.no_grad()
++def compute_episode_log_ratio(
++    log_prob: torch.Tensor,
++    old_log_prob: torch.Tensor,
++    response_mask: torch.Tensor,
++    episode_index: torch.Tensor,
++    num_episodes: int | None = None,
++    process_group=None,
++    expected_num_rows: torch.Tensor | None = None,
++) -> torch.Tensor:
++    """Episode-level GSPO statistic from per-row sufficient statistics.
++
++    Each row contributes (sum of masked log-ratios, number of masked tokens, 1) to its episode
++    (``episode_index``, shape (batch_size,), int64, ids in [0, num_episodes)). The triples are
++    summed per episode and, if ``process_group`` is given, all-reduced across data-parallel
++    ranks, so rows of one episode may live on different ranks. Returns the detached mean
++    log-ratio of each row's episode, shape (batch_size,), accumulated in float64.
++
++    Requirements (violations raise where they can be detected):
++    - ``log_prob`` must be at the parameters of the current optimizer step for *every* row of
++      the episode: keep an episode's rows in one micro-batch, or run one no-grad forward over
++      the mini-batch first.
++    - With ``process_group``: ``num_episodes`` is required and ``episode_index`` must hold
++      global ids (the same id for the same episode on every rank), and every rank must call
++      this function the same number of times (it is a collective).
++    - ``expected_num_rows`` (shape (batch_size,)): if given, the total number of rows that
++      contributed to each row's episode (over all ranks) must equal it, otherwise ValueError.
++      This detects rows that are missing from this call (split across micro-batches or steps).
++    Masked (e.g. rejection-sampled) tokens are excluded from the statistic.
++    """
++    if process_group is not None and num_episodes is None:
++        raise ValueError("compute_episode_log_ratio: num_episodes (global) is required with process_group")
++    mask = response_mask.to(torch.float64)
++    row_sum = ((log_prob.to(torch.float64) - old_log_prob.to(torch.float64)) * mask).sum(-1)
++    row_n = mask.sum(-1)
++    n_ep = int(num_episodes) if num_episodes is not None else int(episode_index.max().item()) + 1
++    stats = torch.zeros(3, n_ep, dtype=torch.float64, device=log_prob.device)
++    stats[0].index_add_(0, episode_index, row_sum)
++    stats[1].index_add_(0, episode_index, row_n)
++    stats[2].index_add_(0, episode_index, torch.ones_like(row_n))
++    if process_group is not None:
++        torch.distributed.all_reduce(stats, group=process_group)
++    if expected_num_rows is not None:
++        present = stats[2][episode_index]
++        expected = expected_num_rows.to(present)
++        if not torch.equal(present, expected):
++            raise ValueError(
++                "compute_episode_log_ratio: rows of an episode are missing from this call "
++                f"(rows present {present.long().tolist()}, rows expected {expected.long().tolist()})"
++            )
++    ep_mean = stats[0] / stats[1].clamp(min=1)
++    return ep_mean[episode_index].to(log_prob.dtype)
++
++
+ @register_policy_loss("sapo")
+ def compute_policy_loss_sapo(
+     old_log_prob: torch.Tensor,
+diff --git a/verl/trainer/ppo/v1/trainer_base.py b/verl/trainer/ppo/v1/trainer_base.py
+index aadd965d..1c141d1a 100644
+--- a/verl/trainer/ppo/v1/trainer_base.py
++++ b/verl/trainer/ppo/v1/trainer_base.py
+@@ -71,7 +71,11 @@ from verl.trainer.ppo.utils import (
+ )
+ from verl.trainer.ppo.v1 import tq_schema
+ from verl.trainer.ppo.v1.streaming_dataloader import DAPO_FILTERED_REWARD_COUNTS_KEY, resolve_gen_batch_size
+-from verl.trainer.ppo.v1.utils import MetricsAggregator, compute_advantage_for_multi_trajectories
++from verl.trainer.ppo.v1.utils import (
++    MetricsAggregator,
++    compute_advantage_for_multi_trajectories,
++    episode_ids_from_trajectory_keys,
++)
+ from verl.trainer.utils.debug.metrics import calculate_debug_metrics
+ from verl.trainer.utils.skip import SkipManager
+ from verl.utils.dataset.dataloader import (
+@@ -1838,6 +1842,10 @@ class PPOTrainer(ABC):
+             # Engines read the token-mean denominator from loss_mask: keep it in sync with the
+             # RS-filtered response_mask (same sequence offsets).
+             output["loss_mask"] = output["response_mask"]
++        policy_loss_cfg = self.config.actor_rollout_ref.actor.get("policy_loss", {}) or {}
++        if policy_loss_cfg.get("loss_mode", "vanilla") == "gspo" and policy_loss_cfg.get("gspo_ratio_unit", "row") == "episode":
++            # One id per agent-loop session, carried by every row of that session (episode-level GSPO).
++            output["episode_index"], output["episode_num_rows"] = episode_ids_from_trajectory_keys(batch.keys)
+         output = TensorDict(output, batch_size=len(batch))
+ 
+         batch = tq.kv_batch_put(keys=batch.keys, partition_id=batch.partition_id, fields=output)
+diff --git a/verl/trainer/ppo/v1/utils.py b/verl/trainer/ppo/v1/utils.py
+index ac5eae4e..c2587fb0 100644
+--- a/verl/trainer/ppo/v1/utils.py
++++ b/verl/trainer/ppo/v1/utils.py
+@@ -147,6 +147,31 @@ class MetricsAggregator:
+         self.step_count = 0
+ 
+ 
++def episode_ids_from_trajectory_keys(batch_keys: list[str]) -> tuple[torch.Tensor, torch.Tensor]:
++    """Episode ids for gspo_ratio_unit='episode' from TransferQueue trajectory keys.
++
++    Every output of one agent-loop session ({uid}_{session_id}_{index}: one row per turn, per
++    compaction segment, ...) belongs to one episode. Returns episode_index (int64, one id per
++    session, numbered in order of first appearance; global within this batch) and
++    episode_num_rows (int64, the number of rows of the row's session in this batch), one per
++    row in batch_keys order. The loss uses the row count to detect an episode whose rows were
++    split across micro-batches.
++    """
++    sessions = []
++    for key in batch_keys:
++        parsed = tq_schema.parse_trajectory_key(key)
++        assert parsed is not None, f"Unexpected key format: {key}"
++        uid, session_id, _ = parsed
++        sessions.append(tq_schema.session_key(uid, session_id))
++    ids = {k: i for i, k in enumerate(dict.fromkeys(sessions))}
++    counts: dict[str, int] = {}
++    for k in sessions:
++        counts[k] = counts.get(k, 0) + 1
++    episode_index = torch.tensor([ids[k] for k in sessions], dtype=torch.int64)
++    episode_num_rows = torch.tensor([counts[k] for k in sessions], dtype=torch.int64)
++    return episode_index, episode_num_rows
++
++
+ def compute_advantage_for_multi_trajectories(
+     data: DataProto,
+     batch_keys: list[str],
+diff --git a/verl/workers/config/actor.py b/verl/workers/config/actor.py
+index fb20fc40..72a155b5 100644
+--- a/verl/workers/config/actor.py
++++ b/verl/workers/config/actor.py
+@@ -87,6 +87,10 @@ class PolicyLossConfig(BaseConfig):
+         ppo_kl_coef (float): KL divergence penalty coefficient.
+         dro_beta (Optional[float]): Quadratic log-ratio penalty for DRO. Required when loss_mode is 'dro'.
+         rollout_correction (RolloutCorrectionConfig): Configuration for rollout correction.
++        gspo_ratio_unit (str): Unit of the GSPO sequence ratio. 'row' (default) computes one ratio per
++            stored row. 'episode' computes one ratio per episode from every row of that episode (the
++            rows must be co-located in one micro-batch and carry ``episode_index`` and
++            ``episode_num_rows``). Only read when loss_mode is 'gspo'.
+     """
+ 
+     loss_mode: str = "vanilla"
+@@ -97,6 +101,7 @@ class PolicyLossConfig(BaseConfig):
+     ppo_kl_coef: float = 0.1
+     dro_beta: Optional[float] = None
+     rollout_correction: RolloutCorrectionConfig = field(default_factory=RolloutCorrectionConfig)
++    gspo_ratio_unit: str = "row"
+ 
+ 
+ @dataclass
+diff --git a/verl/workers/utils/losses.py b/verl/workers/utils/losses.py
+index 64b7d3fa..0ac6e78c 100644
+--- a/verl/workers/utils/losses.py
++++ b/verl/workers/utils/losses.py
+@@ -16,7 +16,13 @@
+ import torch
+ from tensordict import TensorDict
+ 
+-from verl.trainer.ppo.core_algos import agg_loss, compute_value_loss, get_policy_loss_fn, kl_penalty
++from verl.trainer.ppo.core_algos import (
++    agg_loss,
++    compute_episode_log_ratio,
++    compute_value_loss,
++    get_policy_loss_fn,
++    kl_penalty,
++)
+ from verl.utils.dataset.dataset_utils import DatasetPadMode
+ from verl.utils.logger.metric import AggregationType, Metric
+ from verl.utils.tensor import tensordict_utils as tu
+@@ -54,6 +60,29 @@ def sft_loss(config: ActorConfig, model_output, data: TensorDict, dp_group=None)
+     return loss, {}
+ 
+ 
++def _colocated_episode_log_ratio(log_prob, old_log_prob, response_mask, episode_fields):
++    """Episode-mean log-ratio for every row of this micro-batch (GSPO with gspo_ratio_unit='episode').
++
++    Exact only if every row of each episode is in this micro-batch (co-location): the statistic must be
++    taken at the current parameters, which is the case for all rows of one micro-batch. Raises instead of
++    silently falling back to per-row ratios when an episode's rows are split across micro-batches.
++    """
++    if episode_fields is None:
++        raise ValueError("gspo_ratio_unit='episode' needs per-row 'episode_index' and 'episode_num_rows' in the batch")
++    episode_index, episode_num_rows = (torch.as_tensor(x).reshape(-1).long() for x in episode_fields)
++    uniq, inv = torch.unique(episode_index, return_inverse=True)
++    try:
++        return compute_episode_log_ratio(
++            log_prob.detach(), old_log_prob, response_mask, inv.to(log_prob.device), num_episodes=len(uniq),
++            expected_num_rows=episode_num_rows.to(log_prob.device),
++        )
++    except ValueError as e:
++        raise ValueError(
++            f"gspo_ratio_unit='episode': rows of an episode are split across micro-batches ({e}); "
++            "co-locate each episode's rows in one micro-batch"
++        ) from None
++
++
+ def ppo_loss(config: ActorConfig, model_output, data: TensorDict, dp_group=None):
+     """Computes ppo loss from model output (log_prob, entropy, values, etc. ) and old_log_probs from data."""
+     log_prob = no_padding_2_padding(model_output["log_probs"], data)
+@@ -94,6 +123,11 @@ def ppo_loss(config: ActorConfig, model_output, data: TensorDict, dp_group=None)
+ 
+     metrics = {}
+ 
++    # opt-in episode-level GSPO ratio: per-row episode ids, read before the field selection below
++    episode_fields = None
++    if "episode_index" in data.keys():
++        episode_fields = (data["episode_index"], data["episode_num_rows"])
++
+     # select fields and convert to padded tensor
+     fields = ["response_mask", "old_log_probs", "advantages"]
+     if "rollout_is_weights" in data:
+@@ -114,6 +148,20 @@ def ppo_loss(config: ActorConfig, model_output, data: TensorDict, dp_group=None)
+ 
+     policy_loss_fn = get_policy_loss_fn(loss_mode)
+     policy_loss_kwargs = {"sc_correction": sc_outputs["sc_correction"]} if sc_outputs else {}
++    if loss_mode == "gspo" and config.policy_loss.get("gspo_ratio_unit", "row") == "episode":
++        if loss_agg_mode != "token-mean":
++            raise ValueError(
++                f"gspo_ratio_unit='episode' requires loss_agg_mode='token-mean', got {loss_agg_mode!r}: "
++                "seq-mean-* modes weight every stored row as a sequence, so the gradient would still depend on storage"
++            )
++        if rollout_is_weights is not None:
++            raise ValueError(
++                "gspo_ratio_unit='episode' does not support rollout_is_weights yet: sequence-level IS/RS weights "
++                "are computed per stored row, so they would still depend on storage"
++            )
++        policy_loss_kwargs["episode_log_ratio"] = _colocated_episode_log_ratio(
++            log_prob, old_log_prob, response_mask, episode_fields
++        )
+     pg_loss, pg_metrics = policy_loss_fn(
+         old_log_prob=old_log_prob,
+         log_prob=log_prob,

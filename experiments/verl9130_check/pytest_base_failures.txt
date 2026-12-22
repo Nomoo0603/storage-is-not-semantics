@@ -1,0 +1,14 @@
+FAILED test_default_drgrpo_scale_is_microbatch_invariant[actor]
+FAILED test_default_drgrpo_scale_is_microbatch_invariant[critic]
+FAILED test_default_drgrpo_scale_uses_horizon_even_if_all_responses_are_shorter[actor]
+FAILED test_default_drgrpo_scale_uses_horizon_even_if_all_responses_are_shorter[critic]
+FAILED test_missing_horizon_warns_only_once[actor]
+FAILED test_missing_horizon_warns_only_once[critic]
+FAILED test_no_missing_horizon_warning_when_not_needed[actor-seq-mean-token-sum-norm-None-16]
+FAILED test_no_missing_horizon_warning_when_not_needed[actor-seq-mean-token-sum-norm-4-None]
+FAILED test_no_missing_horizon_warning_when_not_needed[actor-token-mean-None-None]
+FAILED test_no_missing_horizon_warning_when_not_needed[critic-seq-mean-token-sum-norm-None-16]
+FAILED test_no_missing_horizon_warning_when_not_needed[critic-seq-mean-token-sum-norm-4-None]
+FAILED test_no_missing_horizon_warning_when_not_needed[critic-token-mean-None-None]
+FAILED test_default_drgrpo_scale_applies_to_distillation_loss
+13 failed, 12 passed in 3.75s

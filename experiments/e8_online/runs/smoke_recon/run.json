@@ -1,0 +1,8 @@
+{
+ "arm": "recon",
+ "iters": 1,
+ "lr": 3e-07,
+ "secs": 59.392054319381714,
+ "groups_per_iter": 4,
+ "minibatch_groups": 2
+}

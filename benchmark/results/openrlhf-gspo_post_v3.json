@@ -1,0 +1,294 @@
+{
+ "sut": "openrlhf-gspo@post",
+ "arms": {
+  "A0": {
+   "arm": "A0",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 0.14
+  },
+  "A1": {
+   "arm": "A1",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 0.53
+  },
+  "A2": {
+   "arm": "A2",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R04",
+    "R05"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 1.03
+  },
+  "A3": {
+   "arm": "A3",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R08": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 1.73
+  },
+  "A3on": {
+   "arm": "A3on",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R08": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 1.62
+  }
+ },
+ "bug": "openrlhf-gspo",
+ "side": "post",
+ "commit": "1b23ecf0b17f0842138f9a6a3216fa21baff5355",
+ "meta": {
+  "id": "openrlhf-gspo",
+  "repo": "OpenRLHF",
+  "fix": "1b23ecf",
+  "pre": "1b23ecf^",
+  "post": "1b23ecf",
+  "url": "https://github.com/OpenRLHF/OpenRLHF/commit/1b23ecf",
+  "what": "GSPO loss token-mean (length-weighted) instead of sequence-mean",
+  "objective_source": "GSPO paper eq.; fix comment loss.py @1b23ecf",
+  "class_known_at_design": "yes (aggregation class)",
+  "test_added_by_fix": "none"
+ },
+ "applies": [
+  "R01",
+  "R02",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R10"
+ ],
+ "reference": {
+  "adv": "grpo",
+  "std_unbiased": true,
+  "adv_eps": 1e-06,
+  "pg": "gspo_seq",
+  "clip_low": 0.2,
+  "clip_high": 0.2
+ },
+ "rules_version": 3
+}

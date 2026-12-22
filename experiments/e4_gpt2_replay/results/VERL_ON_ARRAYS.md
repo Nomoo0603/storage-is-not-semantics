@@ -1,0 +1,34 @@
+| point | old | verl clipfrac episode rows / turn rows | D_c(turn rows, episode rows) | D_c(turn rows + correction, episode rows) |
+|---|---|---|---|---|
+| compact_lr1e-05_k0 | recompute | 0.000 / 0.000 | 0 | 0 |
+| compact_lr1e-05_k0 | rollout | 0.477 / 0.400 | 0.9315 | 0 |
+| compact_lr1e-05_k1 | recompute | 0.491 / 0.411 | 0.7945 | 0 |
+| compact_lr1e-05_k1 | rollout | 0.496 / 0.416 | 0.6837 | 0 |
+| compact_lr1e-05_k2 | recompute | 0.582 / 0.460 | 0.5942 | 0 |
+| compact_lr1e-05_k2 | rollout | 0.582 / 0.475 | 0.6446 | 0 |
+| compact_lr1e-05_k3 | recompute | 0.488 / 0.452 | 0.5506 | 0 |
+| compact_lr1e-05_k3 | rollout | 0.478 / 0.448 | 0.5896 | 0 |
+| compact_lr1e-06_k0 | recompute | 0.000 / 0.000 | 0 | 0 |
+| compact_lr1e-06_k0 | rollout | 0.477 / 0.400 | 0.9315 | 0 |
+| compact_lr1e-06_k1 | recompute | 0.234 / 0.307 | 0.6468 | 0 |
+| compact_lr1e-06_k1 | rollout | 0.443 / 0.371 | 0.7321 | 0 |
+| compact_lr1e-06_k2 | recompute | 0.381 / 0.353 | 0.9291 | 0 |
+| compact_lr1e-06_k2 | rollout | 0.460 / 0.419 | 0.9117 | 0 |
+| compact_lr1e-06_k3 | recompute | 0.454 / 0.355 | 0.7967 | 0 |
+| compact_lr1e-06_k3 | rollout | 0.426 / 0.346 | 0.8417 | 0 |
+| full_lr1e-05_k0 | recompute | 0.000 / 0.000 | 0 | 0 |
+| full_lr1e-05_k0 | rollout | 0.481 / 0.445 | 0.8306 | 0 |
+| full_lr1e-05_k1 | recompute | 0.616 / 0.413 | 0.8572 | 0 |
+| full_lr1e-05_k1 | rollout | 0.616 / 0.435 | 0.8598 | 0 |
+| full_lr1e-05_k2 | recompute | 0.448 / 0.348 | 0.6334 | 0 |
+| full_lr1e-05_k2 | rollout | 0.544 / 0.386 | 0.604 | 0 |
+| full_lr1e-05_k3 | recompute | 0.465 / 0.418 | 0.7556 | 0 |
+| full_lr1e-05_k3 | rollout | 0.585 / 0.490 | 0.8551 | 0 |
+| full_lr1e-06_k0 | recompute | 0.000 / 0.000 | 0 | 0 |
+| full_lr1e-06_k0 | rollout | 0.481 / 0.445 | 0.8306 | 0 |
+| full_lr1e-06_k1 | recompute | 0.411 / 0.369 | 0.8177 | 0 |
+| full_lr1e-06_k1 | rollout | 0.524 / 0.428 | 0.7547 | 0 |
+| full_lr1e-06_k2 | recompute | 0.284 / 0.261 | 0.836 | 0 |
+| full_lr1e-06_k2 | rollout | 0.512 / 0.372 | 0.836 | 0 |
+| full_lr1e-06_k3 | recompute | 0.366 / 0.400 | 0.7581 | 0 |
+| full_lr1e-06_k3 | rollout | 0.486 / 0.501 | 0.6852 | 0 |

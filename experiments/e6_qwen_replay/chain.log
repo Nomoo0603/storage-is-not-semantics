@@ -1,0 +1,17 @@
+=== equiv skip (exists) 18:41:23
+=== traj 1e-6 start 18:41:23 threads 4
+=== traj 1e-6 exit 0 18:48:14
+=== measure 1e-6 start 18:48:14 threads 4
+=== measure 1e-6 exit 0 19:12:38
+=== traj 1e-5 start 19:12:38 threads 4
+=== traj 1e-5 exit 0 19:18:03
+=== measure 1e-5 start 19:18:03 threads 4
+=== measure 1e-5 exit 0 19:43:07
+=== E6 done 19:43:07
+=== traj 1e-8 (amendment 3 pilot) start 19:46:33 threads 4
+=== traj 1e-8 (amendment 3 pilot) exit 0 19:52:01: zeroed θ1 0.046 < 0.05 -> rule selects 3e-8
+=== traj 3e-8 (amendment 3) start 19:52:01 threads 4
+=== traj 3e-8 (amendment 3) exit 0 19:56:55
+=== measure 3e-8 (amendment 3) start 19:56:55 threads 4
+=== measure 3e-8 (amendment 3) exit 0 20:18:48
+=== amendment 3 arm done 20:18:48

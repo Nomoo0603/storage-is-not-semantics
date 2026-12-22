@@ -1,0 +1,9 @@
+{
+ "episodes": 2,
+ "tokens": 126,
+ "prefix_len": 256,
+ "logp_max_abs_diff": 0.0,
+ "grad_rel_diff": 1.3867203897848422e-05,
+ "grad_cos": 0.9999999999038469,
+ "pass": true
+}

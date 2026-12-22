@@ -1,0 +1,37 @@
+# slime root: /home/user/fw/slime
+# case            n      s/m     trials  nan_frac  median_rel_err  p99_rel_err  (rel err = max|w - truth| / max|truth|)
+near-equal       64    1e-01     200     0.000       4.350e-06    1.580e-05
+near-equal       64    1e-02     200     0.000       4.019e-04    1.366e-03
+near-equal       64    1e-03     200     0.000       5.104e-02    1.737e-01
+near-equal       64    3e-04     200     0.130       2.887e-01    3.523e+00
+near-equal       64    1e-04     200     0.330       5.242e-01    7.943e-01
+near-equal     1024    1e-01     200     0.000       3.656e-06    1.420e-05
+near-equal     1024    1e-02     200     0.000       4.166e-04    1.542e-03
+near-equal     1024    1e-03     200     0.000       3.717e-02    1.885e-01
+near-equal     1024    3e-04     200     0.125       2.679e-01    3.550e+00
+near-equal     1024    1e-04     200     0.295       5.622e-01    7.881e-01
+near-equal    16384    1e-01     200     0.000       4.539e-06    1.409e-05
+near-equal    16384    1e-02     200     0.000       3.744e-04    1.358e-03
+near-equal    16384    1e-03     200     0.000       3.704e-02    1.272e-01
+near-equal    16384    3e-04     200     0.150       2.859e-01    3.578e+00
+near-equal    16384    1e-04     200     0.325       5.431e-01    7.875e-01
+constant         64  c=0.1    nonfinite=0/64  max|w|=7.830e-05
+constant         64  c=0.3    nonfinite=0/64  max|w|=1.880e-04
+constant         64  c=0.7    nonfinite=0/64  max|w|=1.877e-04
+constant         64  c=1.0    nonfinite=0/64  max|w|=0.000e+00
+constant         64  c=0.25   nonfinite=0/64  max|w|=0.000e+00
+constant       1000  c=0.1    nonfinite=0/1000  max|w|=8.260e-05
+constant       1000  c=0.3    nonfinite=0/1000  max|w|=0.000e+00
+constant       1000  c=0.7    nonfinite=0/1000  max|w|=2.258e-04
+constant       1000  c=1.0    nonfinite=0/1000  max|w|=0.000e+00
+constant       1000  c=0.25   nonfinite=0/1000  max|w|=0.000e+00
+constant       4096  c=0.1    nonfinite=0/4096  max|w|=1.755e-04
+constant       4096  c=0.3    nonfinite=0/4096  max|w|=1.371e-04
+constant       4096  c=0.7    nonfinite=4096/4096  max|w|=nan
+constant       4096  c=1.0    nonfinite=0/4096  max|w|=0.000e+00
+constant       4096  c=0.25   nonfinite=0/4096  max|w|=0.000e+00
+constant      16384  c=0.1    nonfinite=0/16384  max|w|=1.755e-04
+constant      16384  c=0.3    nonfinite=0/16384  max|w|=1.371e-04
+constant      16384  c=0.7    nonfinite=16384/16384  max|w|=nan
+constant      16384  c=1.0    nonfinite=0/16384  max|w|=0.000e+00
+constant      16384  c=0.25   nonfinite=0/16384  max|w|=0.000e+00

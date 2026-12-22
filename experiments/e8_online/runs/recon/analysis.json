@@ -1,0 +1,88 @@
+{
+ "run": "experiments/e8_online/runs/recon",
+ "arm": "recon",
+ "iterations": 3,
+ "reward_mean_first_last": [
+  0.234375,
+  0.2265625
+ ],
+ "clip_episode_mb1": {
+  "mean": 0.10558572306079154,
+  "min": 0.07894736842105263,
+  "max": 0.13219741480611047
+ },
+ "clip_turn_mb1_mean": 0.19893051803794295,
+ "U_delta": 0.32475128344955156,
+ "U_delta_se": 0.9755223248993274,
+ "z_delta": 0.33289989901878,
+ "systematic_part_persists": false,
+ "U_xi": -0.8044200380492565,
+ "U_xi_se": 1.4542760796856273,
+ "xi_control_ok": true,
+ "V_noise_per_step": 7.89374559288348,
+ "mean_delta2_per_step": 2.7104502250515927,
+ "rho2_per_step": 0.3433668077034519,
+ "T_star_steps": 24.307049718279966,
+ "T_star_ci": [
+  3.519523822944494,
+  Infinity
+ ],
+ "n_star_groups": 194.45639774623973,
+ "T_cross_steps": 16.960815651825087,
+ "T_cross_ci": [
+  3.420135162720474,
+  Infinity
+ ],
+ "inv_T_cross_minus_1": 0.06265343963706843,
+ "inv_T_cross_minus_1_se": 0.1788536027491242,
+ "E4_prediction_15_26": "consistent",
+ "observed_crossing_iteration": null,
+ "lags": {
+  "1": {
+   "mean_dot": -0.17346084262703312,
+   "se": 0.04020163584931005,
+   "mean_cos": -0.09701799311917719
+  },
+  "2": {
+   "mean_dot": 1.2999081475157248,
+   "se": NaN,
+   "mean_cos": 0.3860866814918941
+  }
+ },
+ "curve": [
+  {
+   "t": 1,
+   "acc_delta2": 2.442059109835251,
+   "acc_xi2": 11.599489068872215
+  },
+  {
+   "t": 2,
+   "acc_delta2": 3.1192944598764334,
+   "acc_xi2": 16.118128295198726
+  },
+  {
+   "t": 3,
+   "acc_delta2": 10.079858375852087,
+   "acc_xi2": 18.8547165503549
+  }
+ ],
+ "verl_episode_stat_max_abs_diff": 1.0285558255801464e-10,
+ "recon_vs_episode": {
+  "iterations_compared": 3,
+  "rollouts_identical": [
+   true,
+   false,
+   false
+  ],
+  "param_fingerprint_abs_diff": [
+   1.351094397250563e-06,
+   0.0036253171565476805,
+   0.008441660313110333
+  ],
+  "recon_credit_rel_diff_max": 7.018074374832037e-07,
+  "verl_episode_stat_max_abs_diff": 1.0285558255801464e-10,
+  "state_it3_rel_l2_diff": 1.2131037131266919e-06,
+  "state_it3_bitwise_equal": false,
+  "state_it3_diff_over_distance_moved": 0.3945283753166152
+ }
+}

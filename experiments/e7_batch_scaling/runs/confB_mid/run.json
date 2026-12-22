@@ -1,0 +1,25 @@
+{
+ "pool": "confB",
+ "mode": "full",
+ "theta": "experiments/e7_batch_scaling/runs/theta_lam3e-07.pt",
+ "groups": 256,
+ "K": 131072,
+ "n_params": 124439808,
+ "vec_names": [
+  "G",
+  "turn",
+  "perm",
+  "random",
+  "fixed16",
+  "token"
+ ],
+ "units": [
+  "turn",
+  "perm",
+  "random",
+  "fixed16",
+  "token"
+ ],
+ "batched_vjp": false,
+ "secs": 5976.721745491028
+}

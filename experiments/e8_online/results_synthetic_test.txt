@@ -1,0 +1,15 @@
+## E8 episode arm: 40 iterations (/tmp/tmpszykn0of/r0)
+
+- clip fraction at minibatch 1 (episode unit, all tokens): mean 0.2 (range 0.2–0.2); turn unit 0.25
+- mean <Delta_s, Delta_t> (s != t): 0.0611 ± 0.00114 (z 53.8): systematic part persists along the trajectory: **True**
+- control, same for xi: -6.55e-05 ± 0.000968 (within 1.96 SE of 0: True)
+- noise per step V = mean |xi|^2 = 1; mean |Delta|^2 per step 0.701 (rho^2 per step 0.7)
+- horizon T* = V / U = **16.4 steps** (95% CI 15.8–17); n* = 8 T* = 131 groups
+- expected crossing of |sum Delta|^2 and |sum xi|^2: T_cross = 1 + (V - m)/U = **5.91 steps** (95% CI 5.72–6.11)
+- E4's 15–26-step prediction (a crossing, compared with T_cross): **fails**
+- observed: |sum Delta|^2 first reaches |sum xi|^2 at iteration 6 (one trajectory; descriptive)
+- lag structure of <Delta_s, Delta_t>: lag 1: 0.0626 ± 0.00171 (cos 0.0892); lag 2: 0.0619 ± 0.00184 (cos 0.0883); lag 4: 0.0597 ± 0.0016 (cos 0.0851); lag 8: 0.0589 ± 0.00197 (cos 0.084); lag 16: 0.0575 ± 0.00276 (cos 0.0821)
+true |b|^2 0.0625; true T* = 1/|b|^2 = 16.0; true T_cross = 5.76
+compact stats reproduce: True
+coverage of |b|^2: 6 / 6; coverage of T_cross: 6 / 6
+PASS

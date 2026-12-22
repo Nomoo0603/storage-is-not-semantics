@@ -1,0 +1,92 @@
+{
+ "bug": "slime-2457",
+ "side": "pre",
+ "commit": "d06df4d77a1fbcf7bdc48e13071cf649e670133a",
+ "multirow": true,
+ "points": {
+  "on": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X3": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X5": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "fail",
+    "ok": false,
+    "rel_err": {
+     "mb1": 0.0,
+     "dp2": 0.0,
+     "pad": 0.0,
+     "split": 0.11803483377347074
+    },
+    "na": [],
+    "L0": 0.015151469996481266
+   }
+  },
+  "off": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X3": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X5": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "fail",
+    "ok": false,
+    "rel_err": {
+     "mb1": 0.0,
+     "dp2": 0.0,
+     "pad": 9.356527540235995e-16,
+     "split": 0.11803433169727238
+    },
+    "na": [],
+    "L0": 0.029664397925695467
+   }
+  }
+ }
+}

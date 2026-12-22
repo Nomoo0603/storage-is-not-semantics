@@ -1,0 +1,32 @@
+{
+ "fp32": {
+  "episodes": 64,
+  "tokens": 3601,
+  "joined_vs_turnrows_max_abs": 6.580352783203125e-05,
+  "joined_vs_turnrows_mean_abs": 9.75182956608478e-07
+ },
+ "bf16": {
+  "episodes": 8,
+  "tokens": 498,
+  "joined_vs_turnrows_max_abs": 1.383819580078125,
+  "joined_vs_turnrows_mean_abs": 0.030833780765533447
+ },
+ "fp32_sub": {
+  "episodes": 8,
+  "tokens": 498,
+  "joined_vs_turnrows_max_abs": 5.066394805908203e-05,
+  "joined_vs_turnrows_mean_abs": 1.0550990054980502e-06
+ },
+ "bf16_vs_fp32_trainer_joined": {
+  "episodes": 8,
+  "max_abs": 1.065109133720398,
+  "std": 0.14840061962604523,
+  "mean": 0.00040029952651821077
+ },
+ "sampler_bf16_kvcache_vs_trainer_fp32": {
+  "episodes": 64,
+  "max_abs": 1.0930824279785156,
+  "std": 0.12179640680551529,
+  "mean": 0.0056548453867435455
+ }
+}

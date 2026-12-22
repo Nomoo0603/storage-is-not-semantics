@@ -1,0 +1,20 @@
+### PR #8742 head fc5228c3b11b817bc289ac015b30a86dd0dfd2de
+# session 0, the output that was NOT rejected:
+   control           p0_0_0 adv = +0.866024, p0_0_1 adv = +0.866024
+   final rejected    p0_0_0 adv = +0.000000   (earlier output, still live)
+   earlier rejected  p0_0_1 adv = +0.866024   (final output, still live)
+### PR #8754 head 87f3499d7d4c5c5e0f92aff200eb6e9680b423ef
+# session 0, the output that was NOT rejected:
+   control           p0_0_0 adv = +0.866024, p0_0_1 adv = +0.866024
+   final rejected    p0_0_0 adv = +0.000000   (earlier output, still live)
+   earlier rejected  p0_0_1 adv = +0.866024   (final output, still live)
+### PR #8882 head 8775caf128ed00fa189670d979709cb0219d280a
+# session 0, the output that was NOT rejected:
+   control           p0_0_0 adv = +0.866024, p0_0_1 adv = +0.866024
+   final rejected    p0_0_0 adv = +0.000000   (earlier output, still live)
+   earlier rejected  p0_0_1 adv = +0.866024   (final output, still live)
+### PR #8984 head bb27c9db89d8d2aa1d535c07e0540486253bbbb9
+# session 0, the output that was NOT rejected:
+   control           p0_0_0 adv = +0.866024, p0_0_1 adv = +0.866024
+   final rejected    p0_0_0 adv = +0.000000   (earlier output, still live)
+   earlier rejected  p0_0_1 adv = +0.866024   (final output, still live)

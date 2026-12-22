@@ -1,0 +1,10 @@
+verl commit: 16b9826e7b43bb1fad86ab958ff0d1ee1c387ee1
+rollout_response_length=None one micro-batch [2,8]  loss=-0.625000  sample0 grads=[0.0, 0.0, -0.0625, -0.0625, 0.0]  sample1 grads=[0.0, 0.0, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, 0.0]
+rollout_response_length=None split [2] | [8]        loss=-1.000000  sample0 grads=[0.0, 0.0, -0.25, -0.25, 0.0]  sample1 grads=[0.0, 0.0, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, 0.0]
+rollout_response_length=8    one micro-batch [2,8]  loss=-0.625000  sample0 grads=[0.0, 0.0, -0.0625, -0.0625, 0.0]  sample1 grads=[0.0, 0.0, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, 0.0]
+rollout_response_length=8    split [2] | [8]        loss=-1.000000  sample0 grads=[0.0, 0.0, -0.25, -0.25, 0.0]  sample1 grads=[0.0, 0.0, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, 0.0]
+verl commit: 1edc46a4879d04c433e209373b7a481b514d4aa2
+rollout_response_length=None one micro-batch [2,8]  loss=-0.625000  sample0 grads=[0.0, 0.0, -0.0625, -0.0625, 0.0]  sample1 grads=[0.0, 0.0, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, 0.0]
+rollout_response_length=None split [2] | [8]        loss=-1.000000  sample0 grads=[0.0, 0.0, -0.25, -0.25, 0.0]  sample1 grads=[0.0, 0.0, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, 0.0]
+rollout_response_length=8    one micro-batch [2,8]  loss=-0.625000  sample0 grads=[0.0, 0.0, -0.0625, -0.0625, 0.0]  sample1 grads=[0.0, 0.0, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, 0.0]
+rollout_response_length=8    split [2] | [8]        loss=-0.625000  sample0 grads=[0.0, 0.0, -0.0625, -0.0625, 0.0]  sample1 grads=[0.0, 0.0, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, -0.0625, 0.0]

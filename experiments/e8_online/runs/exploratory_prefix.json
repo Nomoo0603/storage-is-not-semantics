@@ -1,0 +1,53 @@
+{
+ "_note": "EXPLORATORY, not preregistered; computed after the E8 results were read. Regenerate: .venv/bin/python experiments/e8_online/exploratory_prefix.py --write",
+ "results": [
+  {
+   "run": "experiments/e8_online/runs/episode",
+   "first_T": 16,
+   "U_delta": 0.29316694048037434,
+   "U_delta_se": 0.21004776933406774,
+   "z_delta": 1.395715562273412,
+   "U_xi": -0.29551874400052747,
+   "U_xi_se": 0.1817098067439361,
+   "V_noise_per_step": 9.911571591763979,
+   "mean_delta2_per_step": 3.025481133019417,
+   "T_star_steps": 33.808626496299965,
+   "check_full_sum_logged_vs_exact": [
+    248.48997790462184,
+    248.48997790462184
+   ]
+  },
+  {
+   "run": "experiments/e8_online/runs/episode",
+   "first_T": 32,
+   "U_delta": 0.16265090866469586,
+   "U_delta_se": 0.09698979836089631,
+   "z_delta": 1.676989862990295,
+   "U_xi": 0.0010425662338440294,
+   "U_xi_se": 0.23446144182406115,
+   "V_noise_per_step": 11.263043040184236,
+   "mean_delta2_per_step": 2.72313364091386,
+   "T_star_steps": 69.24672682525832,
+   "check_full_sum_logged_vs_exact": [
+    248.48997790462184,
+    248.48997790462184
+   ]
+  },
+  {
+   "run": "experiments/e8_online/runs/turn",
+   "first_T": 16,
+   "U_delta": -0.005941869996312092,
+   "U_delta_se": 0.05815152401641019,
+   "z_delta": -0.10217909327080256,
+   "U_xi": -0.2841811175040568,
+   "U_xi_se": 0.35317866841052076,
+   "V_noise_per_step": 11.83135147796491,
+   "mean_delta2_per_step": 2.2437518532594494,
+   "T_star_steps": Infinity,
+   "check_full_sum_logged_vs_exact": [
+    34.47398085303629,
+    34.47398085303629
+   ]
+  }
+ ]
+}

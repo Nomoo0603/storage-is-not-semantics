@@ -1,0 +1,23 @@
+{
+ "polgrad": "0.2.1",
+ "openrlhf-gspo:pre": {
+  "status": "deviates",
+  "report": "polgrad conformance violation: max loss rel diff 1.816e+00 (loss_rtol 1.0e-09), max grad rel diff 7.886e-01 (grad_rtol 1.0e-09)\nconformance over 64 seeded cases: max loss rel diff 1.816e+00, max grad rel diff 7.886e-01, min grad cosine 0.789720956, worst-case seed 1963579588\nreference: ALGORITHMS['gspo'].loss\nconfig: surrogate=pg_clip, ratio=sequence, aggregation=seq_mean_token_mean, clip=ClipConfig(eps_low=0.0003, eps_high=0.0004, ratio_cap=None)\nbatches: polgrad.testing.random_batches(n_cases=64, shapes=((4, 8), (2, 12)), seed=0)\ncertifies: loss value and d loss / d logprobs only; not advantage estimation (upstream of this check), not KL-in-reward, not data handling",
+  "commit": "6eb5724f8e98603d321432c6f207ffc2e3b8455d"
+ },
+ "openrlhf-gspo:post": {
+  "status": "conforms",
+  "report": "DeviationReport(max_loss_rel_diff=4.802332378752928e-15, max_grad_rel_diff=0.0, grad_cosine_min=0.9999999999999997, n_cases=64, worst_case_seed=2124044907, notes=(\"reference: ALGORITHMS['gspo'].loss\", 'config: surrogate=pg_clip, ratio=sequence, aggregation=seq_mean_token_mean, clip=ClipConfig(eps_low=0.0003, eps_high=0.0004, ratio_cap=None)', 'batches: polgrad.testing.random_batches(n_cases=64, shapes=((4, 8), (2, 12)), seed=0)', 'certifies: loss value and d loss / d logprobs only; not advantage estimation (upstream of this check), not KL-in-reward, not data handling'))",
+  "commit": "1b23ecf0b17f0842138f9a6a3216fa21baff5355"
+ },
+ "verl-5417:pre": {
+  "status": "deviates",
+  "report": "polgrad conformance violation: max loss rel diff 7.500e-01 (loss_rtol 1.0e-09), max grad rel diff 7.500e-01 (grad_rtol 1.0e-09)\nconformance over 64 seeded cases: max loss rel diff 7.500e-01, max grad rel diff 7.500e-01, min grad cosine 1.000000000, worst-case seed 1245946919\nreference: explicit PolicyLossConfig\nconfig: surrogate=pg_clip, ratio=token, aggregation=token_sum_norm, clip=ClipConfig(eps_low=0.2, eps_high=0.2, ratio_cap=None)\nbatches: polgrad.testing.random_batches(n_cases=64, shapes=((4, 8), (2, 12)), seed=0)\ncertifies: loss value and d loss / d logprobs only; not advantage estimation (upstream of this check), not KL-in-reward, not data handling",
+  "commit": "03396b02bc3888bb58b63a1a3d4463bd6f0e7ff3"
+ },
+ "verl-5417:post": {
+  "status": "conforms",
+  "report": "DeviationReport(max_loss_rel_diff=5.962866577769599e-16, max_grad_rel_diff=0.0, grad_cosine_min=0.9999999999999998, n_cases=64, worst_case_seed=1025154433, notes=('reference: explicit PolicyLossConfig', 'config: surrogate=pg_clip, ratio=token, aggregation=token_sum_norm, clip=ClipConfig(eps_low=0.2, eps_high=0.2, ratio_cap=None)', 'batches: polgrad.testing.random_batches(n_cases=64, shapes=((4, 8), (2, 12)), seed=0)', 'certifies: loss value and d loss / d logprobs only; not advantage estimation (upstream of this check), not KL-in-reward, not data handling'))",
+  "commit": "b8d91ef8d9f9ac09f6c885e380f656237a1de698"
+ }
+}

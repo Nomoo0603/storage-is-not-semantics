@@ -1,0 +1,425 @@
+{
+ "sut": "transformers-ga@post",
+ "arms": {
+  "A0": {
+   "arm": "A0",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 10.86
+  },
+  "A1": {
+   "arm": "A1",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 11,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 8.55
+  },
+  "A2": {
+   "arm": "A2",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 60,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 60,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 111.6
+  },
+  "A3": {
+   "arm": "A3",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R06",
+    "R07",
+    "R11"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 60,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 60,
+     "error": 0
+    },
+    "R15": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R16": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R17": {
+     "fail": 0,
+     "scale": 0,
+     "na": 60,
+     "error": 0
+    },
+    "R18": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    },
+    "R11": {
+     "fail": 0,
+     "scale": 0,
+     "na": 8,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 243.36
+  },
+  "A3on": {
+   "arm": "A3on",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R06",
+    "R07",
+    "R11"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 60,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 60,
+     "error": 0
+    },
+    "R15": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R16": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R17": {
+     "fail": 0,
+     "scale": 0,
+     "na": 60,
+     "error": 0
+    },
+    "R18": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R11": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 317.09
+  }
+ },
+ "bug": "transformers-ga",
+ "side": "post",
+ "commit": "transformers==4.46.0",
+ "meta": {
+  "id": "transformers-ga",
+  "repo": "transformers",
+  "fix": "4.46.0",
+  "pre": "4.45.2",
+  "post": "4.46.0",
+  "url": "https://huggingface.co/blog/gradient_accumulation",
+  "what": "gradient accumulation averaged per-micro-batch means instead of a global token mean",
+  "objective_source": "HF blog 'Fixing Gradient Accumulation'; Trainer GA docs (num_items_in_batch)",
+  "class_known_at_design": "yes (it motivated R12)",
+  "test_added_by_fix": "yes (tests/trainer GA equivalence)",
+  "reference": "post hoc (spec pg='nll')"
+ },
+ "applies": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R18"
+ ],
+ "reference": {
+  "adv": "raw",
+  "pg": "nll",
+  "agg": "token_mean"
+ },
+ "rules_version": 3
+}

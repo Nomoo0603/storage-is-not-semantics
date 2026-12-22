@@ -1,0 +1,8 @@
+{
+ "arm": "turn",
+ "iters": 16,
+ "lr": 3e-07,
+ "secs": 3756.0633039474487,
+ "groups_per_iter": 16,
+ "minibatch_groups": 8
+}

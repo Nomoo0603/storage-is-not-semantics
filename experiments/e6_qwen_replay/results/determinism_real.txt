@@ -1,0 +1,14 @@
+{
+ "episodes": 8,
+ "threads": 4,
+ "TOK": 300,
+ "credit_ep_eq_turn_maxabs": 2.0954757928848267e-09,
+ "g_ep_run1_vs_run2_bitwise_equal": true,
+ "g_ep_run1_vs_run2_rel": 0.0,
+ "D_turn_delta0": 2.6451043989426225e-05,
+ "credit_rel_diff": 4.4222189249364755e-07,
+ "D_lin": 5.407561439495889e-07,
+ "cos(g_turn - g_ep, g_diff)": 0.01751737589955514,
+ "rel(g_turn - g_ep, g_diff)": 48.90762477639053,
+ "peak_rss_GB": 10.91
+}

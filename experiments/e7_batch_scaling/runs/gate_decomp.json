@@ -1,0 +1,8 @@
+{
+ "pool": "pilot",
+ "theta": "experiments/e7_batch_scaling/runs/theta_lam3e-07.pt",
+ "groups": 4,
+ "episode_rel_diff_joint_vs_mean_of_groups": 5.78369677052075e-08,
+ "turn_rel_diff_joint_vs_mean_of_groups": 4.4299204398624495e-08,
+ "logp_joint_equals_concat_per_group": true
+}

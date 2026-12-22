@@ -1,0 +1,12 @@
+# 2026-12-17T16:12:02Z  command: .venv/bin/python -m pytest -q -s correction/
+..................................................seeds with a row/episode clip mismatch: 19/40; episode clipped: 5/40
+.....................fp32 single-row: bitwise equal 200/200, max |diff|/mean|delta| = 0.00e+00
+................................................
+=============================== warnings summary ===============================
+correction/test_verl_episode_ratio.py::test_counterexample_uncorrected_partitions_disagree[0.9992]
+  /home/user/unitprobe/correction/test_verl_episode_ratio.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+    return c, float(loss), metrics["actor/pg_clipfrac"]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+121 passed, 1 warning in 19.50s

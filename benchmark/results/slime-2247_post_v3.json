@@ -1,0 +1,444 @@
+{
+ "sut": "slime-2247@post",
+ "arms": {
+  "A0": {
+   "arm": "A0",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 0.12
+  },
+  "A1": {
+   "arm": "A1",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 0.53
+  },
+  "A2": {
+   "arm": "A2",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 1.44
+  },
+  "A3": {
+   "arm": "A3",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R06",
+    "R07",
+    "R08",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R15": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R16": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R17": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R18": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R08": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 2.86
+  },
+  "A3on": {
+   "arm": "A3on",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R06",
+    "R07",
+    "R08",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R15": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R16": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R17": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R18": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R08": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 2.73
+  }
+ },
+ "bug": "slime-2247",
+ "side": "post",
+ "commit": "78156c53cce2c5733fdbddb939ebf5e029d6dbfe",
+ "meta": {
+  "id": "slime-2247",
+  "repo": "slime",
+  "fix": "78156c53",
+  "pre": "78156c53^",
+  "post": "78156c53",
+  "url": "https://github.com/THUDM/slime/pull/2247",
+  "what": "--eps-clip-c (dual clip) silently ignored by the policy loss",
+  "objective_source": "flag semantics; compute_policy_loss(eps_clip_c=...) @78156c53^ and @78156c53",
+  "class_known_at_design": "no",
+  "test_added_by_fix": "tests/test_policy_loss.py (+54 lines)"
+ },
+ "applies": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R10",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R18"
+ ],
+ "reference": {
+  "adv": "grpo",
+  "std_unbiased": true,
+  "adv_eps": 1e-06,
+  "pg": "ppo_clip",
+  "clip_low": 0.2,
+  "clip_high": 0.2,
+  "dual_clip": 3.0,
+  "agg": "token_mean"
+ },
+ "rules_version": 3
+}

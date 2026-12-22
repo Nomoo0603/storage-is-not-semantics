@@ -1,0 +1,30 @@
+$ (time nice -n 19 .venv/bin/python -m benchmark.run transformers_ga --side both)  # 2026-12-17, after the datasets guard
+[pre transforme] transformers-ga@pre                      A0:0/60  A1:0/60  A2:40/60(t0,R12->3tok/2ep,σ0.0)  A3:42/60(t0,R12->3tok/2ep,σ0.0)  A3on:48/60(t0,R12->3tok/2ep,σ0.0)
+[post transforme] transformers-ga@post                     A0:0/60  A1:0/60  A2:0/60  A3:0/60  A3on:0/60
+real	20m57.672s
+user	23m7.120s
+sys	0m5.758s
+
+$ python benchmark/results/rerun_2026-12-17/compare.py  # run before restoring the committed v3 files
+== pre: 5 differing leaves
+   /arms/A0/seconds: committed=10.5 new=10.42
+   /arms/A1/seconds: committed=8.21 new=7.88
+   /arms/A2/seconds: committed=115.86 new=118.17
+   /arms/A3/seconds: committed=250.82 new=221.84
+   /arms/A3on/seconds: committed=288.31 new=272.14
+   A0: detections committed=0 new=0
+   A1: detections committed=0 new=0
+   A2: detections committed=40 new=40
+   A3: detections committed=42 new=42
+   A3on: detections committed=48 new=48
+== post: 5 differing leaves
+   /arms/A0/seconds: committed=10.86 new=11.41
+   /arms/A1/seconds: committed=8.55 new=8.22
+   /arms/A2/seconds: committed=111.6 new=110.86
+   /arms/A3/seconds: committed=243.36 new=218.19
+   /arms/A3on/seconds: committed=317.09 new=268.15
+   A0: detections committed=0 new=0
+   A1: detections committed=0 new=0
+   A2: detections committed=0 new=0
+   A3: detections committed=0 new=0
+   A3on: detections committed=0 new=0

@@ -1,0 +1,42 @@
+Evidence for the corrected timeline of finding 008 (collected 2026-12-17).
+
+The raw JSON response was NOT saved. The fields below were transcribed by a web-fetch
+subagent from an HTTP 200 application/json response. Body text is quoted only in short
+pieces (the tool caps quotes at 125 characters). Re-fetch to get the raw JSON:
+  curl -s https://api.github.com/repos/verl-project/verl/pulls/comments/4923190037
+
+1) GET https://api.github.com/repos/verl-project/verl/pulls/comments/4923190037 -> HTTP 200
+   id: 4923190037
+   user.login: coderabbitai[bot] (type Bot)
+   created_at: 2026-12-15T02:05:39Z
+   updated_at: 2026-12-16T02:12:11Z
+   path: verl/trainer/ppo/v1/utils.py
+   line: 246   original_line: 243   side: RIGHT
+   commit_id: 0d0c17b173545eab9b8d9e242dbade82a6d25c35
+   original_commit_id: 87f3499d7d4c5c5e0f92aff200eb6e9680b423ef
+   pull_request_review_id: 6343077179
+   html_url: https://github.com/verl-project/verl/pull/8754#discussion_r4923190037
+   body (fragments): heading "Session scores are read through the rejection mask."
+     "Rollout correction can mask every token of a final turn."
+     names sequence-level rollout_rs options (seq_sum_*, seq_mean_*, seq_max_*);
+     "the session score is read as zero, and the accepted earlier turns of that session
+     receive zero advantage."
+     worked example: keys p_0_0, p_0_1, p_1_0; rewards 0, 4, 2; corrected masks 1, 0, 1;
+     accepted p_0_0 should receive 2 and gets 0.
+     ends "✅ Addressed in commit 0d0c17b".
+
+   GET .../pulls/8754/commits, .../pulls/8754/reviews, .../pulls/8754/comments -> HTTP 403
+   (not retrieved).
+
+2) Local git (PR refs fetched into /home/user/fw_hist/verl-pr8754-0d0c17b1):
+$ git log -3 --format='%H %an | author %aI | committer %cI | %s'
+0d0c17b173545eab9b8d9e242dbade82a6d25c35 tx-queyu | author 2026-12-16T02:30:00+00:00 | committer 2026-12-16T02:30:00+00:00 | fix: preserve Pass@k config fallback and unmasked session scores
+87f3499d7d4c5c5e0f92aff200eb6e9680b423ef tx-queyu | author 2026-11-26T15:19:41+08:00 | committer 2026-12-15T09:47:24+08:00 | test: preserve the scalar RLOO result before the vectorized call
+1ebd3130f8274c788ae30336eb210a897b0fe2e2 tx-queyu | author 2026-11-19T13:48:39+08:00 | committer 2026-12-15T09:47:24+08:00 | fix: honor session-level estimators and norm_adv_by_std_in_grpo
+
+3) This repository:
+$ git log --diff-filter=A --format='%h %aI' -- findings/008-verl-multitraj-rs-final-output.md
+2776acf 2026-12-15T16:34:19+00:00
+
+Order: head 87f3499d pushed 01:47:24Z -> CodeRabbit comment 02:05:39Z -> our write-up
+16:34:19Z (14h29m after the comment) -> fix 0d0c17b1 2026-12-16T02:30:00Z.

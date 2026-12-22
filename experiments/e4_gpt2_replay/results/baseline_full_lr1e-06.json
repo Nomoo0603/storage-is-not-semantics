@@ -1,0 +1,81 @@
+{
+ "dataset": "full",
+ "lr": 1e-06,
+ "points": [
+  {
+   "k": 0,
+   "per": {
+    "recompute": {
+     "g0_norm": 2.9727380794922613,
+     "noise_N_halves": 1.1440439375276135,
+     "noise_N_mb": 1.1711877722074795,
+     "micro_batches": 16
+    }
+   },
+   "A_nonzero_episodes": 55,
+   "episodes": 64
+  },
+  {
+   "k": 1,
+   "per": {
+    "recompute": {
+     "g0_norm": 3.7632482385774546,
+     "noise_N_halves": 0.8366750119355607,
+     "noise_N_mb": 0.885794154007279,
+     "micro_batches": 16
+    }
+   },
+   "A_nonzero_episodes": 48,
+   "episodes": 64
+  },
+  {
+   "k": 2,
+   "per": {
+    "recompute": {
+     "g0_norm": 2.578607243199052,
+     "noise_N_halves": 1.380074345624019,
+     "noise_N_mb": 1.2198440243957016,
+     "micro_batches": 16
+    }
+   },
+   "A_nonzero_episodes": 49,
+   "episodes": 64
+  },
+  {
+   "k": 3,
+   "per": {
+    "recompute": {
+     "g0_norm": 1.9939528961962232,
+     "noise_N_halves": 1.1071509053447552,
+     "noise_N_mb": 1.089899963313767,
+     "micro_batches": 16
+    }
+   },
+   "A_nonzero_episodes": 48,
+   "episodes": 64
+  }
+ ],
+ "g0_coherence_k_ge_1": {
+  "recompute": [
+   [
+    1.0000000000055342,
+    -0.2511268292071947,
+    -0.19822135586410589
+   ],
+   [
+    -0.2511268292071947,
+    1.000000000004825,
+    0.10082413924402726
+   ],
+   [
+    -0.19822135586410589,
+    0.10082413924402726,
+    1.0000000000040357
+   ]
+  ]
+ },
+ "param_modes": [
+  "recompute"
+ ],
+ "secs": 277.531786441803
+}

@@ -1,0 +1,32 @@
+| point | old | zeroed episode rows | zeroed turn rows | mismatch | turn-only (a) | episode-only (b) |
+|---|---|---|---|---|---|---|
+| compact_lr1e-05_k1 | recompute | 0.491 | 0.411 | 0.170 | 0.045 | 0.125 |
+| compact_lr1e-05_k1 | rollout | 0.496 | 0.416 | 0.131 | 0.026 | 0.105 |
+| compact_lr1e-05_k2 | recompute | 0.582 | 0.460 | 0.151 | 0.014 | 0.136 |
+| compact_lr1e-05_k2 | rollout | 0.582 | 0.475 | 0.146 | 0.019 | 0.127 |
+| compact_lr1e-05_k3 | recompute | 0.488 | 0.452 | 0.087 | 0.025 | 0.062 |
+| compact_lr1e-05_k3 | rollout | 0.478 | 0.448 | 0.092 | 0.031 | 0.061 |
+| compact_lr1e-06_k1 | recompute | 0.234 | 0.307 | 0.196 | 0.134 | 0.062 |
+| compact_lr1e-06_k1 | rollout | 0.443 | 0.371 | 0.195 | 0.061 | 0.133 |
+| compact_lr1e-06_k2 | recompute | 0.381 | 0.353 | 0.274 | 0.123 | 0.151 |
+| compact_lr1e-06_k2 | rollout | 0.460 | 0.419 | 0.234 | 0.096 | 0.137 |
+| compact_lr1e-06_k3 | recompute | 0.454 | 0.355 | 0.184 | 0.042 | 0.142 |
+| compact_lr1e-06_k3 | rollout | 0.426 | 0.346 | 0.161 | 0.040 | 0.121 |
+| full_lr1e-05_k1 | recompute | 0.616 | 0.413 | 0.262 | 0.029 | 0.232 |
+| full_lr1e-05_k1 | rollout | 0.616 | 0.435 | 0.244 | 0.031 | 0.212 |
+| full_lr1e-05_k2 | recompute | 0.448 | 0.348 | 0.209 | 0.055 | 0.154 |
+| full_lr1e-05_k2 | rollout | 0.544 | 0.386 | 0.194 | 0.018 | 0.176 |
+| full_lr1e-05_k3 | recompute | 0.465 | 0.418 | 0.199 | 0.076 | 0.123 |
+| full_lr1e-05_k3 | rollout | 0.585 | 0.490 | 0.228 | 0.066 | 0.162 |
+| full_lr1e-06_k1 | recompute | 0.411 | 0.369 | 0.286 | 0.122 | 0.164 |
+| full_lr1e-06_k1 | rollout | 0.524 | 0.428 | 0.234 | 0.069 | 0.165 |
+| full_lr1e-06_k2 | recompute | 0.284 | 0.261 | 0.236 | 0.106 | 0.129 |
+| full_lr1e-06_k2 | rollout | 0.512 | 0.372 | 0.216 | 0.038 | 0.178 |
+| full_lr1e-06_k3 | recompute | 0.366 | 0.400 | 0.218 | 0.126 | 0.092 |
+| full_lr1e-06_k3 | rollout | 0.486 | 0.501 | 0.206 | 0.110 | 0.095 |
+
+recompute k>=1 points: 12
+  both directions present (a > 0.01 and b > 0.01): 12
+  turn rows zero fewer tokens (zt < ze): 10
+  mismatch range: 0.087-0.286
+  turn-only a range: 0.014-0.134; episode-only b range: 0.062-0.232

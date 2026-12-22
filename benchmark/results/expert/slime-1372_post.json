@@ -1,0 +1,84 @@
+{
+ "bug": "slime-1372",
+ "side": "post",
+ "commit": "166441911f2f59428100323d95fb957a5057cec8",
+ "multirow": false,
+ "points": {
+  "on": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X3": {
+    "status": "na",
+    "detail": "SUT is not multirow"
+   },
+   "X5": {
+    "ok": true,
+    "err": 3.4168974359107246e-08,
+    "scale_only": false,
+    "k": 1.0000000114063166,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "fail",
+    "ok": false,
+    "rel_err": {
+     "mb1": 0.0,
+     "dp2": 0.0,
+     "pad": 11.00000008835923
+    },
+    "na": [],
+    "L0": 1.806201341270075e-09
+   }
+  },
+  "off": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X3": {
+    "status": "na",
+    "detail": "SUT is not multirow"
+   },
+   "X5": {
+    "ok": true,
+    "err": 6.896113670839579e-08,
+    "scale_only": false,
+    "k": 1.000000023902449,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "pass",
+    "ok": true,
+    "rel_err": {
+     "mb1": 0.0,
+     "dp2": 0.0,
+     "pad": 1.4062233230998667e-06
+    },
+    "na": [],
+    "L0": 0.01539656346517105
+   }
+  }
+ }
+}

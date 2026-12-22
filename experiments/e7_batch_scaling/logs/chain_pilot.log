@@ -1,0 +1,52 @@
+=== collection finished 05:12:02
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 47094.83it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+drift minibatch 0: |g| 5.081 271s
+drift minibatch 1: |g| 4.584 301s
+drift minibatch 2: |g| 2.771 328s
+drift minibatch 3: |g| 3.091 358s
+drift minibatch 4: |g| 2.866 388s
+{
+ "warmup_grad_norms": [
+  5.080987930297852,
+  4.584353923797607,
+  2.771476984024048,
+  3.090686798095703
+ ],
+ "step_grad_norm": 2.8659415245056152,
+ "u_norm": 3907.93798828125,
+ "u_absmax": 1.0104267597198486,
+ "u_mean_abs": 0.2585757374763489,
+ "secs": 388.31291031837463
+}
+=== direction exit 0 05:18:37
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11768.35it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+gate_theta0: 2/2 groups, 60s, last 28.4s
+gate theta0 group 0 secs 28.1 recon_eq False max |<Delta,Delta>| 9.176883967290573e-09 D_c {'turn': 1.7441119312665193e-06, 'perm': 1.5926768708640375e-06, 'random': 1.4263503505912238e-06, 'fixed16': 1.1662596780085307e-06, 'token': 5.2371400715501144e-06} recon_param_rel 1.4071997594002325e-06
+gate theta0 group 1 secs 28.4 recon_eq True max |<Delta,Delta>| 0.0 D_c {'turn': 0.0, 'perm': 0.0, 'random': 0.0, 'fixed16': 0.0, 'token': 0.0} recon_param_rel nan
+=== gate exit 0 05:19:45
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14270.28it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+{"lam": 5e-08, "clip_episode_all": 0.0031417065889050894, "clip_episode_A_nonzero": 0.003913005880318229, "clip_turn_all": 0.02501215024647643, "tok_delta_std_mean": 0.0006252273030895594}
+{"lam": 1e-07, "clip_episode_all": 0.028622509199472332, "clip_episode_A_nonzero": 0.03564942926323072, "clip_turn_all": 0.12388044157467194, "tok_delta_std_mean": 0.0012587899709615158}
+{"lam": 2e-07, "clip_episode_all": 0.13610011803096578, "clip_episode_A_nonzero": 0.16951314424074715, "clip_turn_all": 0.2167951121294175, "tok_delta_std_mean": 0.002511834267352242}
+{"lam": 3e-07, "clip_episode_all": 0.19905575227383185, "clip_episode_A_nonzero": 0.24792459356624005, "clip_turn_all": 0.2544088037214469, "tok_delta_std_mean": 0.003772732643483323}
+{"lam": 5e-07, "clip_episode_all": 0.27633131986391724, "clip_episode_A_nonzero": 0.34417156693185746, "clip_turn_all": 0.29955564812886204, "tok_delta_std_mean": 0.0062789217045065016}
+{"lam": 7e-07, "clip_episode_all": 0.3007706727765049, "clip_episode_A_nonzero": 0.37461086129367, "clip_turn_all": 0.32463722835520376, "tok_delta_std_mean": 0.008800799081654986}
+{"lam": 1e-06, "clip_episode_all": 0.3345657154759425, "clip_episode_A_nonzero": 0.4167026980283639, "clip_turn_all": 0.3448587099909741, "tok_delta_std_mean": 0.012562893229187466}
+{"lam": 1.5e-06, "clip_episode_all": 0.35440533222245363, "clip_episode_A_nonzero": 0.44141300588031823, "clip_turn_all": 0.35952579323752, "tok_delta_std_mean": 0.01884080948366318}
+{"lam": 2e-06, "clip_episode_all": 0.36469832673748526, "clip_episode_A_nonzero": 0.4542329643721896, "clip_turn_all": 0.3683607581753801, "tok_delta_std_mean": 0.025126591965090483}
+=== calibrate exit 0 05:52:57

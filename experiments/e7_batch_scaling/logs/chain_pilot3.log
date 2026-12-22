@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11027.05it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+gate_theta0_warm: 2/2 groups, 73s, last 35.1s
+gate theta0 warm group 0 secs 35.2 recon_eq False recon_rel 3.574332417083102e-07 max |<Delta,Delta>| 8.494408442436695e-12 G_norm2 75.638834819251 D_c {'turn': 3.854247833541685e-07, 'perm': 3.854247833541685e-07, 'random': 3.895137368019655e-07, 'fixed16': 3.3011284927962775e-07, 'token': 3.574332417083102e-07} recon_param_rel 1.799865131830718e-06
+gate theta0 warm group 1 secs 35.1 recon_eq True recon_rel 0.0 max |<Delta,Delta>| 0.0 G_norm2 0.0 D_c {'turn': 0.0, 'perm': 0.0, 'random': 0.0, 'fixed16': 0.0, 'token': 0.0} recon_param_rel nan
+maxrss_GB 13.449948
+=== gate warm exit 0 05:58:58
+=== mid lambda 3e-07
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14619.46it/s]
+/home/user/unitprobe/experiments/e7_batch_scaling/runs/theta_lam3e-07.pt
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 9803.03it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+{
+ "pool": "pilot",
+ "theta": "experiments/e7_batch_scaling/runs/theta_lam3e-07.pt",
+ "groups": 4,
+ "episode_rel_diff_joint_vs_mean_of_groups": 5.78369677052075e-08,
+ "turn_rel_diff_joint_vs_mean_of_groups": 4.4299204398624495e-08,
+ "logp_joint_equals_concat_per_group": true
+}
+=== decomp exit 0 06:00:16
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 9683.44it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+pilot_mid: 8/128 groups, 646s, last 128.2s
+pilot_mid: 16/128 groups, 859s, last 28.1s
+pilot_mid: 24/128 groups, 1101s, last 27.6s
+pilot_mid: 32/128 groups, 1285s, last 22.9s
+pilot_mid: 40/128 groups, 1482s, last 25.2s
+pilot_mid: 48/128 groups, 1701s, last 32.5s
+pilot_mid: 56/128 groups, 1927s, last 27.0s
+pilot_mid: 64/128 groups, 2147s, last 22.7s
+pilot_mid: 72/128 groups, 2364s, last 24.7s
+pilot_mid: 80/128 groups, 2551s, last 22.6s
+pilot_mid: 88/128 groups, 2741s, last 22.9s
+pilot_mid: 96/128 groups, 2949s, last 23.5s
+pilot_mid: 104/128 groups, 3173s, last 39.9s
+pilot_mid: 112/128 groups, 3393s, last 25.8s
+pilot_mid: 120/128 groups, 3608s, last 24.4s
+pilot_mid: 128/128 groups, 3826s, last 24.5s
+maxrss_GB 13.547392
+=== pilot exit 0 07:04:13

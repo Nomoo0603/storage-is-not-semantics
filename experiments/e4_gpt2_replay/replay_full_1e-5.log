@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12982.75it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+[full_lr1e-05] k=0 done at 408s: recompute:D(turn)=1.183e-06,N=1.14, rollout:D(turn)=0.6732,N=1.07
+[full_lr1e-05] k=1 done at 795s: recompute:D(turn)=0.2527,N=0.749, rollout:D(turn)=0.2427,N=0.743
+[full_lr1e-05] k=2 done at 1406s: recompute:D(turn)=0.4648,N=0.912, rollout:D(turn)=0.2974,N=0.91
+[full_lr1e-05] k=3 done at 1820s: recompute:D(turn)=0.5729,N=1.02, rollout:D(turn)=0.5846,N=1.04

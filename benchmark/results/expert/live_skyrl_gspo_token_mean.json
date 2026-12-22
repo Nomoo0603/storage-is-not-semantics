@@ -1,0 +1,132 @@
+{
+ "sut": "skyrl:gspo/token_mean",
+ "commit": "221519405c9870ad8aa8ad145e355eee24794a89",
+ "points": {
+  "on": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X3": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X5": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "pass",
+    "ok": true,
+    "rel_err": {
+     "mb1": 4.5796791359187195e-16,
+     "dp2": 4.5796791359187195e-16,
+     "pad": 0.0,
+     "split": 1.1449197839796799e-16
+    },
+    "na": [],
+    "L0": 0.01515148484854547
+   }
+  },
+  "off0.05": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X3": {
+    "ok": false,
+    "err": 1.0,
+    "scale_only": false,
+    "k": 0.6392872241241297,
+    "status": "fail"
+   },
+   "X5": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "fail",
+    "ok": false,
+    "rel_err": {
+     "mb1": 3.14592800829434e-16,
+     "dp2": 6.29185601658868e-16,
+     "pad": 9.43778402488302e-16,
+     "split": 0.034527746794146684
+    },
+    "na": [],
+    "L0": 0.022056747279698113
+   }
+  },
+  "off0.3": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X3": {
+    "ok": false,
+    "err": 1.0,
+    "scale_only": false,
+    "k": 0.49332685361089657,
+    "status": "fail"
+   },
+   "X5": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "fail",
+    "ok": false,
+    "rel_err": {
+     "mb1": 6.956650131223386e-16,
+     "dp2": 0.0,
+     "pad": 6.956650131223386e-16,
+     "split": 1.1909259551319868
+    },
+    "na": [],
+    "L0": 0.029923427682945578
+   }
+  }
+ }
+}

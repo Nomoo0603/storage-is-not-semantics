@@ -1,0 +1,32 @@
+=== full 1e-5 start 15:35:19
+=== 17:05:50 container reboot ~17:00 killed full 1e-5 (pid 5438, k=0 unfinished, no output) and chain3; relaunch as chain4 (deviation 4)
+=== full 1e-5 start 17:05:50 env[E4_RESUME=1]
+=== full 1e-5 exit 0 17:36:39
+=== compact 1e-5 start 17:36:39 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+E4 paused after checkpoint 2026-12-17 18:16:27.726204597 +0000 at 18:16:31; done-at lines: 1
+=== E4 resumed after E6 finished 19:43:19
+=== full 1e-5 skip (exists) 19:43:19
+=== compact 1e-5 start 19:43:19 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+=== E4 paused again at 19:46:17 (k=1 of compact 1e-5 had run ~3 min; resumes from the k=0 checkpoint of 18:16:27) for E6 exploratory arm (E6 amendment 3)
+=== E4 resumed after E6 amendment 3 arm 20:18:48
+=== full 1e-5 skip (exists) 20:18:48
+=== compact 1e-5 start 20:18:48 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+=== container stopped after 20:24 (last checkpoint write; reboot found at 22:23, uptime 1 min); chain4 relaunched 22:23:34
+=== full 1e-5 skip (exists) 22:23:34
+=== compact 1e-5 start 22:23:34 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+=== compact 1e-5 exit 0 22:49:23
+=== full 1e-6 start 22:49:23 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+=== full 1e-6 exit 0 23:10:29
+=== compact 1e-6 start 23:10:29 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+=== compact 1e-6 exit 0 23:29:19
+=== numerics full start 23:29:19 env[E4_RESUME=1]
+=== numerics full exit 0 23:30:09
+=== baseline full 1e-5 start 23:30:09 env[E4_RESUME=1]
+=== baseline full 1e-5 exit 0 23:36:18
+=== baseline compact 1e-5 start 23:36:18 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+=== baseline compact 1e-5 exit 0 23:42:07
+=== baseline full 1e-6 start 23:42:07 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+=== baseline full 1e-6 exit 0 23:46:52
+=== baseline compact 1e-6 start 23:46:52 env[E4_RESUME=1 E4_PARAM_MODES=recompute E4_CHUNK=6]
+=== baseline compact 1e-6 exit 0 23:53:31
+=== chain4 done 23:53:31

@@ -1,0 +1,504 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\title{Storage Is Not Semantics:\\ When the Row Layout of an Agent Trajectory Changes the Policy Gradient}
+\author{Noah Lkhagvajav \\ \small See the acknowledgment on AI assistance.}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agentic RL post-training frameworks often store one agent episode as several training
+rows: one per turn, one per compaction segment, or one per length-limited chunk. We ask
+when this storage choice silently becomes an optimisation hyperparameter.
+
+The answer depends on how the loss couples tokens within a row. We sort the failure
+modes into four kinds:
+\begin{enumerate}
+\item structural per-row weights, which are already known and fixed by per-row weights;
+\item detached per-row value weights, such as sequence-level rollout importance sampling,
+which are fixed by computing them per episode;
+\item differentiable dependence inside a clip, such as GSPO's sequence ratio;
+\item advantage-level dependence.
+\end{enumerate}
+Only the third kind needs new machinery:
+\begin{itemize}
+\item It is invisible when $\pi_\theta=\pi_{\text{old}}$ bitwise.
+\item A multiplicative per-row weight cannot undo a clip decision.
+\item One detached episode statistic $(\sum\delta, n)$, combined by a scatter-add or
+all-reduce, restores the episode objective exactly in real arithmetic (in fp32, up to
+summation order). Equivalently, a detached per-row
+shift of the old log-probabilities does, without changing the loss code.
+\end{itemize}
+We implement the statistic as an opt-in patch to verl's GSPO loss and per-micro-batch
+loss entry point. The patch has guards for the cases it does not cover and 127 tests
+against the framework's real code, including a producer that writes episode ids at advantage
+time. It is not run end to end inside verl; our own trainer runs it end to end (E8).
+
+Empirically, in a tabular toy:
+\begin{itemize}
+\item a previously reported 7.7\% learning gap between turn-level and episode-level GSPO
+at fixed hyperparameters vanishes in final reward once the learning rate is tuned;
+\item a small, statistically reliable slowdown remains: $-0.4\%$ in the area under the
+learning curve;
+\item a residual of about 12\% of the gap survives matching the clip rate.
+\end{itemize}
+On a real model, Qwen2.5-0.5B-Instruct, we ran a preregistered fixed-data gradient
+replay on 128 sampled multi-turn episodes. Storing turns as rows changes the per-minibatch
+GSPO gradient by 34--92\% of its minibatch sampling noise at every drift level tested. It
+never exceeds that noise, and it points in no consistent behavioural direction. The
+preregistered conditions clip far more episodes than production GSPO does. One exploratory
+point at a realistic clip rate gives 64\%.
+The same preregistered replay on GPT-2 (124M) gives 34--85\% at all twelve points, including
+the two at a realistic clip rate. Sub-noise per step is not harmless: in a preregistered
+batch-scaling experiment on two independent pools of 2048 GPT-2 episodes, the difference has a
+systematic part that does not average out. It equals the gradient's sampling noise at about
+59 groups of 8 [95\% CI 50, 74], each pool's estimates predict the other's directly observed
+batches, and segment lengths rather than cut placement explain it. That figure describes one
+update. In preregistered paired online runs, the per-step difference is about as large, but it
+decorrelates across steps: consecutive steps keep about two-thirds of the fixed-policy
+alignment, steps 16 apart about none. Its systematic part persists only marginally ($z=1.68$).
+Summed over 8-group steps, its expected horizon to reach the summed noise is 69 steps
+[31, $\infty$), at least about $4\times$ the fixed-policy 7.4; in the one observed trajectory
+the summed difference exceeded the summed noise from step 15 to 29 (one noisy path, not a
+test). An earlier exploratory
+accumulation horizon (15--26 steps) failed its preregistered test and is withdrawn.
+
+On twelve historical framework bugs, the same invariance relations run on one fixed
+batch detect as many bugs as our randomised harness. We therefore recommend tests, not a
+harness.
+
+The qualitative observation, the structural part and its fix, and the move-the-cut test
+are prior work. We have not shown an effect on real training outcomes.
+\end{abstract}
+
+\section{Introduction}
+GRPO-family objectives were defined for one prompt and one sampled response. Agent
+trajectories are longer: several model calls, interleaved tool outputs, and sometimes
+context compaction or sub-agents. Frameworks respond by storing an episode as several
+rows: verl's step-wise multi-output path, slime's segments, SkyRL's step-wise training,
+and compaction pipelines. Each row then passes through a loss written for one sequence.
+
+Whether that matters depends on the loss. A token-level PPO surrogate with episode-level
+advantages and a global token mean does not care where the cuts fall. GSPO's
+length-normalised \emph{sequence} ratio, computed per stored row, does. SkyRL issue
+\#1278 states it plainly: under step-wise training, ``GSPO \ldots will operate over one
+turn''. The structural half of the problem, rows acting as unintended weights, has a
+production-scale measurement and a fix (verl PR \#7580; outcome--mass alignment).
+
+We ask the general question: \emph{when does the storage representation of an agent
+trajectory become an unintended optimisation hyperparameter?} We keep two things apart.
+\begin{itemize}
+\item \emph{A difference is not a bug.} Segment-level ratios are legitimate when
+declared (HISPO, GSsPO, CM-GSPO). The issue is only a unit that follows storage silently.
+\item \emph{Equal losses are not equal gradients.} Every comparison here is made on
+per-token credit $\partial L/\partial\ell_t$ or on parameter gradients, never on loss
+values.
+\end{itemize}
+
+\paragraph{Contributions, with evidence levels.}
+\begin{enumerate}
+\item \textbf{A classification by fix (elementary).} Partition invariance is equivalent to
+the row loss being a sum of per-token terms (a tautology, Prop.~\ref{prop:additive}). The
+useful content is the four-way split of violations by what the dependence passes through,
+because that decides which fix works.
+\item \textbf{The type-(iii) correction (proof; framework patch).} Clip decisions cannot
+be undone by multiplicative weights (Remark~\ref{rem:weights}), but one episode-level
+statistic suffices (Prop.~\ref{prop:suffstat}). It can be delivered through the ratio or
+through shifted old log-probabilities, the latter without changing loss code. The verl
+patch, with an episode-id producer written at advantage time, has 127 tests. It is not run
+end to end inside verl (Sec.~\ref{sec:limits}); our own trainer runs it end to end (E8).
+\item \textbf{Measurements.}
+\begin{itemize}
+\item fair calibration in a toy (Sec.~\ref{sec:e3});
+\item fixed-data gradient replays on two pretrained language models with real sampled
+multi-turn trajectories (Secs.~\ref{sec:e4} and~\ref{sec:e6});
+\item a preregistered batch-scaling decomposition at a fixed policy (E7), and preregistered
+paired online runs (E8), both in Sec.~\ref{sec:e7};
+\item an ablation of testing approaches on twelve historical bugs (Sec.~\ref{sec:t1}).
+\end{itemize}
+\end{enumerate}
+
+\paragraph{What this paper does not show.} We do not show that the effect changes the
+outcome of real LLM training. The only training-outcome evidence is a toy in which the trust
+region is unnecessary. Our real-model training runs (E8: GPT-2, one toy game, 3--32
+iterations, one trajectory per arm) measure how the gradient difference accumulates, not task
+performance (Sec.~\ref{sec:limits}).
+
+\section{Setup}
+An episode $\tau$ has model tokens $t=1..n_\tau$, generated in contexts $h_t$. Write
+$\ell_t(\theta)=\log\pi_\theta(y_t\mid h_t)$ and $\delta_t=\ell_t-\ell_t^{\text{old}}$, and let
+$A_\tau$ be an episode-level advantage. A \emph{storage representation} $P$ assigns tokens
+to rows without changing any $h_t$. A framework maps rows to a scalar loss $L_P(\ell)$. Its
+per-token \emph{credit} is $c^P_t=\partial L_P/\partial\ell_t$, and its parameter gradient
+is $g_P=J^\top c^P$, where $J$ is the token-by-parameter Jacobian of $\ell$.
+
+In the unit-ratio family, each unit $u$ (a row, or the whole episode) has
+$s_u=\exp(m_u)$, where $m_u$ is the mean of $\delta$ over $u$. Each token incurs
+$\max(-s_uA,\,-\clip(s_u,1-\epsilon_l,1+\epsilon_h)A)$ with weight $w_t$. When the weights
+are equal within each unit, sequence-form GSPO and GSPO-token give the same credit:
+\begin{equation}
+c_t=-w_t\,A\,s_{u(t)}\,a_{u(t)},\qquad a_u=\mathbb{1}[\text{clip inactive on the gradient side for }u].
+\end{equation}
+Token-level PPO is the case $u=\{t\}$. Discrepancies are measured against the intended
+episode unit: $D=\|g_P-g_\tau\|/\|g_\tau\|$, $C=\cos(g_P,g_\tau)$, and the credit-space
+analogue $D_c$.
+
+\section{Theory}\label{sec:theory}
+\begin{lemma}[credit and gradient]
+$g_P-g_Q=J^\top(c^P-c^Q)$. Equal credit implies an equal gradient for every model. The
+converse holds when the score vectors are linearly independent, and fails on
+$\ker J^\top$. Equal scalar losses imply neither.
+\end{lemma}
+Under Adam with $\epsilon_{\text{Adam}}\to0$, a constant positive rescaling of every
+gradient is harmless. A scale that depends on the step, the batch or the number of rows is
+not. With $\beta_1=0$ and no bias correction, the second update is
+$c_2g_2/\sqrt{\beta_2(1-\beta_2)c_1^2g_1^2+(1-\beta_2)c_2^2g_2^2}$, which depends on
+$c_2/c_1$. Global gradient-norm clipping makes even a constant scale matter whenever the
+threshold binds.
+
+\begin{proposition}[storage invariance; a tautology]\label{prop:additive}
+Let the loss be $\sum_{\text{rows}}F(\text{row})$ plus terms constant in $\ell$. Its
+credits are invariant under every re-partition of every episode, for all $\ell$, iff
+$F(R)=\sum_{t\in R}f_t(\ell_t)+c(R)$, where $f_t$ does not depend on which row contains
+$t$ and $c(R)$ is constant in $\ell$.
+\end{proposition}
+\begin{proof}
+($\Leftarrow$) The credit of $t$ is $f_t'(\ell_t)$ in every partition. ($\Rightarrow$)
+Define $f_t'$ as $t$'s credit in the all-singletons partition. For any row $R$,
+invariance gives $\partial F(R)/\partial\ell_t=f'_t(\ell_t)$ for all $t\in R$. Hence
+$F(R)-\sum_{t\in R}f_t$ has zero gradient in $\ell$.
+\end{proof}
+The per-row token mean, $F(R)=-A|R|^{-1}\sum_{t\in R}\ell_t$, fails: its credit depends on
+$|R|$. We classify the violations by what the dependence passes through:
+\begin{enumerate}
+\item[(i)] \emph{Structural weights}: per-row token means, seq-mean-token-sum modes,
+per-row KL normalisation. Fixed exactly by detached per-row weights from episode
+structure (verl \#7580, outcome--mass alignment).
+\item[(ii)] \emph{Detached value weights}: verl's sequence-level rollout IS and RS. These
+are computed from $\log\pi_{\text{old}}-\log\pi_{\text{rollout}}$, or from the current
+log-probabilities detached in bypass mode. Fixed exactly by computing them per episode
+and broadcasting.
+\item[(iii)] \emph{Differentiable dependence inside a clip}: GSPO-type sequence ratios.
+Whether $t$ gets any gradient depends on the current $\delta$ of other tokens in its row.
+\item[(iv)] \emph{Advantage-level}: for example, a reward KL summed per row (verl
+\#8984).
+\end{enumerate}
+
+\begin{proposition}[on-policy invisibility]\label{prop:onpolicy}
+If $\delta\equiv0$, every $s_u=1$ and no clip is active, so $c_t=-w_tA_\tau$. Only types
+(i)--(ii) are visible.
+\end{proposition}
+The hypothesis needs a bitwise-identical recompute. In practice a bf16 recompute with a
+different micro-batch composition is not bitwise equal; verl logs
+\texttt{old\_logprobs\_mismatch\_count} for this reason. Bypass mode uses sampler
+log-probabilities, so $\delta\neq0$ from the first minibatch. At GSPO's
+$\epsilon\approx4\cdot10^{-4}$, numerical $\delta$ can already move clip decisions.
+
+\begin{remark}[weights versus shifts]\label{rem:weights}
+Let an episode be stored in rows $R_1..R_m$, $m\ge2$.
+\begin{enumerate}
+\item[(a)] For any $\tilde L=\sum_jw_jL^{\mathrm{GSPO}}(R_j)$ with detached $w_j\ge0$,
+there are data with $m_{R_1}>\log(1+\epsilon_h)\ge m_\tau$ and $A>0$. On such data
+$\tilde c_t=w_1\cdot0=0$ for $t\in R_1$, while $c^\tau_t\ne0$.
+\item[(b)] Shifting old log-probabilities by $m_{R_j}-m_\tau$ (detached) for $t\in R_j$
+makes every row's mean log-ratio $m_\tau$. The unchanged per-row loss then reproduces the
+episode credit, including its clip decisions.
+\end{enumerate}
+\end{remark}
+Part (a) is $0\cdot w=0$. With no clip active, a weight $w_j=\exp(m_\tau-m_{R_j})$ that
+uses episode information does restore the credit; only row-local weights cannot. Together,
+(a) and (b) say that the type-(iii) fix is one episode-level scalar crossing row
+boundaries, and that weight-based fixes cannot supply it. This is consistent with \#7580's
+own statement that \texttt{loss\_weight} is ``not a channel for importance ratios''.
+
+\begin{proposition}[sufficient statistic]\label{prop:suffstat}
+Suppose a token's credit depends on other tokens only through
+$\Phi_\tau=\bigoplus_{t\in\tau}\varphi(\delta_t)$ for a commutative monoid $\oplus$. For GSPO,
+$\Phi_\tau=(\sum\delta,n)$. Then the following is exact under any partition, given equal
+token weights within rows:
+\begin{enumerate}
+\item each row contributes its detached partial aggregate;
+\item a scatter-add or all-reduce keyed by episode combines the partials;
+\item each token uses $\hat s_t=\exp(\ell_t-\sg[\ell_t]+\sg[m_\tau])$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$\hat s_t$ has value $s_\tau$ and $\partial\hat s_t/\partial\ell_t=s_\tau$. Clip activity is
+a function of the value, so the credit equals $-w_tAs_\tau a_\tau$.
+\end{proof}
+The statistic must be evaluated at the \emph{current} parameters before any row of the
+episode is back-propagated. There are three ways:
+\begin{itemize}
+\item Co-locate an episode's rows in one micro-batch: no extra compute.
+\item Run one extra no-grad forward: $+\tfrac13$ of a forward--backward, about
+$+\tfrac14$ with activation checkpointing. It is exact only if that forward is
+numerically identical to the training forward.
+\item Retain graphs.
+\end{itemize}
+We conjecture, without proof, that quantile-type aggregates need all of an episode's
+$\delta$.
+
+\paragraph{A drift-heterogeneity model (sketch).} Suppose $\delta$ within an episode is
+exchangeable with variance $\sigma^2$ and correlation $\rho$. For a unit of size $k$ in an
+episode of size $n$, $\mathrm{Var}(m_u-m_\tau)=\sigma^2(1-\rho)(1/k-1/n)$. With clipping, the
+credit change is dominated by \emph{clip-status mismatch} between unit and episode. Its
+probability is a bivariate-normal orthant computation. The driver is $\sigma^2(1-\rho)$
+relative to the clip band, not the drift size. This is a textbook design-effect
+calculation, and Sec.~\ref{sec:e3} does not validate it (see there).
+
+\paragraph{A constructed example.} Token ratios $(a,a^{-2},a)$ with $a=0.99$ and
+$\epsilon=(3\cdot10^{-4},4\cdot10^{-4})$. Along a hand-picked direction
+$\mathrm{d}\ell/\mathrm{d}u=(1,1,-1)$:
+\begin{itemize}
+\item the joined episode gives $-1/3$;
+\item the two-row storages give $-0.330$ and $+0.330$, with losses within $0.4\%$;
+\item both corrections restore $-1/3$.
+\end{itemize}
+In the full parameter space of a tabular softmax policy, the two storages' gradients are
+orthogonal, not opposite. The example shows that equal losses do not imply equal updates.
+It says nothing about prevalence.
+
+\section{Fair calibration in a toy (synthetic demonstration)}\label{sec:e3}
+\emph{Protocol committed before tuning.} A tabular multi-turn task with 600-iteration
+runs. Each arm got an equal-budget grid over (learning rate, clip scale) on three
+calibration seeds, followed by a paired evaluation on 30 new seeds (867 runs). An earlier
+experiment, E1, used one learning rate and the paper's $\epsilon$ for both arms. It found
+segment-level GSPO 7.7\% worse in final reward.
+
+\begin{itemize}
+\item \textbf{The preregistered primary endpoint is uninformative.}
+\begin{itemize}
+\item All tuned arms sit at the edge of the learning-rate grid, with final reward near
+the ceiling of 1.0.
+\item At that learning rate, even the paper's $\epsilon$ reaches the ceiling for both
+units. So the learning rate alone closes E1's final-reward gap.
+\item The equivalence result (difference $-0.0006$ $[-0.0016,0.0004]$) is therefore not
+evidence.
+\end{itemize}
+\item \textbf{Learning speed:} tuned segment GSPO has a reliably smaller area under the
+learning curve, $-0.0038$ $[-0.0047,-0.0029]$ ($-0.4\%$). At every finite $\epsilon$ in the
+calibration table it is $0.004$--$0.006$ lower.
+\item \textbf{Clip rate.} At E1's settings, turn-level ratios zero 19.5\% of tokens, against
+14.1\% for episode-level ratios.
+\begin{itemize}
+\item Widening $\epsilon$ by $1.5\times$ to match the clip rate closes 88\% of the gap.
+\item The remaining $-0.0046$ $[-0.0054,-0.0037]$ is reliable. The matched-rate arm's
+gradient still has cosine $0.95$ to the episode gradient: matching the clip \emph{rate}
+does not match \emph{which} tokens are clipped.
+\end{itemize}
+\item \textbf{The reward-optimal $\epsilon$ did not move.} It is ``no clip'' for both units.
+An earlier draft's claim that storage ``moves the optimal $\epsilon$'' is withdrawn.
+\item \textbf{The correction matches the episode arm:} its rewards are bit-identical for
+88--159 iterations, after which they diverge through floating-point summation order.
+Three seeds never diverge.
+\item \textbf{The mismatch model is not validated here.}
+\begin{itemize}
+\item The segment-unit variance agreement is close to an identity, because the
+correlation is estimated from the same turns.
+\item The one out-of-sample check is off by $2.7$--$3\times$.
+\end{itemize}
+\end{itemize}
+Clipping never helps in this toy, so it cannot show what happens when the trust region
+is needed. A second preregistered protocol (E3b) tried to make it help, adding PPO epochs
+(4 or 8) and reward noise ($p\in\{0.05,0.3\}$). In all three regimes the best clipped
+configuration beat the best unclipped one by at most $0.0010$ in final reward, against a
+pass criterion of $0.02$. As preregistered, E3b stopped there. We could not build a toy in
+which clipping helps, so the toy evidence says nothing about the regime that matters. Only
+the AUC advantage of clipping grew with epochs and noise ($+0.005$ to $+0.012$); that
+observation is exploratory and was not a criterion.
+
+\section{Gradient replay on a pretrained model (real-model evidence)}\label{sec:e4}
+\input{e4_section.tex}
+
+\section{Gradient replay on a modern instruct model (real-model evidence)}\label{sec:e6}
+\input{e6_section.tex}
+
+\section{Does the discrepancy average out with batch size or over steps? (preregistered)}\label{sec:e7}
+\input{e7_section.tex}
+
+\section{Which tests find these defects? (framework reproduction)}\label{sec:t1}
+We ran four arms on twelve historical bugs from verl, slime, SkyRL, OpenRLHF, prime-rl and
+transformers. Each bug was built from the real code at its pre- and post-fix commits.
+\begin{itemize}
+\item \textbf{A3:} our randomised harness (relations, declarations, reference,
+off-policy points, shrinking).
+\item \textbf{A1:} a reference check alone.
+\item \textbf{polgrad~0.2.1}'s \texttt{assert\_conforms}.
+\item \textbf{Fixed batch:} the harness's own invariance relations on one fixed batch,
+with strict equality and no search. These are micro-batch, DP, move the cut, loss
+equality across layouts, and padding width. They run through the harness's glue, so this
+arm is an ablation, not independent maintainer tests.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+& A1 (ref) & A3 (harness) & polgrad 0.2.1 & relations, one batch\\\midrule
+bugs detected (of 12) & 3 & 9 & 2 (2/2 in scope) & 7\\
+false positives on fixed code & 0 & 0$^\dagger$ & 0 & 1$^\ddagger$\\\bottomrule
+\end{tabular}
+\caption{Detection on twelve historical bugs (8 built, 4 held-out). A1 $\cup$ fixed batch
+detects 10/12; at $n=12$ this is indistinguishable from A3. $^\dagger$After four revisions
+on these bugs. $^\ddagger$A tolerance artifact; three with a different, equally defensible
+choice of fixed commit for one bug.}
+\end{table}
+
+As an ablation, this shows that the harness's search, declarations and shrinking added no
+detection on this set. Its scale-tolerant oracle misses two rescaling bugs. Those are
+constant within a run, so they matter only under gradient-norm clipping or mixed loss
+terms.
+
+On current slime and SkyRL GSPO code, move-the-cut passes at $\sigma=0$ and fails at
+$\sigma=0.05$. This is Prop.~\ref{prop:onpolicy} on real framework code. Under strict
+equality, move-the-cut fails for every sequence-ratio objective, so it must be run
+against the \emph{declared} ratio unit.
+
+Our recommendation is modest:
+\begin{itemize}
+\item framework suites should run these relations, with move-the-cut at an off-policy
+point against the declared unit;
+\item polgrad-style conformance should cover the loss.
+\end{itemize}
+
+\section{Related work}
+\begin{itemize}
+\item \textbf{GSPO} defines the sequence ratio and its token form.
+\item \textbf{SkyRL \#1278} records the step-wise observation.
+\item \textbf{verl \#7580} and \textbf{outcome--mass alignment} treat the structural
+dependence, with training impact.
+\item \textbf{verl \#8984} introduces the move-the-cut gradient test, for summed reward
+KL.
+\item \textbf{verl \#8637} adds minibatch-invariance tests, including a known failure
+where rejected tokens pollute the sequence ratio (\#8636).
+\item \textbf{polgrad} provides typed reference semantics and conformance, with no notion
+of a multi-row episode.
+\item Intentional segment-level ratios appear in \textbf{HISPO}, \textbf{GSsPO},
+\textbf{CM-GSPO}, \textbf{A$^2$TGPO} and the ``Chunked MDP'' view. Our toy suggests that
+units should be compared at matched clip rates, and that matching the rate still leaves a
+residual.
+\item \textbf{ARLArena} (built on verl) segments each trajectory into single-turn samples
+and reports that ``sequence-level clipping'' (GSPO) is stable where tolerant clipping
+collapses. Its public code (commit \texttt{a25a2a22}, vendored verl 0.5.0.dev) confirms
+this for its WebShop and ALFWorld GSPO scripts. Each environment step is stored as its own
+row, and the vendored GSPO loss takes the ratio per row, so the ``sequence-level'' ratio is
+a turn-level ratio (finding~009; read from code, not run). Its math/TIR pipeline instead
+concatenates the turns into one row per episode and masks tool outputs, so there the ratio
+is episode-level. One label thus covers two units, set by storage. We have not checked that
+this commit produced the reported runs, nor whether the unit would change the ranking. That
+is a question for the authors.
+\item \textbf{VeXact} makes the analogous claim for numerics: training--inference mismatch
+``changes the effective optimization problem''. Ours concerns storage.
+\item \textbf{verl \#9130} (open) fixes a Dr.GRPO divisor that depended on the padded
+micro-batch width, a layout-dependent scale that acts as a weight.
+\item For factored action spaces, the clip unit was already known to change the PPO
+update.
+\item Silent-error detection in training more broadly is studied by \textbf{TrainCheck},
+\textbf{TTrace} and \textbf{$\mu$PRL}.
+\end{itemize}
+\texttt{NOVELTY.md} in the repository gives the full ledger with sources.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{No training-outcome result on a modern model.} The only training-outcome
+evidence is a toy whose trust region is unnecessary. E8's online runs use GPT-2 on a toy game
+for 3--32 iterations per arm and make no performance claim.
+\item \textbf{E4's scope is narrow.}
+\begin{itemize}
+\item It uses GPT-2 (124M), one toy environment, one rollout batch per dataset
+(pseudo-replication), and CPU fp32 training numerics.
+\item Its coherence estimate uses three pairs of minibatches within one rollout batch, and the
+preregistered coherence rule is inflated by a negative baseline. Its exploratory
+accumulation horizon failed E7's preregistered test and is withdrawn (Sec.~\ref{sec:e7}).
+\item Its \texttt{rollout} mode compares an fp32 trainer against a bf16 GPT-2 sampler.
+GPT-2's logit scale makes that gap much larger than a production bf16-vs-bf16 gap, so
+those numbers are labelled and not used for claims about practice.
+\item Its game's turn-stop rule ends a turn at the first newline once the text contains any
+digit, so most turns end before the model writes its ``Guess:'' line (10.2\% of
+full-history turns contain one). The parsed action is usually the first number mentioned.
+The storage-unit measurement compares the loss on the same real tokens and is unaffected,
+but E4's data are a weak stand-in for an agent task. This was found while building E6, before
+any E4 result was read, and E6 fixes the rule before collection.
+\end{itemize}
+\item \textbf{E7 is a fixed-policy measurement, E8 one short trajectory per arm.} GPT-2, one toy
+game, complete groups of 8. E7 uses one drift direction. It shows a systematic part that does not
+average out with batch size at one $\theta$, and its $n^\ast$ is not a production estimate. E8
+finds that part decorrelating across online steps. Its persistence test passes narrowly
+($z=1.68$ against 1.645), with a jackknife that treats correlated iterations as exchangeable.
+E8 makes no claim about task performance. Of E7's three secondary runs, high drift completed
+after this version and is not yet reported, low drift was interrupted, and the second context
+format was not started.
+\item \textbf{E6 is small.} Qwen2.5-0.5B-Instruct, one rollout batch of 128 episodes, four
+minibatches, two preregistered learning rates and one exploratory one, a CPU fp32 trainer
+with a bf16 sampler. It measures one rollout batch's worth of drift, not a training run;
+its nine points are not independent replicates.
+\begin{itemize}
+\item Its preregistered conditions are outside the realism band: 42--79\% of tokens are
+zeroed (episode unit, token-weighted). Two likely reasons are short episodes, so each ratio averages about 70 tokens, and a
+fresh Adam state, whose first steps move every parameter by about the learning rate. The
+second reason is untested. Only one exploratory point is inside the band.
+\item It keeps only the dot products of $g_{\mathrm{turn}}-g_{\mathrm{ep}}$ with two
+behaviour directions, so it cannot say whether the difference accumulates across steps.
+\item Parameter-space differences below about $10^{-4}$ are fp32 noise on this model.
+\end{itemize}
+\item \textbf{The correction is not run end to end inside verl.}
+\begin{itemize}
+\item It is wired into verl's per-micro-batch loss with guards: it refuses
+\texttt{seq-mean-*} aggregation, rollout IS weights, and split episodes.
+\item Episode ids are produced at advantage time, but the worker-side fetch is not traced,
+and mini-/micro-batch splits can separate an episode's rows (the option then raises).
+\item Co-location is not guaranteed under dynamic batch sizing.
+\item The extra-forward mode is not wired.
+\end{itemize}
+\item \textbf{The bug benchmark is small} (12 bugs), and it was read before both the
+harness relations and the fixed-batch tests were written.
+\item \textbf{Some sources were read indirectly.} Paper full texts behind blocked hosts
+were read through abstracts and mirrors (\texttt{NOVELTY.md}).
+\end{itemize}
+
+\section*{Acknowledgment of AI assistance}
+The code, experiments and text of this paper were produced with substantial assistance
+from an AI coding agent working under the author's direction. An AI-generated adversarial
+review is included in the repository (\texttt{reviews/}), along with the changes it
+caused. Every number in this paper is produced by a committed script whose raw output is
+in the repository. Protocols were committed before their confirmatory runs, and
+deviations and amendments are logged with timestamps.
+
+\section*{Reproducibility}
+\begin{itemize}
+\item Code, protocols and raw outputs: \url{https://github.com/Nomoo0603/storage-is-not-semantics}.
+\item One command: \texttt{python reproduce.py} re-runs the mechanism checks and the
+correction's tests, and recomputes every committed E7 and E8 analysis.
+\item Documents: \texttt{NOTE.md} (technical note), \texttt{THEORY.md},
+\texttt{EXPERIMENTS.md}, \texttt{NOVELTY.md}.
+\item The minimal reproducer: \texttt{minimal\_repro.py}.
+\item The patch and its tests: \texttt{correction/}.
+\item Experiments, each with its protocol and raw outputs:
+\begin{itemize}
+\item \texttt{experiments/e3\_calibration};
+\item \texttt{experiments/e4\_gpt2\_replay};
+\item \texttt{experiments/e6\_qwen\_replay};
+\item \texttt{experiments/e7\_batch\_scaling};
+\item \texttt{experiments/e8\_online};
+\item \texttt{benchmark/}.
+\end{itemize}
+\item Framework pins: \texttt{frameworks.lock}.
+\end{itemize}
+
+\end{document}

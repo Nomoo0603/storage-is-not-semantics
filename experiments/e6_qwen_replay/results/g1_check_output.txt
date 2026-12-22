@@ -1,0 +1,12 @@
+$ nice -n 19 .venv/bin/python -I experiments/e6_qwen_replay/smoke/g1_check.py   (2026-12-17 ~18:02 UTC, 1 thread)
+row lengths [360, 316, 377] prefix 256
+shared2 vs full2 max|d| 0.0 equal True
+full3 vs full2   max|d| 1.1175870895385742e-07
+shared3 vs shared2 max|d| 1.1175870895385742e-07
+full1 vs full2 (row 0) max|d| 0.0
+mean |logp| 0.21218006312847137
+Reading: the two implementations agree bitwise on G1's 2-episode batch, and both change at the
+1e-7 level when a third, longer row changes the padded width. So 0.0 is a property of the CPU
+fp32 kernels on that batch, not a comparison of a function with itself. G1's gradient difference
+(1.39e-5 relative) comes from the backward pass: gradients of the repeated KV cache are summed in
+a different order.

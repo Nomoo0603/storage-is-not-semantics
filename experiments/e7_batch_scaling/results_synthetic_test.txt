@@ -1,0 +1,39 @@
+compact stats reproduce estimates and SEs: True
+## r0  (pool synthetic, full, 160 groups, 160 informative)
+- episode-unit clip fraction (all tokens / A≠0 tokens): 0.100 / 0.100; turn-unit: 0.100; in band [0.05, 0.30]: True
+- gate, correction credit bitwise equal to episode credit at every group: True; fp parameter-gradient rel. diff (separate VJPs): 
+- sketch check (sketched/exact − 1 for |S|²): G 0.00, turn -0.01, perm 0.02, random -0.03, fixed16 0.01, token -0.02
+- largest single-group share of jackknife variance (θ_turn): 0.062
+- sign-flip null (|z|>1.96 should be ~5%): 0.015 (z mean -0.05, sd 0.74)
+
+| unit | θ = 1/n* | z | n* (95% CI), groups | class | β² = |b|²/|μ|² | κ (along μ) | cos(b, μ) | σ²_Δ/σ²_G | ρ at n = 8 / 64 / 512 |
+|---|---|---|---|---|---|---|---|---|---|
+| turn | 0.008 ± 0.000286 | 26.83 | 130.105 [121.249, 140.358] | within production batch sizes (n* <= 512 groups) | 0.085 | -0.005 | -0.02 | 0.798 | 0.93 / 1.14 / 2.18 |
+| perm | 0.005 ± 0.000292 | 18.49 | 185.229 [167.477, 207.192] | within production batch sizes (n* <= 512 groups) | 0.060 | -0.002 | -0.01 | 0.798 | 0.92 / 1.07 / 1.89 |
+| random | -0.000268 ± 0.000197 | -1.36 | ∞ [8396.071, ∞] | beyond production batch sizes (n* > 512 groups) | -0.003 | -0.006 | nan | 0.797 | 0.89 / 0.88 / 0.81 |
+| fixed16 | 0.000676 ± 0.000212 | 3.18 | 1479.452 [915.842, 3846.733] | beyond production batch sizes (n* > 512 groups) | 0.007 | -0.005 | -0.05 | 0.798 | 0.90 / 0.92 / 1.07 |
+| token | 0.091 ± 0.001 | 81.59 | 10.962 [10.705, 11.232] | within production batch sizes (n* <= 512 groups) | 1.012 | 0.006 | 0.01 | 0.797 | 1.24 / 2.58 / 6.89 |
+
+- exploratory (not preregistered): component of b_turn orthogonal to μ, n*_⊥ = 130.144 [121.231, 140.473] groups (the part along μ only rescales the step)
+
+- |b_turn − b_perm|² / |b_turn|² = 1.793 ± 0.071 (boundary placement beyond the length distribution)
+- E4's accumulation prediction (T_c at n = 8 groups in 15–26 steps; T_c = (n* − n_×)/n): T_c(8) = 3.286 [3.008, 3.620] → **fails**
+
+Direct observation, turn unit, one fixed partition into disjoint batches (pairs independent):
+
+| n | pairs | mean |Δ_B|² | mean ⟨Δ_B, Δ_B'⟩ | mean |g_B − g_B'|²/2 | ρ²_obs |
+|---|---|---|---|---|---|
+| 1 | 80 | 8.823 ± 0.027 | 0.067 ± 0.024 | 10.982 ± 0.127 | 0.803 |
+| 2 | 40 | 4.445 ± 0.015 | 0.073 ± 0.018 | 5.511 ± 0.081 | 0.807 |
+| 4 | 20 | 2.259 ± 0.010 | 0.082 ± 0.010 | 2.713 ± 0.047 | 0.833 |
+| 8 | 10 | 1.171 ± 0.007 | 0.085 ± 0.009 | 1.345 ± 0.043 | 0.870 |
+| 16 | 5 | 0.628 ± 0.005 | 0.095 ± 0.003 | 0.667 ± 0.036 | 0.942 |
+| 32 | 2 | 0.360 ± 0.004 | 0.077 ± 0.003 | 0.334 ± 0.012 | 1.078 |
+| 64 | 1 | 0.218 ± nan | 0.083 ± nan | 0.165 ± nan | 1.320 |
+sign-flip null rate: 0.015
+sketch check: {'G': np.float64(0.004), 'turn': np.float64(-0.0063), 'perm': np.float64(0.0152), 'random': np.float64(-0.0274), 'fixed16': np.float64(0.006), 'token': np.float64(-0.0225)}
+cross-pool prediction checks: 18 failures: 0
+pooled N=320: U_turn 0.0874 vs true 0.0900 (se 0.0022)
+pooled directory reruns compactly with identical results: True  
+coverage of |b|^2 by 95% jackknife intervals over 6 replicates: {'turn': 6, 'perm': 6, 'random': 6, 'fixed16': 6, 'token': 6}
+PASS

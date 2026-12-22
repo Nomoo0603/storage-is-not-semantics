@@ -1,0 +1,10 @@
+# name        repo                                 commit                                    commit-date
+slime         https://github.com/THUDM/slime        8ec3d9edd9d19ac08e989770dad502f9e3d4db89  2026-12-04
+miles         https://github.com/radixark/miles     6a304fee62123f5ae8fa467aab260170cd75c040  2026-12-14
+verl          https://github.com/volcengine/verl    6e278ed7f19cb8098dec27729f75d6ba22aab7f7  2026-12-14
+trl           https://github.com/huggingface/trl    a7eb9226d69424e43ad09fb1c642e0db8a52fe02  2026-12-14
+prime-rl      https://github.com/PrimeIntellect-ai/prime-rl 8b7ae88b54214037be59c356c2c616a1c4e82f7a 2026-12-14
+SkyRL         https://github.com/NovaSky-AI/SkyRL   221519405c9870ad8aa8ad145e355eee24794a89  2026-12-10
+nemo-rl       https://github.com/NVIDIA-NeMo/RL     ecdd593015841fa0d46656b0ccd1d17ba6abf48b  2026-12-14
+OpenRLHF      https://github.com/OpenRLHF/OpenRLHF  83b31eca3a5cf17afb46263cb33d518f519cffb9  2026-11-27
+ROLL          https://github.com/alibaba/ROLL       344f0838734a18def8f60a27e4b965b63cca9afe  2026-12-09

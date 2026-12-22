@@ -1,0 +1,25 @@
+{
+ "pool": "pilot",
+ "mode": "full",
+ "theta": "None",
+ "groups": 2,
+ "K": 131072,
+ "n_params": 124439808,
+ "vec_names": [
+  "G",
+  "turn",
+  "perm",
+  "random",
+  "fixed16",
+  "token"
+ ],
+ "units": [
+  "turn",
+  "perm",
+  "random",
+  "fixed16",
+  "token"
+ ],
+ "batched_vjp": false,
+ "secs": 62.95075249671936
+}

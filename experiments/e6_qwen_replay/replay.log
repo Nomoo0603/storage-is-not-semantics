@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 113/290 [00:00<00:00, 1110.62it/s]Loading weights:  78%|███████▊  | 225/290 [00:00<00:00, 980.06it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1015.21it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+[traj lr1e-06] step k=0 at 154s peak RSS 9.72 GB
+[traj lr1e-06] step k=1 at 259s peak RSS 9.73 GB
+[traj lr1e-06] step k=2 at 395s peak RSS 9.82 GB
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:34,  8.29it/s]Loading weights:  59%|█████▉    | 171/290 [00:00<00:00, 855.87it/s]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 882.75it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 814.70it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+[measure lr1e-06] k=0 done at 339s peak RSS 11.00 GB
+[measure lr1e-06] k=1 done at 674s peak RSS 11.00 GB
+[measure lr1e-06] k=2 done at 1040s peak RSS 11.08 GB
+[measure lr1e-06] k=3 done at 1453s peak RSS 11.08 GB
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:34,  8.34it/s]Loading weights:  68%|██████▊   | 196/290 [00:00<00:00, 1057.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 940.73it/s] 
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+[traj lr1e-05] step k=0 at 102s peak RSS 9.71 GB
+[traj lr1e-05] step k=1 at 201s peak RSS 9.71 GB
+[traj lr1e-05] step k=2 at 311s peak RSS 9.71 GB
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:39,  7.40it/s]Loading weights:  70%|███████   | 203/290 [00:00<00:00, 1005.26it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 904.12it/s] 
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+[measure lr1e-05] k=0 done at 384s peak RSS 10.99 GB
+[measure lr1e-05] k=1 done at 762s peak RSS 10.99 GB
+[measure lr1e-05] k=2 done at 1120s peak RSS 10.99 GB
+[measure lr1e-05] k=3 done at 1493s peak RSS 10.99 GB

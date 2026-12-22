@@ -1,0 +1,576 @@
+{
+ "sut": "slime-2457@pre",
+ "arms": {
+  "A0": {
+   "arm": "A0",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 0.13
+  },
+  "A1": {
+   "arm": "A1",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 0.58
+  },
+  "A2": {
+   "arm": "A2",
+   "oracles": [
+    "ref",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14"
+   ],
+   "trials": 60,
+   "detections": 0,
+   "scales": 0,
+   "errors": 0,
+   "first": null,
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": null,
+   "error_examples": [],
+   "p_detect": 0.0,
+   "seconds": 1.52
+  },
+  "A3": {
+   "arm": "A3",
+   "oracles": [
+    "ref",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R06",
+    "R07",
+    "R08",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 39,
+   "scales": 20,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "R15",
+    "sigma": 0.05,
+    "err": 0.8128053585380591,
+    "k": 1.1075153022380277,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.05,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R15": {
+     "fail": 35,
+     "scale": 24,
+     "na": 0,
+     "error": 0
+    },
+    "R16": {
+     "fail": 37,
+     "scale": 15,
+     "na": 0,
+     "error": 0
+    },
+    "R17": {
+     "fail": 35,
+     "scale": 24,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R08": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 3,
+    "positions": 3,
+    "sigma": 0.0,
+    "rewards": [
+     -0.02961617696670893,
+     0.4257726160250517
+    ],
+    "row_lens": [
+     1,
+     2
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "oracle": "R15",
+    "steps": 11,
+    "err": 0.6329920158445673,
+    "k": 1.0886612877004038
+   },
+   "error_examples": [],
+   "p_detect": 0.65,
+   "seconds": 3.04
+  },
+  "A3on": {
+   "arm": "A3on",
+   "oracles": [
+    "ref",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R06",
+    "R07",
+    "R08",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 39,
+   "scales": 20,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "R15",
+    "sigma": 0.0,
+    "err": 0.8302068166806048,
+    "k": 1.1039203004053253,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.0,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R15": {
+     "fail": 35,
+     "scale": 24,
+     "na": 0,
+     "error": 0
+    },
+    "R16": {
+     "fail": 37,
+     "scale": 15,
+     "na": 0,
+     "error": 0
+    },
+    "R17": {
+     "fail": 35,
+     "scale": 24,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R08": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 3,
+    "positions": 3,
+    "sigma": 0.0,
+    "rewards": [
+     -0.02961617696670893,
+     0.4257726160250517
+    ],
+    "row_lens": [
+     1,
+     2
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "oracle": "R15",
+    "steps": 9,
+    "err": 0.6329920158445673,
+    "k": 1.0886612877004038
+   },
+   "error_examples": [],
+   "p_detect": 0.65,
+   "seconds": 2.76
+  }
+ },
+ "bug": "slime-2457",
+ "side": "pre",
+ "commit": "d06df4d77a1fbcf7bdc48e13071cf649e670133a",
+ "meta": {
+  "id": "slime-2457",
+  "repo": "slime",
+  "fix": "58b08786",
+  "pre": "58b08786^",
+  "post": "58b08786",
+  "url": "https://github.com/THUDM/slime/pull/2457",
+  "what": "group reward normalisation counted segments, not rollouts",
+  "objective_source": "fix comment in batch_builder.py:219-221 @58b08786",
+  "class_known_at_design": "yes (accounting unit; findings/001 context)",
+  "test_added_by_fix": "tests/test_grouped_rewards.py (new)"
+ },
+ "applies": [
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R10",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17"
+ ],
+ "reference": {
+  "adv": "grpo",
+  "std_unbiased": true,
+  "adv_eps": 1e-06,
+  "pg": "ppo_clip",
+  "agg": "token_mean"
+ },
+ "rules_version": 3
+}

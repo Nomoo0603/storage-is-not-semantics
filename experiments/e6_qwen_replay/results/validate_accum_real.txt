@@ -1,0 +1,36 @@
+{
+ "mode": "real",
+ "episodes": 8,
+ "micro_batches": 2,
+ "TOK": 300,
+ "threads": 4,
+ "suffix_lens_by_sub_batch": [
+  [
+   [
+    57,
+    105
+   ],
+   [
+    82
+   ],
+   [
+    257
+   ]
+  ],
+  [
+   [
+    90,
+    57
+   ],
+   [
+    105,
+    105
+   ]
+  ]
+ ],
+ "sq_rel": 1.0332049207798056e-06,
+ "peak_rss_after_new_GB": 10.95,
+ "peak_rss_after_ref_GB": 10.95,
+ "rel_ep": 2.223414029738607e-05,
+ "cos_ep": 0.9999999997527902
+}

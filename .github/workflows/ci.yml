@@ -1,0 +1,18 @@
+# CPU only; clones each framework at its pinned commit (~6 repos, slow). Manual trigger only.
+# Not yet run on GitHub Actions. Locally on 2026-12-17: tests 30 passed, correction+tools 148 passed,
+# minimal_repro assertions passed, setup_correction.sh reproduced the patched worktree; setup.sh not re-run fresh.
+name: unitprobe
+on: [workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: ./scripts/setup.sh
+      - run: .venv/bin/python -m pytest -q tests
+      - run: ./scripts/setup_correction.sh
+      - run: .venv/bin/python minimal_repro.py
+      - run: .venv/bin/python -m pytest -q correction tools

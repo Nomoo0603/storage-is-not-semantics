@@ -1,0 +1,17 @@
+on-policy, a = 1
+  one row   [t1 t2 t3]:  loss -1.000000   dL/du -0.333333
+  two rows [t1][t2 t3]:  loss -1.000000   dL/du -0.333333
+  two rows [t1 t2][t3]:  loss -1.000000   dL/du -0.333333
+off-policy, a = 0.99
+  one row   [t1 t2 t3]:  loss -1.000000   dL/du -0.333333
+  two rows [t1][t2 t3]:  loss -0.996933   dL/du -0.330000
+  two rows [t1 t2][t3]:  loss -0.996933   dL/du +0.330000
+off-policy, a = 0.99, episode statistic
+  one row   [t1 t2 t3]:  loss -1.000000   dL/du -0.333333
+  two rows [t1][t2 t3]:  loss -1.000000   dL/du -0.333333
+  two rows [t1 t2][t3]:  loss -1.000000   dL/du -0.333333
+off-policy, a = 0.99, old-logprob shift (loss unchanged)
+  one row   [t1 t2 t3]:  loss -1.000000   dL/du -0.333333
+  two rows [t1][t2 t3]:  loss -1.000000   dL/du -0.333333
+  two rows [t1 t2][t3]:  loss -1.000000   dL/du -0.333333
+assertions passed

@@ -1,0 +1,1304 @@
+=== chain_conf N=256 NS=128 NC=128 E8_T_EP=32 E8_T_TURN=16 2026-12-18 07:18:18
+=== collect confA start 07:18:18
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 38446.49it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 48602.96it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 40540.56it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44025.32it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+confA: 1/2048 7s
+confA: 65/2048 61s
+confA: 129/2048 119s
+confA: 193/2048 167s
+confA: 257/2048 235s
+confA: 321/2048 284s
+confA: 385/2048 332s
+=== chain_conf N=256 NS=128 NC=128 E8_T_EP=32 E8_T_TURN=16 2026-12-19 00:41:32
+=== collect confA start 00:41:32
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 40812.43it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 25324.62it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 34648.19it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 28166.30it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+confA: 1/1654 32s
+confA: 65/1654 82s
+confA: 129/1654 144s
+confA: 193/1654 212s
+confA: 257/1654 317s
+confA: 321/1654 402s
+confA: 385/1654 472s
+confA: 449/1654 530s
+confA: 513/1654 589s
+confA: 577/1654 705s
+confA: 641/1654 758s
+confA: 705/1654 809s
+confA: 769/1654 862s
+confA: 833/1654 913s
+confA: 897/1654 971s
+confA: 961/1654 1030s
+confA: 1025/1654 1079s
+confA: 1089/1654 1128s
+confA: 1153/1654 1179s
+confA: 1217/1654 1225s
+confA: 1281/1654 1272s
+confA: 1345/1654 1327s
+confA: 1409/1654 1380s
+confA: 1473/1654 1432s
+confA: 1537/1654 1483s
+confA: 1601/1654 1535s
+confA: done 1654 episodes in 1572s
+=== exit 0 01:07:46
+=== collect confB start 01:07:46
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 37487.59it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 36405.90it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39619.41it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39455.73it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+confB: 1/2048 8s
+confB: 65/2048 58s
+confB: 129/2048 115s
+confB: 193/2048 164s
+confB: 257/2048 207s
+confB: 321/2048 258s
+confB: 385/2048 300s
+confB: 449/2048 352s
+confB: 513/2048 400s
+confB: 577/2048 454s
+confB: 641/2048 506s
+confB: 705/2048 556s
+confB: 769/2048 606s
+confB: 833/2048 659s
+confB: 897/2048 717s
+confB: 961/2048 769s
+confB: 1025/2048 823s
+confB: 1089/2048 875s
+confB: 1153/2048 922s
+confB: 1217/2048 980s
+confB: 1281/2048 1031s
+confB: 1345/2048 1085s
+confB: 1409/2048 1142s
+confB: 1473/2048 1185s
+confB: 1537/2048 1238s
+confB: 1601/2048 1291s
+confB: 1665/2048 1347s
+confB: 1729/2048 1396s
+confB: 1793/2048 1446s
+confB: 1857/2048 1494s
+confB: 1921/2048 1543s
+confB: 1985/2048 1596s
+confB: done 2048 episodes in 1643s
+=== exit 0 01:35:11
+=== E7 protocol commit b1c4f76
+=== theta high start 01:35:11
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 6689.98it/s]
+/home/user/unitprobe/experiments/e7_batch_scaling/runs/theta_lam5e-07.pt
+=== exit 0 01:35:26
+=== theta low start 01:35:26
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 19416.86it/s]
+/home/user/unitprobe/experiments/e7_batch_scaling/runs/theta_lam1.5e-07.pt
+=== exit 0 01:35:31
+=== confA mid start 01:35:31
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12584.78it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+confA_mid: 8/256 groups, 195s, last 23.8s
+confA_mid: 16/256 groups, 406s, last 34.3s
+confA_mid: 24/256 groups, 614s, last 34.4s
+confA_mid: 32/256 groups, 829s, last 25.4s
+confA_mid: 40/256 groups, 1013s, last 25.7s
+confA_mid: 48/256 groups, 1194s, last 26.2s
+confA_mid: 56/256 groups, 1385s, last 12.2s
+confA_mid: 64/256 groups, 1594s, last 38.0s
+confA_mid: 72/256 groups, 1809s, last 29.1s
+confA_mid: 80/256 groups, 2009s, last 25.5s
+confA_mid: 88/256 groups, 2192s, last 24.8s
+confA_mid: 96/256 groups, 2396s, last 29.1s
+confA_mid: 104/256 groups, 2569s, last 22.8s
+confA_mid: 112/256 groups, 2758s, last 21.9s
+confA_mid: 120/256 groups, 2953s, last 21.3s
+confA_mid: 128/256 groups, 3155s, last 24.0s
+confA_mid: 136/256 groups, 3336s, last 11.0s
+confA_mid: 144/256 groups, 3508s, last 26.3s
+confA_mid: 152/256 groups, 3686s, last 11.2s
+confA_mid: 160/256 groups, 3895s, last 29.3s
+confA_mid: 168/256 groups, 4062s, last 10.4s
+confA_mid: 176/256 groups, 4257s, last 24.6s
+confA_mid: 184/256 groups, 4433s, last 22.1s
+confA_mid: 192/256 groups, 4629s, last 23.4s
+confA_mid: 200/256 groups, 4793s, last 25.4s
+confA_mid: 208/256 groups, 4984s, last 25.6s
+confA_mid: 216/256 groups, 5200s, last 26.6s
+confA_mid: 224/256 groups, 5401s, last 26.1s
+confA_mid: 232/256 groups, 5554s, last 22.4s
+confA_mid: 240/256 groups, 5756s, last 22.8s
+confA_mid: 248/256 groups, 5958s, last 29.3s
+confA_mid: 256/256 groups, 6125s, last 24.6s
+=== exit 0 03:17:58
+=== confB mid start 03:17:58
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18555.54it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+confB_mid: 8/256 groups, 169s, last 22.9s
+confB_mid: 16/256 groups, 376s, last 27.7s
+confB_mid: 24/256 groups, 548s, last 25.8s
+confB_mid: 32/256 groups, 718s, last 21.7s
+confB_mid: 40/256 groups, 902s, last 25.7s
+confB_mid: 48/256 groups, 1092s, last 22.5s
+confB_mid: 56/256 groups, 1262s, last 9.9s
+confB_mid: 64/256 groups, 1431s, last 25.0s
+confB_mid: 72/256 groups, 1612s, last 25.6s
+confB_mid: 80/256 groups, 1795s, last 24.4s
+confB_mid: 88/256 groups, 1989s, last 22.8s
+confB_mid: 96/256 groups, 2133s, last 23.9s
+confB_mid: 104/256 groups, 2342s, last 23.8s
+confB_mid: 112/256 groups, 2522s, last 10.5s
+confB_mid: 120/256 groups, 2715s, last 10.9s
+confB_mid: 128/256 groups, 2925s, last 25.8s
+confB_mid: 136/256 groups, 3130s, last 31.5s
+confB_mid: 144/256 groups, 3333s, last 27.7s
+confB_mid: 152/256 groups, 3544s, last 10.6s
+confB_mid: 160/256 groups, 3754s, last 26.5s
+confB_mid: 168/256 groups, 3955s, last 24.2s
+confB_mid: 176/256 groups, 4129s, last 32.0s
+confB_mid: 184/256 groups, 4308s, last 10.2s
+confB_mid: 192/256 groups, 4490s, last 28.2s
+confB_mid: 200/256 groups, 4693s, last 25.2s
+confB_mid: 208/256 groups, 4894s, last 25.9s
+confB_mid: 216/256 groups, 5079s, last 11.0s
+confB_mid: 224/256 groups, 5261s, last 11.8s
+confB_mid: 232/256 groups, 5442s, last 25.4s
+confB_mid: 240/256 groups, 5619s, last 10.6s
+confB_mid: 248/256 groups, 5797s, last 25.1s
+confB_mid: 256/256 groups, 5973s, last 23.3s
+=== exit 0 04:57:45
+=== analyze A start 04:57:45
+## confA_mid  (pool confA, full, 256 groups, 219 informative)
+- episode-unit clip fraction (all tokens / A≠0 tokens): 0.207 / 0.249; turn-unit: 0.274; in band [0.05, 0.30]: True
+- gate, correction credit bitwise equal to episode credit at every group: False; fp parameter-gradient rel. diff (separate VJPs): 5.4e-07
+- sketch check (sketched/exact − 1 for |S|²): G -0.00, turn 0.02, perm 0.02, random 0.02, fixed16 -0.01, token 0.00
+- largest single-group share of jackknife variance (θ_turn): 0.072
+- sign-flip null (|z|>1.96 should be ~5%): 0.030 (z mean -0.15, sd 0.80)
+
+| unit | θ = 1/n* | z | n* (95% CI), groups | class | β² = |b|²/|μ|² | κ (along μ) | cos(b, μ) | σ²_Δ/σ²_G | ρ at n = 8 / 64 / 512 |
+|---|---|---|---|---|---|---|---|---|---|
+| turn | 0.018 ± 0.002 | 7.43 | 54.617 [43.221, 74.175] | within production batch sizes (n* <= 512 groups) | 0.219 | 0.316 | 0.68 | 0.206 | 0.59 / 1.17 / 3.10 |
+| perm | 0.019 ± 0.003 | 7.20 | 53.963 [42.414, 74.158] | within production batch sizes (n* <= 512 groups) | 0.222 | 0.382 | 0.81 | 0.212 | 0.60 / 1.18 / 3.11 |
+| random | 0.013 ± 0.002 | 6.56 | 76.251 [58.714, 108.725] | within production batch sizes (n* <= 512 groups) | 0.157 | 0.335 | 0.85 | 0.186 | 0.54 / 1.01 / 2.63 |
+| fixed16 | 0.013 ± 0.002 | 5.98 | 76.456 [57.588, 113.712] | within production batch sizes (n* <= 512 groups) | 0.157 | 0.346 | 0.87 | 0.211 | 0.56 / 1.02 / 2.63 |
+| token | 0.107 ± 0.008 | 12.64 | 9.367 [8.110, 11.087] | within production batch sizes (n* <= 512 groups) | 1.279 | 0.608 | 0.54 | 0.569 | 1.19 / 2.72 / 7.43 |
+
+- exploratory (not preregistered): component of b_turn orthogonal to μ, n*_⊥ = 100.465 [75.652, 149.497] groups (the part along μ only rescales the step)
+
+- |b_turn − b_perm|² / |b_turn|² = 0.060 ± 0.020 (boundary placement beyond the length distribution)
+- E4's accumulation prediction (T_c at n = 8 groups in 15–26 steps; T_c = (n* − n_×)/n): T_c(8) = 5.423 [4.177, 7.728] → **fails**
+
+Direct observation, turn unit, one fixed partition into disjoint batches (pairs independent):
+
+| n | pairs | mean |Δ_B|² | mean ⟨Δ_B, Δ_B'⟩ | mean |g_B − g_B'|²/2 | ρ²_obs |
+|---|---|---|---|---|---|
+| 1 | 128 | 15.655 ± 0.977 | 1.040 ± 0.349 | 70.604 ± 5.502 | 0.222 |
+| 2 | 64 | 8.348 ± 0.519 | 1.160 ± 0.193 | 35.510 ± 2.330 | 0.235 |
+| 4 | 32 | 4.754 ± 0.332 | 1.221 ± 0.197 | 15.936 ± 1.203 | 0.298 |
+| 8 | 16 | 2.987 ± 0.236 | 1.254 ± 0.154 | 9.206 ± 1.325 | 0.324 |
+| 16 | 8 | 2.121 ± 0.140 | 1.176 ± 0.111 | 4.472 ± 1.129 | 0.474 |
+| 32 | 4 | 1.649 ± 0.159 | 1.288 ± 0.114 | 1.822 ± 0.091 | 0.905 |
+| 64 | 2 | 1.468 ± 0.131 | 1.321 ± 0.124 | 1.233 ± 0.336 | 1.191 |
+| 128 | 1 | 1.394 ± nan | 1.327 ± nan | 0.468 ± nan | 2.980 |
+
+Cross-pool prediction from confB_mid:
+
+| n | predicted |Δ_B|² | observed | within 2 SE | predicted cross | observed cross | within 2 SE |
+|---|---|---|---|---|---|---|
+| 1 | 14.662 | 15.655 ± 0.977 | True | 1.181 | 1.040 ± 0.349 | True |
+| 2 | 7.922 | 8.348 ± 0.519 | True | 1.181 | 1.160 ± 0.193 | True |
+| 4 | 4.552 | 4.754 ± 0.332 | True | 1.181 | 1.221 ± 0.197 | True |
+| 8 | 2.866 | 2.987 ± 0.236 | True | 1.181 | 1.254 ± 0.154 | True |
+| 16 | 2.024 | 2.121 ± 0.140 | True | 1.181 | 1.176 ± 0.111 | True |
+| 32 | 1.603 | 1.649 ± 0.159 | True | 1.181 | 1.288 ± 0.114 | True |
+| 64 | 1.392 | 1.468 ± 0.131 | True | 1.181 | 1.321 ± 0.124 | True |
+| 128 | 1.287 | 1.394 ± nan | None | 1.181 | 1.327 ± nan | None |
+=== exit 0 04:58:03
+=== analyze B start 04:58:03
+## confB_mid  (pool confB, full, 256 groups, 208 informative)
+- episode-unit clip fraction (all tokens / A≠0 tokens): 0.186 / 0.235; turn-unit: 0.248; in band [0.05, 0.30]: True
+- gate, correction credit bitwise equal to episode credit at every group: False; fp parameter-gradient rel. diff (separate VJPs): 7.8e-07, 9.5e-07
+- sketch check (sketched/exact − 1 for |S|²): G 0.00048, turn 0.02, perm 0.02, random 0.01, fixed16 0.01, token 0.01
+- largest single-group share of jackknife variance (θ_turn): 0.117
+- sign-flip null (|z|>1.96 should be ~5%): 0.015 (z mean -0.15, sd 0.75)
+
+| unit | θ = 1/n* | z | n* (95% CI), groups | class | β² = |b|²/|μ|² | κ (along μ) | cos(b, μ) | σ²_Δ/σ²_G | ρ at n = 8 / 64 / 512 |
+|---|---|---|---|---|---|---|---|---|---|
+| turn | 0.015 ± 0.002 | 6.86 | 65.221 [50.731, 91.299] | within production batch sizes (n* <= 512 groups) | 0.243 | 0.340 | 0.69 | 0.175 | 0.55 / 1.08 / 2.83 |
+| perm | 0.018 ± 0.003 | 6.84 | 55.244 [42.938, 77.437] | within production batch sizes (n* <= 512 groups) | 0.286 | 0.450 | 0.84 | 0.182 | 0.57 / 1.16 / 3.07 |
+| random | 0.012 ± 0.002 | 6.07 | 86.479 [65.378, 127.692] | within production batch sizes (n* <= 512 groups) | 0.183 | 0.379 | 0.89 | 0.171 | 0.51 / 0.95 / 2.47 |
+| fixed16 | 0.010 ± 0.002 | 6.20 | 95.696 [72.722, 139.889] | within production batch sizes (n* <= 512 groups) | 0.165 | 0.364 | 0.90 | 0.169 | 0.50 / 0.92 / 2.35 |
+| token | 0.091 ± 0.009 | 10.17 | 11.002 [9.224, 13.628] | within production batch sizes (n* <= 512 groups) | 1.438 | 0.752 | 0.63 | 0.483 | 1.10 / 2.51 / 6.86 |
+
+- exploratory (not preregistered): component of b_turn orthogonal to μ, n*_⊥ = 124.408 [88.792, 207.729] groups (the part along μ only rescales the step)
+
+- |b_turn − b_perm|² / |b_turn|² = 0.088 ± 0.024 (boundary placement beyond the length distribution)
+- E4's accumulation prediction (T_c at n = 8 groups in 15–26 steps; T_c = (n* − n_×)/n): T_c(8) = 6.726 [5.112, 9.831] → **fails**
+
+Direct observation, turn unit, one fixed partition into disjoint batches (pairs independent):
+
+| n | pairs | mean |Δ_B|² | mean ⟨Δ_B, Δ_B'⟩ | mean |g_B − g_B'|²/2 | ρ²_obs |
+|---|---|---|---|---|---|
+| 1 | 128 | 14.662 ± 0.994 | 1.016 ± 0.237 | 81.607 ± 7.327 | 0.180 |
+| 2 | 64 | 7.839 ± 0.636 | 1.247 ± 0.216 | 36.948 ± 3.383 | 0.212 |
+| 4 | 32 | 4.543 ± 0.304 | 1.074 ± 0.189 | 17.969 ± 2.051 | 0.253 |
+| 8 | 16 | 2.809 ± 0.196 | 1.080 ± 0.115 | 9.221 ± 0.959 | 0.305 |
+| 16 | 8 | 1.945 ± 0.173 | 1.188 ± 0.152 | 3.901 ± 0.396 | 0.498 |
+| 32 | 4 | 1.566 ± 0.076 | 1.202 ± 0.055 | 2.345 ± 0.392 | 0.668 |
+| 64 | 2 | 1.384 ± 0.037 | 1.199 ± 0.035 | 1.214 ± 0.000841 | 1.140 |
+| 128 | 1 | 1.292 ± nan | 1.216 ± nan | 0.270 ± nan | 4.787 |
+
+Cross-pool prediction from confA_mid:
+
+| n | predicted |Δ_B|² | observed | within 2 SE | predicted cross | observed cross | within 2 SE |
+|---|---|---|---|---|---|---|
+| 1 | 15.655 | 14.662 ± 0.994 | True | 1.279 | 1.016 ± 0.237 | True |
+| 2 | 8.467 | 7.839 ± 0.636 | True | 1.279 | 1.247 ± 0.216 | True |
+| 4 | 4.873 | 4.543 ± 0.304 | True | 1.279 | 1.074 ± 0.189 | True |
+| 8 | 3.076 | 2.809 ± 0.196 | True | 1.279 | 1.080 ± 0.115 | True |
+| 16 | 2.178 | 1.945 ± 0.173 | True | 1.279 | 1.188 ± 0.152 | True |
+| 32 | 1.729 | 1.566 ± 0.076 | True | 1.279 | 1.202 ± 0.055 | True |
+| 64 | 1.504 | 1.384 ± 0.037 | True | 1.279 | 1.199 ± 0.035 | True |
+| 128 | 1.392 | 1.292 ± nan | None | 1.279 | 1.216 ± nan | None |
+=== exit 0 04:58:17
+=== analyze pooled start 04:58:17
+## confB_mid']  (pool confA+confB, full, 512 groups, 427 informative)
+- episode-unit clip fraction (all tokens / A≠0 tokens): 0.196 / 0.242; turn-unit: 0.261; in band [0.05, 0.30]: True
+- gate, correction credit bitwise equal to episode credit at every group: False; fp parameter-gradient rel. diff (separate VJPs): 5.4e-07, 7.8e-07, 9.5e-07
+- sketch check (sketched/exact − 1 for |S|²): G -0.00, turn 0.02, perm 0.02, random 0.02, fixed16 0.00035, token 0.01
+- largest single-group share of jackknife variance (θ_turn): 0.066
+- sign-flip null (|z|>1.96 should be ~5%): 0.025 (z mean -0.10, sd 0.70)
+
+| unit | θ = 1/n* | z | n* (95% CI), groups | class | β² = |b|²/|μ|² | κ (along μ) | cos(b, μ) | σ²_Δ/σ²_G | ρ at n = 8 / 64 / 512 |
+|---|---|---|---|---|---|---|---|---|---|
+| turn | 0.017 ± 0.002 | 10.15 | 59.411 [49.799, 73.621] | within production batch sizes (n* <= 512 groups) | 0.229 | 0.321 | 0.67 | 0.190 | 0.57 / 1.13 / 2.97 |
+| perm | 0.018 ± 0.002 | 9.97 | 54.815 [45.810, 68.227] | within production batch sizes (n* <= 512 groups) | 0.248 | 0.408 | 0.82 | 0.196 | 0.58 / 1.17 / 3.09 |
+| random | 0.012 ± 0.001 | 8.99 | 80.408 [66.015, 102.827] | within production batch sizes (n* <= 512 groups) | 0.169 | 0.349 | 0.85 | 0.178 | 0.53 / 0.99 / 2.56 |
+| fixed16 | 0.012 ± 0.001 | 8.64 | 84.852 [69.156, 109.765] | within production batch sizes (n* <= 512 groups) | 0.160 | 0.348 | 0.87 | 0.189 | 0.53 / 0.97 / 2.49 |
+| token | 0.099 ± 0.006 | 16.03 | 10.101 [9.000, 11.509] | within production batch sizes (n* <= 512 groups) | 1.347 | 0.663 | 0.57 | 0.524 | 1.15 / 2.62 / 7.16 |
+
+- exploratory (not preregistered): component of b_turn orthogonal to μ, n*_⊥ = 108.260 [86.898, 143.550] groups (the part along μ only rescales the step)
+
+- |b_turn − b_perm|² / |b_turn|² = 0.071 ± 0.015 (boundary placement beyond the length distribution)
+- E4's accumulation prediction (T_c at n = 8 groups in 15–26 steps; T_c = (n* − n_×)/n): T_c(8) = 6.018 [4.951, 7.672] → **fails**
+
+Direct observation, turn unit, one fixed partition into disjoint batches (pairs independent):
+
+| n | pairs | mean |Δ_B|² | mean ⟨Δ_B, Δ_B'⟩ | mean |g_B − g_B'|²/2 | ρ²_obs |
+|---|---|---|---|---|---|
+| 1 | 256 | 15.159 ± 0.708 | 0.895 ± 0.234 | 72.595 ± 4.397 | 0.209 |
+| 2 | 128 | 8.027 ± 0.357 | 1.245 ± 0.146 | 36.758 ± 2.326 | 0.218 |
+| 4 | 64 | 4.636 ± 0.216 | 1.140 ± 0.141 | 19.386 ± 1.350 | 0.239 |
+| 8 | 32 | 2.888 ± 0.128 | 1.241 ± 0.080 | 9.566 ± 0.788 | 0.302 |
+| 16 | 16 | 2.065 ± 0.094 | 1.196 ± 0.085 | 4.687 ± 0.419 | 0.441 |
+| 32 | 8 | 1.630 ± 0.062 | 1.280 ± 0.072 | 1.773 ± 0.156 | 0.919 |
+| 64 | 4 | 1.455 ± 0.059 | 1.259 ± 0.063 | 1.075 ± 0.090 | 1.354 |
+| 128 | 2 | 1.357 ± 0.013 | 1.285 ± 0.017 | 0.526 ± 0.119 | 2.582 |
+| 256 | 1 | 1.321 ± nan | 1.250 ± nan | 0.190 ± nan | 6.959 |
+=== exit 0 04:58:30
+=== E8 protocol commit b1c4f76
+=== E8 episode start 04:58:30
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 17188.34it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 17663.24it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18869.14it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18750.02it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 0: reward 0.234 clip ep/turn 0.106/0.184 |D| 1.56 |xi| 3.41 acc 1.56/3.41 231s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 30020.17it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 37166.63it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 38377.56it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 1: reward 0.305 clip ep/turn 0.057/0.180 |D| 1.47 |xi| 3.14 acc 1.77/4.7 211s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 36746.40it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 37864.89it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 23564.40it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 2: reward 0.234 clip ep/turn 0.299/0.382 |D| 1.54 |xi| 3.02 acc 2.62/5.76 257s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 50488.57it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 34377.64it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14129.63it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+=== chain_conf N=256 NS=128 NC=128 E8_T_EP=32 E8_T_TURN=16 2026-12-19 18:31:30
+=== collect confA start 18:31:30
+confA: done 0 episodes in 0s
+=== exit 0 18:31:42
+=== collect confB start 18:31:42
+confB: done 0 episodes in 0s
+=== exit 0 18:31:44
+=== E7 protocol commit b1c4f76
+=== analyze A start 18:31:44
+## confA_mid  (pool confA, full, 256 groups, 219 informative)
+- episode-unit clip fraction (all tokens / A≠0 tokens): 0.207 / 0.249; turn-unit: 0.274; in band [0.05, 0.30]: True
+- gate, correction credit bitwise equal to episode credit at every group: False; fp parameter-gradient rel. diff (separate VJPs): 5.4e-07
+- sketch check (sketched/exact − 1 for |S|²): G -0.00, turn 0.02, perm 0.02, random 0.02, fixed16 -0.01, token 0.00
+- largest single-group share of jackknife variance (θ_turn): 0.072
+- sign-flip null (|z|>1.96 should be ~5%): 0.030 (z mean -0.15, sd 0.80)
+
+| unit | θ = 1/n* | z | n* (95% CI), groups | class | β² = |b|²/|μ|² | κ (along μ) | cos(b, μ) | σ²_Δ/σ²_G | ρ at n = 8 / 64 / 512 |
+|---|---|---|---|---|---|---|---|---|---|
+| turn | 0.018 ± 0.002 | 7.43 | 54.617 [43.221, 74.175] | within production batch sizes (n* <= 512 groups) | 0.219 | 0.316 | 0.68 | 0.206 | 0.59 / 1.17 / 3.10 |
+| perm | 0.019 ± 0.003 | 7.20 | 53.963 [42.414, 74.158] | within production batch sizes (n* <= 512 groups) | 0.222 | 0.382 | 0.81 | 0.212 | 0.60 / 1.18 / 3.11 |
+| random | 0.013 ± 0.002 | 6.56 | 76.251 [58.714, 108.725] | within production batch sizes (n* <= 512 groups) | 0.157 | 0.335 | 0.85 | 0.186 | 0.54 / 1.01 / 2.63 |
+| fixed16 | 0.013 ± 0.002 | 5.98 | 76.456 [57.588, 113.712] | within production batch sizes (n* <= 512 groups) | 0.157 | 0.346 | 0.87 | 0.211 | 0.56 / 1.02 / 2.63 |
+| token | 0.107 ± 0.008 | 12.64 | 9.367 [8.110, 11.087] | within production batch sizes (n* <= 512 groups) | 1.279 | 0.608 | 0.54 | 0.569 | 1.19 / 2.72 / 7.43 |
+
+- exploratory (not preregistered): component of b_turn orthogonal to μ, n*_⊥ = 100.465 [75.652, 149.497] groups (the part along μ only rescales the step)
+
+- |b_turn − b_perm|² / |b_turn|² = 0.060 ± 0.020 (boundary placement beyond the length distribution)
+- E4's accumulation prediction (T_c at n = 8 groups in 15–26 steps; T_c = (n* − n_×)/n): T_c(8) = 5.423 [4.177, 7.728] → **fails**
+
+Direct observation, turn unit, one fixed partition into disjoint batches (pairs independent):
+
+| n | pairs | mean |Δ_B|² | mean ⟨Δ_B, Δ_B'⟩ | mean |g_B − g_B'|²/2 | ρ²_obs |
+|---|---|---|---|---|---|
+| 1 | 128 | 15.655 ± 0.977 | 1.040 ± 0.349 | 70.604 ± 5.502 | 0.222 |
+| 2 | 64 | 8.348 ± 0.519 | 1.160 ± 0.193 | 35.510 ± 2.330 | 0.235 |
+| 4 | 32 | 4.754 ± 0.332 | 1.221 ± 0.197 | 15.936 ± 1.203 | 0.298 |
+| 8 | 16 | 2.987 ± 0.236 | 1.254 ± 0.154 | 9.206 ± 1.325 | 0.324 |
+| 16 | 8 | 2.121 ± 0.140 | 1.176 ± 0.111 | 4.472 ± 1.129 | 0.474 |
+| 32 | 4 | 1.649 ± 0.159 | 1.288 ± 0.114 | 1.822 ± 0.091 | 0.905 |
+| 64 | 2 | 1.468 ± 0.131 | 1.321 ± 0.124 | 1.233 ± 0.336 | 1.191 |
+| 128 | 1 | 1.394 ± nan | 1.327 ± nan | 0.468 ± nan | 2.980 |
+
+Cross-pool prediction from confB_mid:
+
+| n | predicted |Δ_B|² | observed | within 2 SE | predicted cross | observed cross | within 2 SE |
+|---|---|---|---|---|---|---|
+| 1 | 14.662 | 15.655 ± 0.977 | True | 1.181 | 1.040 ± 0.349 | True |
+| 2 | 7.922 | 8.348 ± 0.519 | True | 1.181 | 1.160 ± 0.193 | True |
+| 4 | 4.552 | 4.754 ± 0.332 | True | 1.181 | 1.221 ± 0.197 | True |
+| 8 | 2.866 | 2.987 ± 0.236 | True | 1.181 | 1.254 ± 0.154 | True |
+| 16 | 2.024 | 2.121 ± 0.140 | True | 1.181 | 1.176 ± 0.111 | True |
+| 32 | 1.603 | 1.649 ± 0.159 | True | 1.181 | 1.288 ± 0.114 | True |
+| 64 | 1.392 | 1.468 ± 0.131 | True | 1.181 | 1.321 ± 0.124 | True |
+| 128 | 1.287 | 1.394 ± nan | None | 1.181 | 1.327 ± nan | None |
+=== exit 0 18:34:48
+=== analyze B start 18:34:48
+## confB_mid  (pool confB, full, 256 groups, 208 informative)
+- episode-unit clip fraction (all tokens / A≠0 tokens): 0.186 / 0.235; turn-unit: 0.248; in band [0.05, 0.30]: True
+- gate, correction credit bitwise equal to episode credit at every group: False; fp parameter-gradient rel. diff (separate VJPs): 7.8e-07, 9.5e-07
+- sketch check (sketched/exact − 1 for |S|²): G 0.00048, turn 0.02, perm 0.02, random 0.01, fixed16 0.01, token 0.01
+- largest single-group share of jackknife variance (θ_turn): 0.117
+- sign-flip null (|z|>1.96 should be ~5%): 0.015 (z mean -0.15, sd 0.75)
+
+| unit | θ = 1/n* | z | n* (95% CI), groups | class | β² = |b|²/|μ|² | κ (along μ) | cos(b, μ) | σ²_Δ/σ²_G | ρ at n = 8 / 64 / 512 |
+|---|---|---|---|---|---|---|---|---|---|
+| turn | 0.015 ± 0.002 | 6.86 | 65.221 [50.731, 91.299] | within production batch sizes (n* <= 512 groups) | 0.243 | 0.340 | 0.69 | 0.175 | 0.55 / 1.08 / 2.83 |
+| perm | 0.018 ± 0.003 | 6.84 | 55.244 [42.938, 77.437] | within production batch sizes (n* <= 512 groups) | 0.286 | 0.450 | 0.84 | 0.182 | 0.57 / 1.16 / 3.07 |
+| random | 0.012 ± 0.002 | 6.07 | 86.479 [65.378, 127.692] | within production batch sizes (n* <= 512 groups) | 0.183 | 0.379 | 0.89 | 0.171 | 0.51 / 0.95 / 2.47 |
+| fixed16 | 0.010 ± 0.002 | 6.20 | 95.696 [72.722, 139.889] | within production batch sizes (n* <= 512 groups) | 0.165 | 0.364 | 0.90 | 0.169 | 0.50 / 0.92 / 2.35 |
+| token | 0.091 ± 0.009 | 10.17 | 11.002 [9.224, 13.628] | within production batch sizes (n* <= 512 groups) | 1.438 | 0.752 | 0.63 | 0.483 | 1.10 / 2.51 / 6.86 |
+
+- exploratory (not preregistered): component of b_turn orthogonal to μ, n*_⊥ = 124.408 [88.792, 207.729] groups (the part along μ only rescales the step)
+
+- |b_turn − b_perm|² / |b_turn|² = 0.088 ± 0.024 (boundary placement beyond the length distribution)
+- E4's accumulation prediction (T_c at n = 8 groups in 15–26 steps; T_c = (n* − n_×)/n): T_c(8) = 6.726 [5.112, 9.831] → **fails**
+
+Direct observation, turn unit, one fixed partition into disjoint batches (pairs independent):
+
+| n | pairs | mean |Δ_B|² | mean ⟨Δ_B, Δ_B'⟩ | mean |g_B − g_B'|²/2 | ρ²_obs |
+|---|---|---|---|---|---|
+| 1 | 128 | 14.662 ± 0.994 | 1.016 ± 0.237 | 81.607 ± 7.327 | 0.180 |
+| 2 | 64 | 7.839 ± 0.636 | 1.247 ± 0.216 | 36.948 ± 3.383 | 0.212 |
+| 4 | 32 | 4.543 ± 0.304 | 1.074 ± 0.189 | 17.969 ± 2.051 | 0.253 |
+| 8 | 16 | 2.809 ± 0.196 | 1.080 ± 0.115 | 9.221 ± 0.959 | 0.305 |
+| 16 | 8 | 1.945 ± 0.173 | 1.188 ± 0.152 | 3.901 ± 0.396 | 0.498 |
+| 32 | 4 | 1.566 ± 0.076 | 1.202 ± 0.055 | 2.345 ± 0.392 | 0.668 |
+| 64 | 2 | 1.384 ± 0.037 | 1.199 ± 0.035 | 1.214 ± 0.000841 | 1.140 |
+| 128 | 1 | 1.292 ± nan | 1.216 ± nan | 0.270 ± nan | 4.787 |
+
+Cross-pool prediction from confA_mid:
+
+| n | predicted |Δ_B|² | observed | within 2 SE | predicted cross | observed cross | within 2 SE |
+|---|---|---|---|---|---|---|
+| 1 | 15.655 | 14.662 ± 0.994 | True | 1.279 | 1.016 ± 0.237 | True |
+| 2 | 8.467 | 7.839 ± 0.636 | True | 1.279 | 1.247 ± 0.216 | True |
+| 4 | 4.873 | 4.543 ± 0.304 | True | 1.279 | 1.074 ± 0.189 | True |
+| 8 | 3.076 | 2.809 ± 0.196 | True | 1.279 | 1.080 ± 0.115 | True |
+| 16 | 2.178 | 1.945 ± 0.173 | True | 1.279 | 1.188 ± 0.152 | True |
+| 32 | 1.729 | 1.566 ± 0.076 | True | 1.279 | 1.202 ± 0.055 | True |
+| 64 | 1.504 | 1.384 ± 0.037 | True | 1.279 | 1.199 ± 0.035 | True |
+| 128 | 1.392 | 1.292 ± nan | None | 1.279 | 1.216 ± nan | None |
+=== exit 0 18:35:01
+=== analyze pooled start 18:35:01
+## confA_mid + confB_mid  (pool confA+confB, full, 512 groups, 427 informative)
+- episode-unit clip fraction (all tokens / A≠0 tokens): 0.196 / 0.242; turn-unit: 0.261; in band [0.05, 0.30]: True
+- gate, correction credit bitwise equal to episode credit at every group: False; fp parameter-gradient rel. diff (separate VJPs): 5.4e-07, 7.8e-07, 9.5e-07
+- sketch check (sketched/exact − 1 for |S|²): G -0.00, turn 0.02, perm 0.02, random 0.02, fixed16 0.00035, token 0.01
+- largest single-group share of jackknife variance (θ_turn): 0.066
+- sign-flip null (|z|>1.96 should be ~5%): 0.025 (z mean -0.10, sd 0.70)
+
+| unit | θ = 1/n* | z | n* (95% CI), groups | class | β² = |b|²/|μ|² | κ (along μ) | cos(b, μ) | σ²_Δ/σ²_G | ρ at n = 8 / 64 / 512 |
+|---|---|---|---|---|---|---|---|---|---|
+| turn | 0.017 ± 0.002 | 10.15 | 59.411 [49.799, 73.621] | within production batch sizes (n* <= 512 groups) | 0.229 | 0.321 | 0.67 | 0.190 | 0.57 / 1.13 / 2.97 |
+| perm | 0.018 ± 0.002 | 9.97 | 54.815 [45.810, 68.227] | within production batch sizes (n* <= 512 groups) | 0.248 | 0.408 | 0.82 | 0.196 | 0.58 / 1.17 / 3.09 |
+| random | 0.012 ± 0.001 | 8.99 | 80.408 [66.015, 102.827] | within production batch sizes (n* <= 512 groups) | 0.169 | 0.349 | 0.85 | 0.178 | 0.53 / 0.99 / 2.56 |
+| fixed16 | 0.012 ± 0.001 | 8.64 | 84.852 [69.156, 109.765] | within production batch sizes (n* <= 512 groups) | 0.160 | 0.348 | 0.87 | 0.189 | 0.53 / 0.97 / 2.49 |
+| token | 0.099 ± 0.006 | 16.03 | 10.101 [9.000, 11.509] | within production batch sizes (n* <= 512 groups) | 1.347 | 0.663 | 0.57 | 0.524 | 1.15 / 2.62 / 7.16 |
+
+- exploratory (not preregistered): component of b_turn orthogonal to μ, n*_⊥ = 108.260 [86.898, 143.550] groups (the part along μ only rescales the step)
+
+- |b_turn − b_perm|² / |b_turn|² = 0.071 ± 0.015 (boundary placement beyond the length distribution)
+- E4's accumulation prediction (T_c at n = 8 groups in 15–26 steps; T_c = (n* − n_×)/n): T_c(8) = 6.018 [4.951, 7.672] → **fails**
+
+Direct observation, turn unit, one fixed partition into disjoint batches (pairs independent):
+
+| n | pairs | mean |Δ_B|² | mean ⟨Δ_B, Δ_B'⟩ | mean |g_B − g_B'|²/2 | ρ²_obs |
+|---|---|---|---|---|---|
+| 1 | 256 | 15.159 ± 0.708 | 0.895 ± 0.234 | 72.595 ± 4.397 | 0.209 |
+| 2 | 128 | 8.027 ± 0.357 | 1.245 ± 0.146 | 36.758 ± 2.326 | 0.218 |
+| 4 | 64 | 4.636 ± 0.216 | 1.140 ± 0.141 | 19.386 ± 1.350 | 0.239 |
+| 8 | 32 | 2.888 ± 0.128 | 1.241 ± 0.080 | 9.566 ± 0.788 | 0.302 |
+| 16 | 16 | 2.065 ± 0.094 | 1.196 ± 0.085 | 4.687 ± 0.419 | 0.441 |
+| 32 | 8 | 1.630 ± 0.062 | 1.280 ± 0.072 | 1.773 ± 0.156 | 0.919 |
+| 64 | 4 | 1.455 ± 0.059 | 1.259 ± 0.063 | 1.075 ± 0.090 | 1.354 |
+| 128 | 2 | 1.357 ± 0.013 | 1.285 ± 0.017 | 0.526 ± 0.119 | 2.582 |
+| 256 | 1 | 1.321 ± nan | 1.250 ± nan | 0.190 ± nan | 6.959 |
+=== exit 0 18:35:13
+=== E8 protocol commit 8488a6c
+=== E8 episode start 18:35:13
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 17113.00it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 37302.87it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45323.96it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 42456.53it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 0: reward 0.234 clip ep/turn 0.106/0.184 |D| 1.56 |xi| 3.41 acc 1.56/3.41 204s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 31848.39it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 42025.39it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45530.07it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 1: reward 0.305 clip ep/turn 0.057/0.180 |D| 1.47 |xi| 3.14 acc 1.77/4.7 191s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44444.55it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45873.26it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 46080.99it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 2: reward 0.234 clip ep/turn 0.299/0.382 |D| 1.54 |xi| 3.02 acc 2.62/5.76 230s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 34727.66it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 46991.45it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 47382.41it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 3: reward 0.219 clip ep/turn 0.181/0.281 |D| 1.49 |xi| 2.86 acc 3.6/6.19 214s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 46509.10it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 36189.41it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 30066.70it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 4: reward 0.180 clip ep/turn 0.083/0.181 |D| 1.25 |xi| 3.97 acc 4.13/8.38 222s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44003.47it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18988.04it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 31154.68it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 5: reward 0.172 clip ep/turn 0.153/0.225 |D| 1.96 |xi| 3.2 acc 4.43/7.44 208s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44317.63it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 26545.09it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44930.30it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 6: reward 0.328 clip ep/turn 0.229/0.320 |D| 2.26 |xi| 2.62 acc 5.25/6.65 232s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 47414.99it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44894.55it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 19541.55it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 7: reward 0.297 clip ep/turn 0.345/0.349 |D| 1.5 |xi| 1.64 acc 5.52/6.4 226s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 41128.80it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43623.12it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 20490.41it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 8: reward 0.477 clip ep/turn 0.103/0.220 |D| 1.67 |xi| 3.23 acc 5.67/6.96 214s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44508.28it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 15387.36it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18211.49it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 9: reward 0.219 clip ep/turn 0.036/0.131 |D| 1.31 |xi| 2.85 acc 5.84/7.48 211s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 47119.86it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45859.71it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18249.51it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 10: reward 0.227 clip ep/turn 0.062/0.160 |D| 2.16 |xi| 3 acc 7.33/8.85 208s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 41320.44it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39285.93it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 40379.69it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 11: reward 0.234 clip ep/turn 0.069/0.118 |D| 1.07 |xi| 3.31 acc 7.65/8.77 243s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 16505.98it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 42634.41it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 25659.60it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 12: reward 0.367 clip ep/turn 0.174/0.258 |D| 2.57 |xi| 2.61 acc 8.14/8.75 229s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11581.07it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13627.14it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43297.55it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 13: reward 0.188 clip ep/turn 0.041/0.158 |D| 1.68 |xi| 3.55 acc 8.71/9.91 198s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 46817.78it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43595.55it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 42914.41it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 14: reward 0.273 clip ep/turn 0.268/0.238 |D| 1.84 |xi| 4.44 acc 9.95/9.39 221s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45152.53it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 30132.37it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39968.90it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 15: reward 0.422 clip ep/turn 0.085/0.179 |D| 1.81 |xi| 2.58 acc 10.9/9.36 240s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 22705.91it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18376.47it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 23363.96it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 16: reward 0.250 clip ep/turn 0.077/0.115 |D| 1.34 |xi| 2.31 acc 11.3/9.37 232s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 30193.93it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 8282.39it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 34478.84it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 17: reward 0.297 clip ep/turn 0.095/0.227 |D| 1.92 |xi| 4.21 acc 11.1/11.1 225s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 10619.40it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44330.29it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 29512.08it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 18: reward 0.281 clip ep/turn 0.092/0.173 |D| 2.09 |xi| 3.58 acc 11.9/10.6 228s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43345.93it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44109.78it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 15961.05it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 19: reward 0.297 clip ep/turn 0.032/0.114 |D| 1.02 |xi| 3.77 acc 12.3/10.4 206s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43810.92it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 26583.74it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 17508.80it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 20: reward 0.250 clip ep/turn 0.166/0.193 |D| 1.38 |xi| 2.64 acc 12.2/10.3 205s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 22305.32it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 17080.98it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43418.69it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 21: reward 0.266 clip ep/turn 0.131/0.204 |D| 1.76 |xi| 2.68 acc 12.3/10.3 226s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 20310.73it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 42944.10it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43355.01it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 22: reward 0.305 clip ep/turn 0.099/0.149 |D| 1.3 |xi| 3.13 acc 12.7/10.9 206s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43702.97it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 42564.25it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 30154.33it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 23: reward 0.336 clip ep/turn 0.130/0.170 |D| 1.6 |xi| 2.92 acc 13.7/11.2 195s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 38162.85it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43195.11it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45116.43it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 24: reward 0.344 clip ep/turn 0.324/0.301 |D| 1.39 |xi| 3.2 acc 14.3/12.2 221s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 31647.06it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 19972.88it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45560.15it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 25: reward 0.336 clip ep/turn 0.134/0.215 |D| 2.52 |xi| 2.85 acc 15.8/13 210s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44617.05it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45208.43it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45506.71it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 26: reward 0.359 clip ep/turn 0.037/0.110 |D| 1.38 |xi| 1.86 acc 16.5/13 187s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43015.52it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 24217.10it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 21415.75it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 27: reward 0.250 clip ep/turn 0.000/0.116 |D| 1.87 |xi| 2 acc 16.7/13.3 190s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 49200.05it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 46373.60it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 31719.83it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 28: reward 0.266 clip ep/turn 0.125/0.123 |D| 0.95 |xi| 2.73 acc 16.2/13.5 189s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 46740.23it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 24131.43it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43394.41it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 29: reward 0.242 clip ep/turn 0.048/0.107 |D| 1.38 |xi| 4.52 acc 15.7/15.9 212s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 26555.31it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 41829.99it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43126.09it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 30: reward 0.266 clip ep/turn 0.168/0.254 |D| 1.01 |xi| 3.47 acc 15.5/15.3 207s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12906.09it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 32158.58it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 37941.26it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+episode it 31: reward 0.258 clip ep/turn 0.063/0.086 |D| 1.08 |xi| 7.32 acc 15.8/19 204s
+=== exit 0 20:32:24
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:267: UserWarning: resource_tracker: '/mp-0qtb13vw': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:267: UserWarning: resource_tracker: '/mp-f6ofttgc': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:267: UserWarning: resource_tracker: '/mp-youhoz_6': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+=== E8 recon start 20:32:24
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14986.17it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45109.88it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 27257.27it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 19244.10it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+recon it 0: reward 0.234 clip ep/turn 0.106/0.184 |D| 1.56 |xi| 3.41 acc 1.56/3.41 221s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 16348.62it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 40987.59it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 31061.15it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+recon it 1: reward 0.312 clip ep/turn 0.079/0.144 |D| 1.02 |xi| 2.31 acc 1.77/4.01 206s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 21452.02it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14920.25it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14132.20it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+recon it 2: reward 0.227 clip ep/turn 0.132/0.269 |D| 2.15 |xi| 2.6 acc 3.17/4.34 240s
+=== exit 0 20:45:58
+=== E8 turn start 20:45:58
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 19093.75it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18508.51it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 33627.14it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43758.42it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 0: reward 0.234 clip ep/turn 0.106/0.184 |D| 1.56 |xi| 3.41 acc 1.56/3.41 222s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 33431.55it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 19616.27it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 19449.10it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 1: reward 0.266 clip ep/turn 0.087/0.161 |D| 1.52 |xi| 1.99 acc 1.31/4.22 197s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 48180.46it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39102.80it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39997.23it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 2: reward 0.203 clip ep/turn 0.041/0.108 |D| 1.42 |xi| 3.23 acc 2.2/5.36 216s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43009.56it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 21539.10it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 40933.53it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 3: reward 0.250 clip ep/turn 0.397/0.262 |D| 1.68 |xi| 3.22 acc 2.81/5.86 227s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 32305.85it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 37999.33it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 42611.00it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 4: reward 0.250 clip ep/turn 0.158/0.197 |D| 1.69 |xi| 4.36 acc 3.14/7.63 220s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44726.35it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 42346.48it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 38686.09it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 5: reward 0.242 clip ep/turn 0.284/0.249 |D| 1.33 |xi| 3.21 acc 3.57/6.73 221s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 15422.92it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 27508.51it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 27999.86it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 6: reward 0.266 clip ep/turn 0.168/0.234 |D| 1.43 |xi| 2.28 acc 3.53/7.64 257s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 30858.87it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 28130.56it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 29464.45it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 7: reward 0.273 clip ep/turn 0.096/0.236 |D| 1.46 |xi| 5.5 acc 4.12/7.03 233s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 44943.31it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12974.33it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11357.53it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 8: reward 0.484 clip ep/turn 0.340/0.240 |D| 1.1 |xi| 2.95 acc 4.16/8.17 233s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 16228.09it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 33172.50it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43297.55it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 9: reward 0.266 clip ep/turn 0.106/0.172 |D| 1.09 |xi| 2.96 acc 3.88/8.35 212s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39433.17it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 41751.21it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 27244.11it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 10: reward 0.203 clip ep/turn 0.160/0.228 |D| 1.86 |xi| 2.7 acc 4.75/8.77 254s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 41502.77it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 27148.79it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 27446.48it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 11: reward 0.195 clip ep/turn 0.075/0.171 |D| 1.45 |xi| 3.17 acc 4.75/9.96 253s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 10704.92it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13650.51it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39999.81it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 12: reward 0.336 clip ep/turn 0.032/0.144 |D| 1.16 |xi| 2.61 acc 5.44/11 269s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 27801.73it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 40261.84it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 35840.47it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 13: reward 0.195 clip ep/turn 0.013/0.121 |D| 1.21 |xi| 4.91 acc 5.45/10.3 258s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 43841.87it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 36455.07it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 21505.53it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 14: reward 0.312 clip ep/turn 0.137/0.238 |D| 2.15 |xi| 4.31 acc 5.84/10.7 247s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 45863.10it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 22733.36it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 20809.12it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+turn it 15: reward 0.375 clip ep/turn 0.184/0.196 |D| 1.46 |xi| 2.01 acc 5.87/11 215s
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:267: UserWarning: resource_tracker: '/mp-d4rxr8fq': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:267: UserWarning: resource_tracker: '/mp-f7zx5vnx': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:267: UserWarning: resource_tracker: '/mp-o5115myx': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:267: UserWarning: resource_tracker: '/mp-k6jhu3y2': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:267: UserWarning: resource_tracker: '/mp-hvqv1ggg': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+=== exit 0 21:50:52
+=== analyze E8 episode+turn start 21:50:53
+## E8 episode arm: 32 iterations (experiments/e8_online/runs/episode)
+
+- clip fraction at minibatch 1 (episode unit, all tokens): mean 0.125 (range 0–0.345); turn unit 0.194
+- mean <Delta_s, Delta_t> (s != t): 0.163 ± 0.097 (z 1.68): systematic part persists along the trajectory: **True**
+- control, same for xi: 0.00104 ± 0.234 (within 1.96 SE of 0: True)
+- noise per step V = mean |xi|^2 = 11.3; mean |Delta|^2 per step 2.72 (rho^2 per step 0.242)
+- horizon T* = V / U = **69.2 steps** (95% CI 31.5–inf); n* = 8 T* = 554 groups
+- expected crossing of |sum Delta|^2 and |sum xi|^2: T_cross = 1 + (V - m)/U = **53.5 steps** (95% CI 23.8–inf)
+- E4's 15–26-step prediction (a crossing, compared with T_cross): **consistent**
+- observed: |sum Delta|^2 first reaches |sum xi|^2 at iteration 15 (one trajectory; descriptive)
+- E7 at fixed theta: n* 59.4 groups (CI 49.8–73.6), i.e. T* 7.43 steps at 8 groups; predicted crossing T_c(8) 6.02 (CI 4.95–7.67)
+- lag structure of <Delta_s, Delta_t>: lag 1: 0.803 ± 0.141 (cos 0.294); lag 2: 0.225 ± 0.156 (cos 0.0891); lag 4: 0.264 ± 0.155 (cos 0.0801); lag 8: 0.401 ± 0.193 (cos 0.122); lag 16: -0.095 ± 0.141 (cos -0.0491)
+
+## E8 turn arm: 16 iterations (experiments/e8_online/runs/turn)
+
+- clip fraction at minibatch 1 (episode unit, all tokens): mean 0.149 (range 0.0128–0.397); turn unit 0.196
+- mean <Delta_s, Delta_t> (s != t): -0.00594 ± 0.0582 (z -0.102): systematic part persists along the trajectory: **False**
+- control, same for xi: -0.284 ± 0.353 (within 1.96 SE of 0: True)
+- noise per step V = mean |xi|^2 = 11.8; mean |Delta|^2 per step 2.24 (rho^2 per step 0.19)
+- horizon T* = V / U = **inf steps** (95% CI 110–inf); n* = 8 T* = inf groups
+- expected crossing of |sum Delta|^2 and |sum xi|^2: T_cross = 1 + (V - m)/U = **inf steps** (95% CI 90.3–inf)
+- E4's 15–26-step prediction (a crossing, compared with T_cross): **fails**
+- observed: |sum Delta|^2 first reaches |sum xi|^2 at iteration None (one trajectory; descriptive)
+- E7 at fixed theta: n* 59.4 groups (CI 49.8–73.6), i.e. T* 7.43 steps at 8 groups; predicted crossing T_c(8) 6.02 (CI 4.95–7.67)
+- lag structure of <Delta_s, Delta_t>: lag 1: -0.192 ± 0.18 (cos -0.0736); lag 2: 0.223 ± 0.187 (cos 0.129); lag 4: -0.0139 ± 0.219 (cos -0.021); lag 8: -0.312 ± 0.218 (cos -0.135)
+=== exit 0 21:50:57
+=== analyze E8 recon start 21:50:57
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11900.10it/s]
+## E8 recon arm: 3 iterations (experiments/e8_online/runs/recon)
+
+- clip fraction at minibatch 1 (episode unit, all tokens): mean 0.106 (range 0.0789–0.132); turn unit 0.199
+- mean <Delta_s, Delta_t> (s != t): 0.325 ± 0.976 (z 0.333): systematic part persists along the trajectory: **False**
+- control, same for xi: -0.804 ± 1.45 (within 1.96 SE of 0: True)
+- noise per step V = mean |xi|^2 = 7.89; mean |Delta|^2 per step 2.71 (rho^2 per step 0.343)
+- horizon T* = V / U = **24.3 steps** (95% CI 3.52–inf); n* = 8 T* = 194 groups
+- expected crossing of |sum Delta|^2 and |sum xi|^2: T_cross = 1 + (V - m)/U = **17 steps** (95% CI 3.42–inf)
+- E4's 15–26-step prediction (a crossing, compared with T_cross): **consistent**
+- observed: |sum Delta|^2 first reaches |sum xi|^2 at iteration None (one trajectory; descriptive)
+- verl's compute_episode_log_ratio from stored episode ids vs direct episode statistic: max |diff| 1.03e-10
+- correction end to end vs episode arm (3 iterations): rollouts identical [True, False, False]; credit rel. diff max 7.02e-07; verl statistic max |diff| 1.03e-10; parameters after 3 iterations: rel. L2 diff 1.21e-06, bitwise False, diff / distance moved 0.395
+- lag structure of <Delta_s, Delta_t>: lag 1: -0.173 ± 0.0402 (cos -0.097); lag 2: 1.3 ± nan (cos 0.386)
+=== exit 0 21:51:05
+=== confA high start 21:51:05
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 8578.73it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/home/user/unitprobe/experiments/e4_gpt2_replay/replay.py:290: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return c.detach(), zeroed.detach(), float(loss)
+confA_high: 8/128 groups, 180s, last 22.3s
+confA_high: 16/128 groups, 370s, last 30.1s
+confA_high: 24/128 groups, 575s, last 32.2s

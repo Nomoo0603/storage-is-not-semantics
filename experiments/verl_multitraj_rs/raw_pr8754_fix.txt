@@ -1,0 +1,83 @@
+## PR #8754 head 0d0c17b1 (commit 2026-12-16): issue_snippet
+# verl 0d0c17b173545eab9b8d9e242dbade82a6d25c35  torch 2.15.0+cu132
+no output rejected:
+  p0_0_0  live_tokens=3  advantage=+0.707106
+  p0_0_1  live_tokens=3  advantage=+0.707106
+  p0_1_0  live_tokens=3  advantage=-0.707106
+  p0_1_1  live_tokens=3  advantage=-0.707106
+final output of session 0 rejected:
+  p0_0_0  live_tokens=3  advantage=+0.707106
+  p0_0_1  live_tokens=0  advantage=+0.000000
+  p0_1_0  live_tokens=3  advantage=-0.707106
+  p0_1_1  live_tokens=3  advantage=-0.707106
+earlier output of session 0 rejected:
+  p0_0_0  live_tokens=0  advantage=+0.000000
+  p0_0_1  live_tokens=3  advantage=+0.707106
+  p0_1_0  live_tokens=3  advantage=-0.707106
+  p0_1_1  live_tokens=3  advantage=-0.707106
+
+## PR #8754 head 0d0c17b1: repro.py
+# verl 0d0c17b173545eab9b8d9e242dbade82a6d25c35  torch 2.15.0+cu132
+== none_rejected  (rejected output: None)
+   key      live_tokens_after_RS  advantage_on_live_tokens
+   p0_0_0                      4  +0.866024
+   p0_0_1                      5  +0.866024
+   p0_1_0                      4  -0.866024
+   p0_1_1                      5  -0.866024
+   p0_2_0                      4  +0.866024
+   p0_2_1                      5  +0.866024
+   p0_3_0                      4  -0.866024
+   p0_3_1                      5  -0.866024
+== final_rejected  (rejected output: (0, 1))
+   key      live_tokens_after_RS  advantage_on_live_tokens
+   p0_0_0                      4  +0.866024
+   p0_0_1                      0  (no live tokens)
+   p0_1_0                      4  -0.866024
+   p0_1_1                      5  -0.866024
+   p0_2_0                      4  +0.866024
+   p0_2_1                      5  +0.866024
+   p0_3_0                      4  -0.866024
+   p0_3_1                      5  -0.866024
+== earlier_rejected  (rejected output: (0, 0))
+   key      live_tokens_after_RS  advantage_on_live_tokens
+   p0_0_0                      0  (no live tokens)
+   p0_0_1                      5  +0.866024
+   p0_1_0                      4  -0.866024
+   p0_1_1                      5  -0.866024
+   p0_2_0                      4  +0.866024
+   p0_2_1                      5  +0.866024
+   p0_3_0                      4  -0.866024
+   p0_3_1                      5  -0.866024
+
+# session 0, the output that was NOT rejected:
+   control           p0_0_0 adv = +0.866024, p0_0_1 adv = +0.866024
+   final rejected    p0_0_0 adv = +0.866024   (earlier output, still live)
+   earlier rejected  p0_0_1 adv = +0.866024   (final output, still live)
+
+== credit none_rejected: sum of dL/dlogpi over live tokens per output
+   p0_0_0   live=4  sum_credit=-9.622488e-02
+   p0_0_1   live=5  sum_credit=-1.202811e-01
+   p0_1_0   live=4  sum_credit=+9.622488e-02
+   p0_1_1   live=5  sum_credit=+1.202811e-01
+   p0_2_0   live=4  sum_credit=-9.622488e-02
+   p0_2_1   live=5  sum_credit=-1.202811e-01
+   p0_3_0   live=4  sum_credit=+9.622488e-02
+   p0_3_1   live=5  sum_credit=+1.202811e-01
+== credit final_rejected: sum of dL/dlogpi over live tokens per output
+   p0_0_0   live=4  sum_credit=-1.117450e-01
+   p0_0_1   live=0  sum_credit=+0.000000e+00
+   p0_1_0   live=4  sum_credit=+1.117450e-01
+   p0_1_1   live=5  sum_credit=+1.396813e-01
+   p0_2_0   live=4  sum_credit=-1.117450e-01
+   p0_2_1   live=5  sum_credit=-1.396813e-01
+   p0_3_0   live=4  sum_credit=+1.117450e-01
+   p0_3_1   live=5  sum_credit=+1.396813e-01
+== credit earlier_rejected: sum of dL/dlogpi over live tokens per output
+   p0_0_0   live=0  sum_credit=+0.000000e+00
+   p0_0_1   live=5  sum_credit=-1.353162e-01
+   p0_1_0   live=4  sum_credit=+1.082530e-01
+   p0_1_1   live=5  sum_credit=+1.353162e-01
+   p0_2_0   live=4  sum_credit=-1.082530e-01
+   p0_2_1   live=5  sum_credit=-1.353162e-01
+   p0_3_0   live=4  sum_credit=+1.082530e-01
+   p0_3_1   live=5  sum_credit=+1.353162e-01

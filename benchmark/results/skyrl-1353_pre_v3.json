@@ -1,0 +1,839 @@
+{
+ "sut": "skyrl-1353@pre",
+ "arms": {
+  "A0": {
+   "arm": "A0",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 60,
+   "scales": 0,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.0,
+    "err": 0.0002940788282546701,
+    "k": 1.0000386716170093,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.0,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 60,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 2,
+    "positions": 2,
+    "sigma": 0.0,
+    "rewards": [
+     0.0,
+     0.0
+    ],
+    "row_lens": [
+     1,
+     1
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 6,
+    "err": 1.0,
+    "k": 0.0
+   },
+   "error_examples": [],
+   "p_detect": 1.0,
+   "seconds": 0.2
+  },
+  "A1": {
+   "arm": "A1",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 60,
+   "scales": 0,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.3,
+    "err": 0.0005764862849695956,
+    "k": 0.9999753142880394,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.3,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 60,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 2,
+    "positions": 2,
+    "sigma": 0.0,
+    "rewards": [
+     0.0,
+     0.0
+    ],
+    "row_lens": [
+     1,
+     1
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 7,
+    "err": 1.0,
+    "k": 0.0
+   },
+   "error_examples": [],
+   "p_detect": 1.0,
+   "seconds": 0.59
+  },
+  "A2": {
+   "arm": "A2",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14"
+   ],
+   "trials": 60,
+   "detections": 60,
+   "scales": 0,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.05,
+    "err": 0.0002841574205895916,
+    "k": 1.0000379938817832,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.05,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 60,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 2,
+    "positions": 2,
+    "sigma": 0.0,
+    "rewards": [
+     0.0,
+     0.0
+    ],
+    "row_lens": [
+     1,
+     1
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 7,
+    "err": 1.0,
+    "k": 0.0
+   },
+   "error_examples": [],
+   "p_detect": 1.0,
+   "seconds": 2.04
+  },
+  "A3": {
+   "arm": "A3",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R06",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 60,
+   "scales": 0,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.05,
+    "err": 0.0002841574205895916,
+    "k": 1.0000379938817832,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.05,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 60,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R15": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R16": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R17": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R18": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 2,
+    "positions": 2,
+    "sigma": 0.0,
+    "rewards": [
+     0.0,
+     0.0
+    ],
+    "row_lens": [
+     1,
+     1
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 7,
+    "err": 1.0,
+    "k": 0.0
+   },
+   "error_examples": [],
+   "p_detect": 1.0,
+   "seconds": 3.56
+  },
+  "A3on": {
+   "arm": "A3on",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R06",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 60,
+   "scales": 0,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.0,
+    "err": 0.0002940788282546701,
+    "k": 1.0000386716170093,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.0,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 60,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R03": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R12": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R13": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R14": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R15": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R16": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R17": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R18": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 2,
+    "positions": 2,
+    "sigma": 0.0,
+    "rewards": [
+     0.0,
+     0.0
+    ],
+    "row_lens": [
+     1,
+     1
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 6,
+    "err": 1.0,
+    "k": 0.0
+   },
+   "error_examples": [],
+   "p_detect": 1.0,
+   "seconds": 3.38
+  }
+ },
+ "bug": "skyrl-1353",
+ "side": "pre",
+ "commit": "a91f6e52fc121ed0a4491191a2073394aa0c0f84",
+ "meta": {
+  "id": "skyrl-1353",
+  "repo": "SkyRL",
+  "fix": "9d7bca91",
+  "pre": "9d7bca91^",
+  "post": "9d7bca91",
+  "url": "https://github.com/NovaSky-AI/SkyRL/pull/1353",
+  "what": "KL loss had zero gradient (no_grad decorator); loss value unchanged",
+  "objective_source": "config.py:330-336 @9d7bca91^ (use_kl_loss=True, kl_loss_coef=0.001, k3)",
+  "class_known_at_design": "no",
+  "test_added_by_fix": "none in the fix commit"
+ },
+ "applies": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R10",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R18"
+ ],
+ "reference": {
+  "adv": "grpo",
+  "std_unbiased": true,
+  "adv_eps": 1e-06,
+  "pg": "ppo_clip",
+  "agg": "token_mean",
+  "kl": "k3",
+  "kl_coef": 0.001,
+  "kl_agg": "token_mean"
+ },
+ "rules_version": 3
+}

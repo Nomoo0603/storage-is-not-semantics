@@ -1,0 +1,724 @@
+{
+ "sut": "openrlhf-gspo@pre",
+ "arms": {
+  "A0": {
+   "arm": "A0",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 46,
+   "scales": 0,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.0,
+    "err": 0.5384615384615384,
+    "k": 0.825008060593522,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.0,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 46,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 3,
+    "positions": 3,
+    "sigma": 0.0,
+    "rewards": [
+     0.2313495535026482,
+     0.21130031389140624
+    ],
+    "row_lens": [
+     1,
+     2
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 6,
+    "err": 0.33333333333333337,
+    "k": 0.8888888888888888
+   },
+   "error_examples": [],
+   "p_detect": 0.7666666666666667,
+   "seconds": 0.16
+  },
+  "A1": {
+   "arm": "A1",
+   "oracles": [
+    "ref"
+   ],
+   "trials": 60,
+   "detections": 46,
+   "scales": 0,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.3,
+    "err": 0.5384615384615384,
+    "k": 0.880514440628865,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.3,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 46,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 3,
+    "positions": 3,
+    "sigma": 0.0,
+    "rewards": [
+     0.2313495535026482,
+     0.21130031389140624
+    ],
+    "row_lens": [
+     1,
+     2
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 7,
+    "err": 0.33333333333333337,
+    "k": 0.8888888888888888
+   },
+   "error_examples": [],
+   "p_detect": 0.7666666666666667,
+   "seconds": 0.57
+  },
+  "A2": {
+   "arm": "A2",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R04",
+    "R05"
+   ],
+   "trials": 60,
+   "detections": 45,
+   "scales": 1,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.05,
+    "err": 0.5384615384615384,
+    "k": 0.8337946295168847,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.05,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 45,
+     "scale": 1,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 3,
+    "positions": 3,
+    "sigma": 0.0,
+    "rewards": [
+     0.2313495535026482,
+     0.21130031389140624
+    ],
+    "row_lens": [
+     1,
+     2
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 7,
+    "err": 0.33333333333333337,
+    "k": 0.8888888888888888
+   },
+   "error_examples": [],
+   "p_detect": 0.75,
+   "seconds": 1.0
+  },
+  "A3": {
+   "arm": "A3",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 45,
+   "scales": 1,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.05,
+    "err": 0.5384615384615384,
+    "k": 0.8337946295168847,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.05,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 45,
+     "scale": 1,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R08": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 3,
+    "positions": 3,
+    "sigma": 0.0,
+    "rewards": [
+     0.2313495535026482,
+     0.21130031389140624
+    ],
+    "row_lens": [
+     1,
+     2
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 7,
+    "err": 0.33333333333333337,
+    "k": 0.8888888888888888
+   },
+   "error_examples": [],
+   "p_detect": 0.75,
+   "seconds": 1.67
+  },
+  "A3on": {
+   "arm": "A3on",
+   "oracles": [
+    "ref",
+    "R01",
+    "R02",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R10"
+   ],
+   "trials": 60,
+   "detections": 46,
+   "scales": 0,
+   "errors": 0,
+   "first": {
+    "trial": 0,
+    "oracle": "ref",
+    "sigma": 0.0,
+    "err": 0.5384615384615384,
+    "k": 0.825008060593522,
+    "nonfinite": false,
+    "before": {
+     "groups": 2,
+     "episodes": 6,
+     "rows": 6,
+     "tokens": 13,
+     "positions": 13,
+     "sigma": 0.0,
+     "rewards": [
+      -0.02961617696670893,
+      0.4257726160250517,
+      0.8250297644702971,
+      0.2313495535026482,
+      0.21130031389140624,
+      0.5462533112105818
+     ],
+     "row_lens": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ],
+     "masks": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "by_oracle": {
+    "ref": {
+     "fail": 46,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R01": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R02": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R04": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R05": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R06": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R07": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R08": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    },
+    "R10": {
+     "fail": 0,
+     "scale": 0,
+     "na": 0,
+     "error": 0
+    }
+   },
+   "shrunk": {
+    "groups": 1,
+    "episodes": 2,
+    "rows": 2,
+    "tokens": 3,
+    "positions": 3,
+    "sigma": 0.0,
+    "rewards": [
+     0.2313495535026482,
+     0.21130031389140624
+    ],
+    "row_lens": [
+     1,
+     2
+    ],
+    "masks": [
+     [
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "oracle": "ref",
+    "steps": 6,
+    "err": 0.33333333333333337,
+    "k": 0.8888888888888888
+   },
+   "error_examples": [],
+   "p_detect": 0.7666666666666667,
+   "seconds": 1.67
+  }
+ },
+ "bug": "openrlhf-gspo",
+ "side": "pre",
+ "commit": "6eb5724f8e98603d321432c6f207ffc2e3b8455d",
+ "meta": {
+  "id": "openrlhf-gspo",
+  "repo": "OpenRLHF",
+  "fix": "1b23ecf",
+  "pre": "1b23ecf^",
+  "post": "1b23ecf",
+  "url": "https://github.com/OpenRLHF/OpenRLHF/commit/1b23ecf",
+  "what": "GSPO loss token-mean (length-weighted) instead of sequence-mean",
+  "objective_source": "GSPO paper eq.; fix comment loss.py @1b23ecf",
+  "class_known_at_design": "yes (aggregation class)",
+  "test_added_by_fix": "none"
+ },
+ "applies": [
+  "R01",
+  "R02",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R10"
+ ],
+ "reference": {
+  "adv": "grpo",
+  "std_unbiased": true,
+  "adv_eps": 1e-06,
+  "pg": "gspo_seq",
+  "clip_low": 0.2,
+  "clip_high": 0.2
+ },
+ "rules_version": 3
+}

@@ -1,0 +1,38 @@
+# duplicate re-check 2026-12-16T15:54:50Z, GitHub REST search/issues, repo:verl-project/verl
+== is:issue compute_advantage_for_multi_trajectories
+total=4
+8651	open	2026-12-16	[bug/rfc] rollout_tq cache replay drops trajectories with index > 0 and derives its size from the new prompt count
+8777	open	2026-12-02	[RFC] Skipmanager Refactoring
+8741	open	2026-11-18	[Bug][trainer, algo] Multi-trajectory session reduction only handles GRPO and compute_advantage drops norm_adv_by_std_in_grpo for grpo_vectorized
+7956	open	2026-09-20	[trainer] algorithm.use_pf_ppo silently mis-pairs advantages with trajectories on the v1 trainer
+== is:issue argmax response_mask
+total=0
+== is:issue rollout_rs multi-trajectory
+total=0
+== is:issue rejection sampling session advantage
+total=0
+== is:issue multi_trajectories rollout correction
+total=0
+== is:pull-request compute_advantage_for_multi_trajectories
+total=10
+7497	open	2026-12-16	[algo, trainer, doc] feat: add CoDaPO
+8754	open	2026-12-16	fix: honor session-level estimators and norm_adv_by_std_in_grpo in multi-trajectory advantages
+9198	open	2026-12-12	[rollout, trainer, doc] fix: preserve multi-trajectory keys and prompt coverage in rollout_tq cache replay
+8889	open	2026-12-08	[rollout] fix: replay cached trajectory rows with original session/index identity
+8695	closed	2026-11-27	[tool, rollout] fix: replay every cached trajectory with its saved session and index
+8882	open	2026-11-27	[trainer, algo] fix: extend multi-trajectory session reduction to group-outcome estimators and forward norm_adv_by_std_in_grpo
+8742	open	2026-11-18	[trainer, algo, tests] fix: support group-outcome estimators in multi-trajectory advantage and forward norm_adv_by_std_in_grpo
+8424	open	2026-10-29	[trainer, algo] fix: give GDPO its reward components on the V1 trainer
+== is:pull-request argmax response_mask
+total=0
+== is:pull-request rollout_rs multi-trajectory
+total=1
+8754	open	2026-12-16	fix: honor session-level estimators and norm_adv_by_std_in_grpo in multi-trajectory advantages
+== is:pull-request rejection sampling session advantage
+total=4
+7894	open	2026-12-16	[trainer] feat: add reward-variance top-p/top-k filtering
+7497	open	2026-12-16	[algo, trainer, doc] feat: add CoDaPO
+9061	open	2026-12-06	[trainer] fix: preserve rollout groups when an async sample is cancelled
+6299	closed	2026-07-14	[rollout, tool] feat: add experimental agent framework and gateway runtime
+== is:pull-request multi_trajectories rollout correction
+total=0

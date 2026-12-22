@@ -1,0 +1,4 @@
+seeds=10 iters=600 minibatches/iter=8 lr=0.002
+final reward (last 10 iters)   episode 0.6065  segment 0.5570  diff(seg-ep) -0.0495 t95 [-0.0520, -0.0471] boot95 [-0.0515, -0.0475]  d_z -14.37
+AUC (mean reward, all iters)   episode 0.3727  segment 0.3492  diff(seg-ep) -0.0235 t95 [-0.0243, -0.0227] boot95 [-0.0242, -0.0229]  d_z -20.51
+clip fraction                  episode 0.2521  segment 0.2900  diff(seg-ep) +0.0379 t95 [+0.0367, +0.0392] boot95 [+0.0369, +0.0389]  d_z +22.28

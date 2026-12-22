@@ -1,0 +1,10 @@
+{
+ "dataset": "compact",
+ "episodes": 4,
+ "prefix_len": 264,
+ "tokens": 314,
+ "logp_max_abs_diff": 5.245208740234375e-05,
+ "logp_mean_abs_diff": 4.328062914282782e-06,
+ "grad_rel_diff": 1.3765694442289502e-05,
+ "grad_cos": 0.9999999999167485
+}

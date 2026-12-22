@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Noah Lkhagvajav">
+<title>When does storing an agent trajectory change the RL objective?</title>
+<meta name="description" content="Multi-turn RL frameworks store one agent episode as several training rows. For GSPO's sequence ratio, the clip then follows the storage row, not the episode. A classification by fix, an exact correction, and measurements, with what is not new and what is not shown.">
+<meta property="og:title" content="When does storing an agent trajectory change the RL objective?">
+<meta property="og:description" content="Storage rows as an unintended hyperparameter in multi-turn RL post-training: classification, exact correction, evidence levels, limits.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191919'/%3E%3Cpath d='M7 10h18v3H7zm0 5h11v3H7zm0 5h15v3H7z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+%%STYLE%%
+</style>
+</head>
+<body>
+<header class="top"><div class="wide">
+  <a class="brand" href="#">unitprobe</a>
+  <nav><a href="#question">Question</a><a href="#fix">Fix</a><a href="#evidence">Evidence</a><a href="#known">Not new</a><a href="#limits">Limits</a><a class="gh" href="%%REPO%%">Repository&nbsp;↗</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <p class="kicker">Research note · not peer-reviewed</p>
+  <h1>When does storing an agent trajectory change the RL objective?</h1>
+  <p class="dek">Multi-turn RL frameworks often store one agent episode as several training rows. For most
+  losses that is harmless. For GSPO's length-normalised sequence ratio it is not. The ratio, and so the
+  set of tokens the clip zeroes, follows the stored row rather than the declared episode. We sort the ways
+  storage can leak into the objective by the fix each one needs, give an exact correction, and measure the
+  effect, labelling each result by its level of evidence. The main measurement: storing turns as rows adds a
+  systematic part to GSPO's gradient that no batch size averages away.</p>
+  <p class="meta">By Noah Lkhagvajav, with substantial help from an AI coding agent · code, preregistrations
+  and raw outputs: <a href="%%REPO%%">repository</a> · built from commit <code>%%COMMIT%%</code></p>
+
+  <div class="stats">
+    <div class="stat"><div class="n">4</div><div class="l">kinds of storage dependence, sorted by fix</div><div class="s">one of them invisible on-policy</div></div>
+    <div class="stat"><div class="n">%%E7_N%%</div><div class="l">groups of 8: batch size where the turn-row bias equals sampling noise</div><div class="s">95% CI %%E7_CI%%; one update at a fixed policy, GPT-2. Online it decorrelates across steps (E8)</div></div>
+    <div class="stat"><div class="n small">exact</div><div class="l">correction: one detached (Σδ, n) per episode</div><div class="s">verl patch, opt-in, 127 tests; not run end to end inside verl</div></div>
+    <div class="stat"><div class="n small">not shown</div><div class="l">any effect on real LLM training outcomes</div><div class="s">%%E6_STAT%%</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="abstract">
+  <h4>Summary</h4>
+  <p>The qualitative observation is not ours: SkyRL issue #1278 notes that under step-wise training GSPO
+  "will operate over one turn". The structural part, rows acting as weights, has a measurement and a fix
+  in verl PR #7580. What we add is the general question, <i>when does the storage representation of a
+  trajectory become an unintended optimisation hyperparameter?</i>, and a classification by fix. The
+  classification is elementary. It identifies the case that needs a cross-row statistic, gives an exact
+  correction for it, and shows that the case cannot be seen by any test run at π<sub>θ</sub> = π<sub>old</sub>.
+  A difference is not a bug: a segment-level ratio that is <i>declared</i> (HISPO, GSsPO, CM-GSPO) is a
+  legitimate algorithm. The issue is only a unit that silently follows storage.</p>
+</div>
+
+<section id="question">
+<h2><span class="num">1</span>Equal losses, opposite gradients</h2>
+<p>One trajectory of three tokens, advantage A = 1, token ratios (a, a<sup>−2</sup>, a) with a = 0.9992,
+GSPO's upper clip 1 + 4·10<sup>−4</sup>, token-weighted aggregation. Store it as one row or as two, and
+differentiate along a shared parameter u with ∂log π/∂u = (1, 1, −1). Exact arithmetic (50 digits):</p>
+<div class="tablewrap"><table class="data">
+<thead><tr><th>storage</th><th class="num">loss</th><th class="num">clip fraction</th><th class="num">∂L/∂u</th></tr></thead>
+<tbody>
+%%CE_ROWS%%
+</tbody></table></div>
+<p>The two-row layouts have the same loss and the same clip fraction, but gradients of opposite sign. This
+instance sits on a knife edge, so the repository also gives families with large numerical margins. It
+checks them five ways: exact arithmetic, autograd on a real softmax policy, finite differences,
+float32/bf16, and the real GSPO code of five frameworks at pinned commits. Every comparison in this work is made on
+per-token credit ∂L/∂log π<sub>t</sub> or on parameter gradients, never on loss values.</p>
+</section>
+
+<section>
+<h2><span class="num">2</span>Four kinds of dependence, sorted by fix</h2>
+<div class="tablewrap"><table class="kinds">
+<thead><tr><th>kind</th><th>example</th><th>fix</th><th>status</th></tr></thead>
+<tbody>
+<tr><td>(i) structural weights</td><td>per-row normalisation reweights episodes by their number of rows</td><td>reweight per episode</td><td><span class="badge b-known">known</span> verl #7580, outcome–mass alignment</td></tr>
+<tr><td>(ii) detached value weights</td><td>sequence-level rollout IS / rejection sampling computed per row</td><td>compute the weight per episode</td><td><span class="badge b-rep">this work</span> classification</td></tr>
+<tr><td>(iii) dependence inside a clip</td><td>GSPO's sequence ratio s = exp(mean δ) over the stored row</td><td>one cross-row statistic (Σδ, n) per episode; no weight can fix it</td><td><span class="badge b-rep">this work</span> exact correction</td></tr>
+<tr><td>(iv) advantage-level</td><td>summed reward-KL computed per segment</td><td>compute at the episode level</td><td><span class="badge b-known">known</span> verl #8984 (move-the-cut test)</td></tr>
+</tbody></table></div>
+<p><b>Only (iii) is invisible on-policy.</b> At π<sub>θ</sub> = π<sub>old</sub> every δ is 0, every ratio is 1
+and no unit clips. The difference appears from the second minibatch of a rollout batch on, and whenever
+the sampler and the trainer disagree numerically. A test suite run only at the first minibatch, or with an
+exact recompute, cannot see it.</p>
+</section>
+
+<section id="fix">
+<h2><span class="num">3</span>The exact correction</h2>
+<div class="eq">m<sub>τ</sub> = (Σ<sub>t∈τ</sub> δ<sub>t</sub>) / n<sub>τ</sub>, &nbsp; δ<sub>t</sub> = log π<sub>θ</sub> − log π<sub>old</sub>, &nbsp; summed over all rows of episode τ</div>
+<p>Each row needs one detached statistic per episode, (Σδ, n), combined by scatter-add and an all-reduce
+across ranks. An equivalent form needs no change to the loss code: shift each row's old log-probs by a
+detached per-row constant, so that the row's mean log-ratio equals the episode's. The opt-in verl patch
+(<code>gspo_ratio_unit: episode</code>, +159/−4 lines over five files) leaves default behaviour bitwise unchanged. It is
+tested against verl's real code (127 tests, including an episode-id producer written at advantage time) and
+refuses what it does not cover. <b>It is not run end to end inside verl</b>: the worker fetch is not traced, and
+mini-/micro-batch splits can separate an episode's rows (the option then raises). Our own trainer runs it end to
+end (E8).</p>
+</section>
+
+<section id="evidence">
+<h2><span class="num">4</span>Evidence, by level</h2>
+
+<h3>Real model, batch scaling (E7: GPT-2 124M, preregistered): does the difference average out?</h3>
+<div class="status">%%E7_BLOCK%%</div>
+
+<h3>Real model, online (E8: GPT-2 124M, preregistered): does it add up over training steps?</h3>
+<div class="status">%%E8_BLOCK%%</div>
+
+<h3>Toy (synthetic demonstration, E3): mostly a clip-rate effect, with a residual</h3>
+<p>A tabular multi-turn policy, preregistered. Each row is an arm; numbers are means over 30 paired
+evaluation seeds. "Zeroed" is the fraction of tokens the clip zeroes, by advantage sign.</p>
+<div class="tablewrap"><table class="data">
+<thead><tr><th>arm</th><th>configuration</th><th class="num">lr</th><th class="num">final reward</th><th class="num">AUC</th><th class="num">zeroed (A&gt;0 / A&lt;0)</th></tr></thead>
+<tbody>
+%%E3_ROWS%%
+</tbody></table></div>
+<ul>
+<li>At a fixed ε, the turn ratio's final reward differs by B − A = %%GAP_BA%%. With its clip rate matched to
+the episode arm's, D − A = %%GAP_DA%%. So matching closes <b>%%CLOSED%%</b> of the gap, and what remains is
+statistically reliable.</li>
+<li>After tuning, the final-reward difference is %%E_FIN%% (E − A*, 95% CI): at a ceiling of ≈ 1, this is
+uninformative. Learning speed (AUC) still differs: %%E_AUC%% (mean, 95% CI).</li>
+<li>Without clipping (F), the unit makes no difference. In this toy, clipping never helps.</li>
+</ul>
+
+<h3>Can the toy be made to need a trust region? No (E3b, preregistered negative result)</h3>
+<div class="tablewrap"><table class="data">
+<thead><tr><th>regime</th><th class="num">epochs</th><th class="num">noise</th><th class="num">best clipped</th><th class="num">zeroed</th><th class="num">best unclipped</th><th class="num">gap</th></tr></thead>
+<tbody>
+%%E3B_ROWS%%
+</tbody></table></div>
+<p>Final rewards on calibration seeds; "gap" is best clipped − best unclipped. The criterion was a gap of 0.02. The largest gap was %%E3B_MAXGAP%%, so E3b stopped at stage 1: the toy says
+nothing about the regime in which clipping matters. That answer has to come from a real model.</p>
+
+<h3>Real model, fixed-data replay (E4: GPT-2 124M)</h3>
+<div class="status">%%E4_BLOCK%%</div>
+<p class="meta">Known limitation, recorded before any E4 result was read: the game's turn-stop rule ends
+most turns before the model writes its "Guess:" line, so the effective action is usually the first number
+mentioned. This does not change the storage-unit measurement, which compares the loss on the same real
+tokens. It does weaken any reading of E4 as an <i>agent</i> task.</p>
+
+<h3>Real model, fixed-data replay (E6: Qwen2.5-0.5B-Instruct)</h3>
+<div class="status">%%E6_BLOCK%%</div>
+
+<h3>Testing: does this need a bug-finding harness? No</h3>
+<p>The project started as a metamorphic test harness for RL losses. On 12 historical framework bugs,
+five fixed tests on one hand-sized batch catch %%X_ON%%, the full harness %%A3%%, our reference check
+alone %%A1%%, and polgrad 0.2.1 %%PG%% (%%PG_INSCOPE%% are within its documented scope). The harness's
+search machinery added no detection on this set, so it is not the published artifact. Move-the-cut sees
+kind (iii) only at an off-policy point.</p>
+</section>
+
+<section id="known">
+<h2><span class="num">5</span>What is not new</h2>
+<ul class="refs">
+<li><b>The observation.</b> SkyRL #1278: under step-wise training, GSPO operates over one turn.</li>
+<li><b>Structural weights and their fix.</b> verl PR #7580; outcome–mass alignment.</li>
+<li><b>Move-the-cut gradient test.</b> verl #8984 (summed reward-KL).</li>
+<li><b>The mathematics.</b> That the clip unit changes the PPO update is known from factored action spaces.</li>
+<li><b>Declared segment-level ratios.</b> HISPO, GSsPO, CM-GSPO and A²TGPO use them as designs. The ablations of HISPO, CM-GSPO and A²TGPO change the unit together with other components, and none reports matched clip rates.</li>
+<li><b>Infrastructure changing the objective.</b> VeXact makes the analogous claim for training–inference numerics.</li>
+<li><b>An open question, not a finding.</b> ARLArena (built on verl) segments each trajectory into single-turn samples and reports "sequence-level clipping" as stable. Their public code (commit a25a2a22) stores each environment step of their WebShop and ALFWorld GSPO runs as its own row, and its vendored verl takes the GSPO ratio per row, so the ratio there is turn-level (finding 009, read from code, not run). Their math/TIR pipeline stores one row per episode, so there the same label means an episode-level ratio. Whether that commit produced the reported runs, and whether episode-level ratios would change their ranking, is unknown.</li>
+</ul>
+<p>Full ledger with sources: <a href="%%REPO%%/blob/main/NOVELTY.md">NOVELTY.md</a>.</p>
+</section>
+
+<section id="limits">
+<h2><span class="num">6</span>What is not shown</h2>
+<div class="callout">No training-outcome result on a real model. The real-model training runs are E8's: GPT-2 on
+a toy game, 3 to 32 iterations per arm, no claim about task performance. The other real-model experiments are
+fixed-data gradient measurements: they show how much storage changes a gradient step, not whether it changes
+what a model learns.</div>
+<ul>
+<li>The decisive experiment is paired GPU training (episode vs turn ratio, matched clip rate) on an agent
+benchmark. It is designed in the repository but not run.</li>
+<li>How much of the systematic part adds up over a long training run. E8 measures it in one short
+trajectory per arm on a toy task: it persists only marginally, and it decorrelates across steps.
+E4's earlier exploratory horizon of 15–26 steps failed E7's test and is withdrawn.</li>
+<li>That turn-level ratios clip more in general. They do in the toy (about 1.4&times;) and at E7's and E8's
+realistic drift on GPT-2 (%%CLIP_E7%% and %%CLIP_E8%% of tokens, turn vs episode unit). At E4's mostly over-drifted points they clip
+fewer tokens, while still flipping the clip decision on 9&ndash;29% of tokens.</li>
+<li>The theory is elementary. Its useful parts are the classification by fix and the cross-row statistic.</li>
+<li>An adversarial review of our first draft found a false proposition and overclaims. It is in the
+repository, unedited, with every withdrawal listed.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="num">7</span>Reproduce</h2>
+<pre><code><span class="c"># CPU only; no model download</span>
+./scripts/setup.sh &amp;&amp; ./scripts/setup_correction.sh   <span class="c"># pinned verl + the patched worktree</span>
+python reproduce.py                           <span class="c"># mechanism, 127 correction tests, every E7/E8 analysis, verdicts and tables (~2 min)</span>
+python minimal_repro.py                       <span class="c"># &lt; 1 s</span>
+pytest -q correction tools                    <span class="c"># patch vs verl's real loss code</span>
+python experiments/counterexample/verify.py   <span class="c"># exact, autograd, finite differences, 5 frameworks</span></code></pre>
+<p>Read further: the <a href="%%REPO%%/blob/main/NOTE.md">technical note</a>, the
+<a href="%%REPO%%/blob/main/paper/main.pdf">paper (PDF)</a>, and the
+<a href="%%REPO%%/blob/main/experiments/e8_online/RESULTS.md">E8 results</a>.</p>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+Research note by Noah Lkhagvajav. Result numbers (tables, percentages, detection counts) are parsed from committed
+outputs by <code>site/build.py</code> at commit <code>%%COMMIT%%</code>; setup constants in the text come from the
+repository's documentation. Nothing here has been peer-reviewed.
+</div></footer>
+</body>
+</html>

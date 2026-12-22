@@ -1,0 +1,4 @@
+=== equiv start 18:00:05 threads 1
+=== equiv exit 0 18:01:10
+=== traj 1e-6 start 18:01:10 threads 1
+=== traj 1e-6 exit 137 18:09:02

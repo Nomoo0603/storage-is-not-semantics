@@ -1,0 +1,8 @@
+{
+ "arm": "episode",
+ "iters": 32,
+ "lr": 3e-07,
+ "secs": 6876.359127521515,
+ "groups_per_iter": 16,
+ "minibatch_groups": 8
+}

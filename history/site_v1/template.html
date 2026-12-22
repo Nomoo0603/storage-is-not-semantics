@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unitprobe: testing whether RL trainers optimise the objective they claim</title>
+<meta name="description" content="Differential and metamorphic gradient testing for RL post-training libraries. A benchmark of real, fixed bugs; a pre-registered held-out test; a live bug in verl.">
+<meta property="og:title" content="unitprobe: testing whether RL trainers optimise the objective they claim">
+<meta property="og:description" content="Per-token gradient oracle + metamorphic relations over batch layout and episode accounting, run on the real loss code of RL post-training libraries. %%B_A3%% historical bugs caught vs %%B_A1%% for a reference check; %%H_A3%% on a pre-registered held-out set.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191919'/%3E%3Cpath d='M8 21h4v-6H8zm6 0h4V9h-4zm6 0h4v-9h-4z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fbfbf9; --surface:#ffffff; --ink:#191919; --ink-2:#555555; --ink-3:#7a7a7a;
+  --rule:#e7e5df; --rule-2:#d6d3cb; --tint:#f3f2ee;
+  --s1:#257de0; --s2:#f47230; --hit:#e6f0fc; --hit-ink:#123c6b;
+  --warn-bg:#fff6e5; --warn-rule:#f2a600; --ok:#008a17;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--s1);text-decoration:none;border-bottom:1px solid rgba(37,125,224,.25)}
+a:hover{border-bottom-color:var(--s1)}
+.wrap{max-width:740px;margin:0 auto;padding:0 22px}
+.wide{max-width:960px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--rule);background:var(--surface)}
+header.top .wide{display:flex;justify-content:space-between;align-items:center;height:52px;font-size:14px}
+header.top .brand{font-family:var(--mono);font-weight:600;letter-spacing:-.01em;color:var(--ink);border:0}
+header.top nav a{color:var(--ink-2);border:0;margin-left:20px}
+header.top nav a:hover{color:var(--ink)}
+.hero{padding-top:64px;padding-bottom:28px}
+.kicker{font:600 12px/1.45 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px}
+h1{font:500 44px/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 20px}
+.dek{font-size:20px;line-height:1.55;color:var(--ink-2);margin:0 0 22px}
+.meta{font-size:14px;color:var(--ink-3)}
+.meta a{color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:30px 0 8px}
+.stat{background:var(--surface);padding:18px 18px 16px}
+.stat .n{font:500 34px/1.05 var(--serif);letter-spacing:-.01em}
+.stat .l{font-size:14px;line-height:1.4;margin-top:8px}
+.stat .s{font-size:12.5px;line-height:1.4;color:var(--ink-3);margin-top:6px}
+section{padding:26px 0 6px}
+h2{font:500 28px/1.25 var(--serif);margin:34px 0 12px;letter-spacing:-.005em}
+h2 .num{color:var(--ink-3);margin-right:10px;font-variant-numeric:tabular-nums}
+h3{font:600 16.5px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 16px}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:4px 0}
+.abstract{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:20px 24px;margin:18px 0}
+.abstract h4{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+.abstract p:last-child{margin-bottom:0}
+code,kbd{font:14.5px/1.4 var(--mono);background:var(--tint);padding:1px 5px;border-radius:4px}
+pre{font:13.5px/1.55 var(--mono);background:#16181d;color:#e6e6e6;padding:16px 18px;border-radius:10px;overflow-x:auto;margin:0 0 18px}
+pre code{background:none;padding:0;font:inherit;color:inherit}
+pre .c{color:#8b949e} pre .k{color:#ff9f6b} pre .hl{background:rgba(242,166,0,.18);display:inline-block;width:100%}
+.eq{font:19px/1.6 var(--serif);text-align:center;margin:18px 0 20px;padding:14px;background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+.eq i{font-style:italic}
+figure{margin:26px 0 22px}
+figure .frame{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:20px 20px 12px}
+figcaption{font-size:14px;line-height:1.5;color:var(--ink-2);margin-top:10px}
+figcaption b{color:var(--ink)}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--ink-2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+svg.chart{width:100%;height:auto;display:block;font-family:var(--sans)}
+svg .grid{stroke:var(--rule);stroke-width:1}
+svg .axis{stroke:var(--rule-2);stroke-width:1}
+svg .tick{fill:var(--ink-3);font-size:12px}
+svg .arm{fill:var(--ink);font:600 14px var(--mono)}
+svg .armd{fill:var(--ink-3);font-size:12px}
+svg .val{fill:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums}
+svg .s1{fill:var(--s1)} svg .s2{fill:var(--s2)}
+svg .mark:hover rect.s1,svg .mark:hover rect.s2{opacity:.82}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{font-weight:600;color:var(--ink-2);font-size:12.5px;letter-spacing:.02em;border-bottom:1px solid var(--rule-2)}
+table.matrix th[scope=row]{font:500 13px var(--mono);white-space:nowrap}
+table.matrix td.desc,table.matrix th.desc{color:var(--ink-2);font-size:13px;min-width:220px}
+table.matrix thead th:not(.desc):not(:first-child){text-align:center;font-family:var(--mono)}
+table.matrix td.hit,table.matrix td.miss{text-align:center;width:70px}
+table.matrix td.hit{background:var(--hit);color:var(--hit-ink);border-left:2px solid var(--surface);border-right:2px solid var(--surface)}
+table.matrix td.hit b{display:block;font:600 12.5px var(--mono)}
+table.matrix td.hit span{font-size:11.5px;opacity:.8}
+table.matrix td.miss{color:var(--ink-3)}
+table.matrix tr.sect td{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:16px;background:none}
+table.matrix tr.nb th,table.matrix tr.nb td{color:var(--ink-3)}
+table.matrix td.nbc{text-align:center;font-style:italic;font-size:12.5px}
+.kc td:first-child{font:600 13px var(--mono);white-space:nowrap}
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.04em;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.b-ok{background:#e3f4e6;color:#0b5d18}
+.b-kill{background:#fde8e8;color:#8f1d1e}
+.b-rep{background:#e6f0fc;color:#123c6b}
+.b-known{background:var(--tint);color:var(--ink-2)}
+.callout{border-left:3px solid var(--warn-rule);background:var(--warn-bg);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.5px}
+.finding{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:24px 26px;margin:20px 0}
+.finding .tag{font:600 12px/1 var(--mono);color:var(--ink-3);margin-bottom:10px}
+.finding h3{font:500 22px/1.3 var(--serif);margin:0 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.two div{background:var(--tint);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.two b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.refs li{font-size:15px;margin:8px 0}
+footer{border-top:1px solid var(--rule);margin-top:56px;padding:26px 0 48px;font-size:13.5px;color:var(--ink-3)}
+@media (max-width:760px){
+  h1{font-size:33px} .dek{font-size:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  header.top nav a:not(.gh){display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wide">
+  <a class="brand" href="#">unitprobe</a>
+  <nav><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#prereg">Pre-registration</a><a href="#findings">Findings</a><a class="gh" data-repo href="%%REPO%%">GitHub&nbsp;↗</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <p class="kicker">Research report · RL post-training reliability</p>
+  <h1>Do RL trainers optimise the objective they claim?</h1>
+  <p class="dek">RL post-training libraries turn rewards into gradients through a chain of reductions: over tokens, sequences, episodes, micro-batches and data-parallel ranks. Pick the wrong unit anywhere and the objective changes silently, while the loss curve looks normal. <b>unitprobe</b> runs each library's real loss code, perturbs the batch and the execution layout, and checks the per-token gradient against the objective the library documents.</p>
+  <p class="meta">Last updated 16 December 2026 · CPU-only, every number reproducible from the repository · <a data-repo href="%%REPO%%">Code &amp; raw data</a></p>
+
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><div class="n">%%B_A3%%</div><div class="l">historical bugs caught by layout + accounting relations</div><div class="s">retrospective; vs %%B_A1%% for a reference check that cannot see layout-only bugs by construction</div></div>
+    <div class="stat" role="listitem"><div class="n">%%H_A3%%</div><div class="l">held-out bugs caught under a pre-registered protocol</div><div class="s">two of the three are one defect class; %%FP_FIXED%% unexplained flags on fixed code</div></div>
+    <div class="stat" role="listitem"><div class="n">%%SHR_MED%% tokens</div><div class="l">median size of the automatically shrunk counterexample</div><div class="s">range %%SHR_RANGE%% on the historical set</div></div>
+    <div class="stat" role="listitem"><div class="n">1 live bug</div><div class="l">in verl's multi-turn GRPO path, reproduced at <code>main</code></div><div class="s">a rediscovery: first identified upstream by an automated review comment on PR #8754; the fix there passes our reproducer</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="abstract">
+    <h4>Abstract</h4>
+    <p>Bugs in RL post-training code rarely crash. They change <i>which</i> objective is optimised: a mean of per-micro-batch means instead of a token mean, a group statistic over segments instead of episodes, a gradient silently cut by <code>no_grad</code>. We test the loss path of RL libraries with a <b>per-token gradient oracle</b> and <b>18 metamorphic relations</b> over batch layout, episode accounting and reward transforms, executing each library's own code at pinned commits.</p>
+    <p>On a benchmark of real, already-fixed bugs, replayed at their pre- and post-fix commits, layout and accounting relations catch <b>%%B_A3%%</b>; a reference check at one layout catches <b>%%B_A1%%</b>. The 8-bug rate is retrospective, and the one-layout reference check is blind to layout bugs by construction, so the fair baseline is an expert invariance test, which we have not yet run. A pre-registered held-out test on 5 unseen bugs catches <b>%%H_A3%%</b> (reference check: %%H_A1%%) with no unexplained flag on fixed code. Two of those catches are the same defect class. Two pre-registered hypotheses were <b>refuted</b> and are reported as such. Targeted reading of current code, guided by the same accounting question, turned up a <b>live interaction bug in verl</b>: rejection-sampling a session's final output silently zeroes the gradient of the session's other outputs. It is a rediscovery. An automated review comment on verl PR #8754 had identified it about 14.5 hours before our write-up. The fix is in review, and our reproducer confirms it.</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="problem">
+  <h2><span class="num">1</span>Why this class of bug survives</h2>
+  <p>In October 2024, the gradient accumulation in Hugging Face's <code>transformers</code> Trainer averaged each micro-batch's loss over its own tokens and then averaged those means. With unequal sequence lengths that is a different objective from the token mean over the full batch. Losses looked plausible; gradients were wrong. The same defect class reappeared in RL libraries in 2026. Two instances are in our held-out set (OpenRLHF <code>df78645</code>, SkyRL #1296).</p>
+  <p>RL post-training multiplies the opportunities: rewards are per episode, advantages per group, ratios per token or per sequence, and agentic rollouts are cut into several rows (turns, compaction segments, sub-agent calls). Every reduction has a unit. Unit tests usually check one batch layout at one policy point, so they cannot see a wrong unit.</p>
+</section>
+
+<section id="method">
+  <h2><span class="num">2</span>Method</h2>
+  <h3>A per-token gradient oracle</h3>
+  <p>Let <i>ℓ<sub>t</sub></i> = log π<sub>θ</sub>(<i>y<sub>t</sub></i> | context) for every response token. Any loss built from these log-probabilities has parameter gradient</p>
+  <div class="eq">∇<sub>θ</sub><i>L</i> &nbsp;=&nbsp; Σ<sub><i>t</i></sub> &nbsp;<i>c<sub>t</sub></i> ∇<sub>θ</sub><i>ℓ<sub>t</sub></i>, &nbsp;&nbsp;&nbsp; <i>c<sub>t</sub></i> = ∂<i>L</i> / ∂<i>ℓ<sub>t</sub></i></div>
+  <p>So two implementations produce the same update <i>for every model</i> if and only if their per-token credits <i>c<sub>t</sub></i> agree. We compute <i>c</i> exactly by back-propagating to log-prob leaves, never by comparing scalar losses: equal losses do not imply equal gradients. A check passes if max<sub>t</sub>|<i>c</i> − <i>c</i><sup>ref</sup>| ≤ 10<sup>−5</sup>·max<sub>t</sub>|<i>c</i><sup>ref</sup>|. A pure positive rescaling is reported separately as <code>scale</code>, not as a failure.</p>
+
+  <h3>18 metamorphic relations, each tied to an objective</h3>
+  <p>A relation transforms the batch or the execution and states how the credit must change. It is applied only where the declared objective implies it.</p>
+  <ul>
+    <li><b>Layout</b> (R01–R05, R12–R14): permute rows or groups, pad, insert masked tool tokens, micro-batch to size 1, shard across 2 data-parallel ranks.</li>
+    <li><b>Accounting</b> (R15–R18): cut each episode into 2–3 rows, alone or combined with micro-batching, DP sharding or interleaving. The episode, not the row, is the unit of reward, advantage and loss weight.</li>
+    <li><b>Group &amp; reward</b> (R06–R11): duplicate the batch or a group, add a zero-advantage group, apply affine transforms to rewards.</li>
+  </ul>
+
+  <h3>Real code, pinned commits</h3>
+  <p>Adapters for <b>slime, verl, TRL, SkyRL, prime-rl and NeMo RL</b> import the library's functions, or extract them unchanged from source via the AST, at commits pinned in <code>frameworks.lock</code>. The benchmark adds OpenRLHF and transformers. Where a library needs a GPU or a cluster (DeepSpeed's accumulation scaling, all-reduce), minimal glue mirrors the library's own code at each commit and cites the file and line it mirrors.</p>
+
+  <h3>Search arms and shrinking</h3>
+  <p>Random batches are drawn on-policy and at two off-policy points (σ = 0.05, 0.3), 60 trials per arm. Arms differ only in which axes they may vary:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>arm</th><th>what it varies</th></tr></thead>
+    <tbody>
+      <tr><td><code>A0</code></td><td>reference check only, on-policy, one batch layout: the usual unit test</td></tr>
+      <tr><td><code>A1</code></td><td>reference check at off-policy points, one layout</td></tr>
+      <tr><td><code>A2</code></td><td>A1 + layout relations</td></tr>
+      <tr><td><code>A3</code></td><td>A2 + accounting and group/reward relations</td></tr>
+      <tr><td><code>A3on</code></td><td>A3 restricted to on-policy points</td></tr>
+    </tbody>
+  </table></div>
+  <p>The first failure is shrunk greedily to a minimal batch. A post-hoc validity check showed that a shrinker that only re-checks the buggy commit can drift onto a <i>different</i> defect (1 of 9 cases). A <b>differential shrink</b> fixes this: it keeps a candidate only if the pre-fix code fails and the fixed code passes.</p>
+</section>
+</div>
+
+<div class="wide">
+<section id="benchmark">
+  <div class="wrap">
+  <h2><span class="num">3</span>A benchmark of real, fixed bugs</h2>
+  <p>Each bug is replayed at its pre-fix and post-fix commit with the <i>same</i> test code. An arm <b>detects</b> a bug if some check fails on ≥ 1 pre-fix trial and on 0 post-fix trials. Qualifying bugs we could not build count as misses.</p>
+  </div>
+  <figure>
+    <div class="frame">
+      <div class="legend"><span><i style="background:var(--s1)"></i>historical set (%%N_ALL%% qualifying, 8 built; rate over built)</span><span><i style="background:var(--s2)"></i>held-out set, pre-registered (5)</span></div>
+      %%FIG_RATES%%
+    </div>
+    <figcaption><b>Figure 1.</b> Share of bugs detected per arm. A reference check at one layout (A0/A1) catches only semantic bugs. Layout relations add the gradient-accumulation and data-parallel aggregation class; accounting relations add bugs where one episode spans several rows. Every detection was also found on-policy (A3on = A3).</figcaption>
+  </figure>
+  <figure>
+    <div class="frame tablewrap">%%MATRIX%%</div>
+    <figcaption><b>Figure 2.</b> Bug × arm. A cell names the first discriminating check and the size of its shrunk counterexample in response tokens; hover for trial counts. Misses on the two verl rows are pure rescalings, which the oracle reports as <code>scale</code> by design; slime-2247 needs probe points beyond the dual-clip threshold, which the generator rarely reaches.</figcaption>
+  </figure>
+</section>
+</div>
+
+<div class="wrap">
+<section id="prereg">
+  <h2><span class="num">4</span>Pre-registration, and what it refuted</h2>
+  <p>Kill criteria were written before any bug was built (<a data-repo href="%%REPO%%/blob/main/BET.md">BET.md</a>). The held-out test was frozen separately: code hashes recorded, bug selection order fixed, predictions written before each run (<a data-repo href="%%REPO%%/blob/main/benchmark/HELDOUT.md">HELDOUT.md</a>).</p>
+  <div class="tablewrap"><table class="kc">
+    <thead><tr><th>criterion</th><th>question</th><th>outcome</th></tr></thead>
+    <tbody>
+      <tr><td>K-A</td><td>Can ≥ 5 real bugs be rebuilt on real code?</td><td><span class="badge b-ok">survived</span> 8 built</td></tr>
+      <tr><td>K-B</td><td>Does the full method catch ≥ 2 bugs a reference check misses?</td><td><span class="badge b-ok">survived</span> A3 catches 4 bugs the reference check misses</td></tr>
+      <tr><td>K-C</td><td>≥ 60 % detection with zero unexplained false positives?</td><td><span class="badge b-kill">refuted</span> for hand-declared relations: 4 false positives, each traced. <span class="badge b-rep">repaired</span> by calibrating relations against the reference, then <span class="badge b-ok">held</span> on the held-out set: 0 unexplained flags.</td></tr>
+      <tr><td>K-D</td><td>Are off-policy probe points necessary?</td><td><span class="badge b-kill">refuted</span> 6 of 6 detections also on-policy. Our starting hypothesis was wrong: layout and accounting did the work.</td></tr>
+    </tbody>
+  </table></div>
+  <p>On the held-out set, the only flags on a "fixed" commit (OpenRLHF <code>df78645</code>, R12 and R14) were predicted before the run as a genuine leftover. OpenRLHF's next commit (<code>c5bebd1</code>) removes it, and our run on that commit is clean. The verl #5417 miss was also predicted: it is a pure rescaling.</p>
+</section>
+
+<section id="findings">
+  <h2><span class="num">5</span>Finding: a live interaction bug in verl</h2>
+  <div class="finding">
+    <div class="tag">finding 008 · verl V1 trainer · <a href="https://github.com/verl-project/verl/tree/91b5caeb49f31fb8812c570b172879af8a19a403">91b5caeb</a></div>
+    <h3>Rejection-sampling a session's final output zeroes the policy gradient of the session's other outputs</h3>
+    <p>In agentic training, one session (episode) produces several outputs. verl computes GRPO from each session's <i>final</i> output and broadcasts the advantage to the session's other outputs. Rollout correction runs first, and its rejection sampling sets a rejected output's <code>response_mask</code> to zero. The broadcast then reads the advantage at the first unmasked position:</p>
+<pre><code><span class="c"># verl/trainer/ppo/v1/utils.py:210-211 @ 91b5caeb</span>
+<span class="hl">first_nnz_indices = final_data.batch["response_mask"].argmax(dim=1)</span>
+final_scores = final_data.batch["advantages"][
+    torch.arange(len(final_data)), first_nnz_indices]          <span class="c"># (line wrapped)</span></code></pre>
+    <p>For an all-zero mask, <code>argmax</code> is 0 and the value read there is 0, whatever the session's advantage was. That 0 is broadcast to every other output of the session. Those outputs still have live tokens: they receive <b>exactly zero</b> policy-gradient credit while still counting in the token-mean denominator. Rejecting an <i>earlier</i> output has no such effect.</p>
+<pre><code><span class="c"># verl's real functions, CPU · sibling = the output NOT rejected</span>
+control           sibling advantage = +0.866024
+final rejected    sibling advantage = <span class="k">+0.000000</span>   <span class="c"># 4 live tokens, Σ ∂L/∂ℓ = 0</span>
+earlier rejected  sibling advantage = +0.866024</code></pre>
+    <div class="two">
+      <div><b>Reproduced</b>verl <code>main</code> and our pin, and the heads of open PRs #8742, #8754, #8882, #8984 as of 15 Dec. Main is still affected.</div>
+      <div><b>Status: known upstream, before us</b>A CodeRabbit review comment on open PR <a href="https://github.com/verl-project/verl/pull/8754">#8754</a> identified this trigger and effect on 15 Dec at 02:05 UTC. Our write-up followed at 16:34 UTC. We found it by targeted code reading, not with the automated harness. On 16 Dec the PR author pushed a fix with a regression test (<code>0d0c17b1</code>). On the fix commit the sibling output gets its session's advantage back (+0.866024), so no separate report will be filed.</div>
+    </div>
+    <p style="margin:0;font-size:14.5px;color:var(--ink-2)">Scope: needs the V1 trainer, multi-output sessions, GRPO and decoupled rejection sampling. Reachability is established by reading the trainer; frequency and training impact are not yet measured. Full write-up, commands and raw output: <a data-repo href="%%REPO%%/blob/main/findings/008-verl-multitraj-rs-final-output.md">findings/008</a>.</p>
+  </div>
+
+  <h3>Other findings</h3>
+  <p>Prior art was searched for every finding before it was written up. Several were rediscoveries of known issues, and they are labelled as such: a rediscovery is evidence the method works, not a new result.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>library</th><th>what</th><th>status</th></tr></thead>
+    <tbody>
+      <tr><td>001</td><td>slime</td><td>GSPO/OPSM sequence ratio computed per segment while weights are per rollout</td><td><span class="badge b-known">known class</span> SkyRL #1278; not reported to slime</td></tr>
+      <tr><td>002</td><td>miles</td><td>same pattern, per sibling sample</td><td><span class="badge b-known">same class</span></td></tr>
+      <tr><td>003</td><td>SkyRL</td><td>step-wise KL loss is a mean over step rows</td><td><span class="badge b-known">extends</span> SkyRL #1278</td></tr>
+      <tr><td>004</td><td>slime</td><td>fully-masked rows: phantom token, REINFORCE++ crash</td><td><span class="badge b-known">rediscovered</span> slime #2560</td></tr>
+      <tr><td>005</td><td>verl</td><td>Dr.GRPO divisor equals the micro-batch's padded width</td><td><span class="badge b-known">rediscovered</span> verl #9130</td></tr>
+      <tr><td>006</td><td>slime</td><td>non-dividing global batch silently drops rollouts</td><td><span class="badge b-known">low severity</span></td></tr>
+      <tr><td>007</td><td>NeMo RL</td><td>one-pass float32 group std is rounding-dominated, sometimes exactly 0, for near-equal rewards; found by a negative control</td><td><span class="badge b-known">known class</span> #4158, #5092; residual case</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="limits">
+  <h2><span class="num">6</span>Limitations</h2>
+  <ul>
+    <li><b>Small n.</b> 8 historical and 4 built held-out bugs. Two held-out catches share one defect class (per-micro-batch token means).</li>
+    <li><b>Pure rescalings are invisible by design.</b> Three real bugs are of this kind (verl #5366, TRL #6024, verl #5417). Under Adam they are often benign; with gradient clipping or SGD they are not.</li>
+    <li><b>Function level, not full training runs.</b> Each system under test is the real changed function plus fixed glue. Kernel- and precision-only bugs (e.g. an MXFP8 fix in prime-rl) are out of scope and were logged as a blind spot.</li>
+    <li><b>The calibration step was designed after seeing the historical bugs.</b> Its only out-of-sample evidence is the 5-bug held-out test.</li>
+    <li>Training-time impact of the findings has not been measured.</li>
+  </ul>
+</section>
+
+<section id="related">
+  <h2><span class="num">7</span>Related work</h2>
+  <ul class="refs">
+    <li><b>polgrad</b> (PyPI, 2026): off-policy conformance checks on ∂L/∂log π over ragged batches. It is the closest tool; it does not vary execution layout or episode accounting and has no bug corpus.</li>
+    <li><b>TTrace / nnTrace</b> (<a href="https://arxiv.org/abs/2506.09280">arXiv:2506.09280</a>): differential testing of distributed vs. single-device training for Megatron; tensor/pipeline parallelism rather than RL data layout.</li>
+    <li><b>TrainCheck</b> (OSDI '25): inferred training invariants for silent errors in general DL training.</li>
+    <li><b>Gradient-accumulation bug reports</b> (Unsloth; Hugging Face, Oct 2024): established micro-batch invariance as a check after the fact.</li>
+    <li><b>Upstream verl tests</b> (<a href="https://github.com/verl-project/verl/pull/8637">#8637</a>, <a href="https://github.com/verl-project/verl/pull/8984">#8984</a>, open): verl contributors are independently adding minibatch-invariance and "move the session cut" checks to the library itself.</li>
+  </ul>
+  <p>What this project adds is the combination: relations over <i>episode accounting</i> as well as layout, a per-token gradient oracle against a declared objective, a corpus of real fixed bugs to measure which axes matter, and a pre-registered held-out test with false positives counted rather than tuned away.</p>
+</section>
+
+<section id="reproduce">
+  <h2><span class="num">8</span>Reproduce</h2>
+<pre><code>./scripts/setup.sh                                     <span class="c"># clones each library at its pinned commit, builds .venv</span>
+.venv/bin/python -m pytest -q tests                    <span class="c"># harness self-tests, pinned framework cells, repros</span>
+UNITPROBE_RULES=4 .venv/bin/python -m benchmark.run transformers_ga   <span class="c"># any bug: pre- and post-fix</span>
+.venv/bin/python -m benchmark.aggregate --rules 4      <span class="c"># regenerates RESULTS.md and the numbers on this page</span>
+.venv/bin/python experiments/verl_multitraj_rs/repro.py   <span class="c"># finding 008</span></code></pre>
+  <p>Everything runs on a laptop CPU; the slowest system under test (the transformers Trainer) takes about 25 minutes for both commits. The research log, including every false positive and how it was traced, is in <a data-repo href="%%REPO%%/blob/main/benchmark/LOG.md">benchmark/LOG.md</a>.</p>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  unitprobe · independent research project · numbers on this page are generated from <code>benchmark/results/summary.json</code> by <code>site/build.py</code>.
+</div></footer>
+</body>
+</html>

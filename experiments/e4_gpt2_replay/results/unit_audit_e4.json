@@ -1,0 +1,458 @@
+{
+ "experiments/e4_gpt2_replay/results/arrays/compact_lr1e-05_k1.pt": {
+  "tokens": 4359,
+  "episodes": 64,
+  "rows": 279,
+  "rows_per_episode": {
+   "mean": 4.359375,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.41064464326680433,
+   "episode": 0.4907088781830695
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.4089222517307257,
+   "episode": 0.46875
+  },
+  "mismatch_token_frac": 0.17045193851800872,
+  "mismatch_token_frac_A_nonzero": 0.27974397590361444,
+  "episodes_with_mismatch_frac": 0.46875,
+  "D_c": 0.7944597310499429,
+  "cos_c": 0.6899149984436839,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.039522537042397846,
+   "0.9": 0.13842016954141692,
+   "0.99": 0.24600097004338062,
+   "1.0": 0.29809909723663675
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.011977612972259521,
+   "0.9": 0.22429819107055668,
+   "0.99": 2.069917857646942,
+   "1.0": 3.042860746383667
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/compact_lr1e-05_k2.pt": {
+  "tokens": 4457,
+  "episodes": 64,
+  "rows": 304,
+  "rows_per_episode": {
+   "mean": 4.75,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.46017500560915414,
+   "episode": 0.5822301996858874
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.44070753529138196,
+   "episode": 0.5625
+  },
+  "mismatch_token_frac": 0.1507740632712587,
+  "mismatch_token_frac_A_nonzero": 0.21733505821474774,
+  "episodes_with_mismatch_frac": 0.53125,
+  "D_c": 0.594238088305645,
+  "cos_c": 0.8469768965448142,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.1486427977662896,
+   "0.9": 0.3920691200320726,
+   "0.99": 0.7670836023713591,
+   "1.0": 0.842579753775393
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.017126455903053284,
+   "0.9": 0.3905938467942178,
+   "0.99": 4.146790385246277,
+   "1.0": 9.67534065246582
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/compact_lr1e-05_k3.pt": {
+  "tokens": 4924,
+  "episodes": 64,
+  "rows": 283,
+  "rows_per_episode": {
+   "mean": 4.421875,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.4516653127538586,
+   "episode": 0.4880178716490658
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.41993775034154146,
+   "episode": 0.4375
+  },
+  "mismatch_token_frac": 0.08712428919577579,
+  "mismatch_token_frac_A_nonzero": 0.14219423268147166,
+  "episodes_with_mismatch_frac": 0.34375,
+  "D_c": 0.5506098994243517,
+  "cos_c": 0.8376618481157373,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.04234764535723325,
+   "0.9": 0.2608813371884401,
+   "0.99": 0.4298905971116742,
+   "1.0": 0.7813696761103832
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.013074032962322235,
+   "0.9": 0.37883930206298827,
+   "0.99": 1.1415062198042842,
+   "1.0": 5.566748201847076
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/compact_lr1e-06_k1.pt": {
+  "tokens": 4359,
+  "episodes": 64,
+  "rows": 279,
+  "rows_per_episode": {
+   "mean": 4.359375,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.30718054599678823,
+   "episode": 0.2344574443679743
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.3218193399979012,
+   "episode": 0.265625
+  },
+  "mismatch_token_frac": 0.1961459050240881,
+  "mismatch_token_frac_A_nonzero": 0.32191265060240964,
+  "episodes_with_mismatch_frac": 0.5,
+  "D_c": 0.6467790199077685,
+  "cos_c": 0.7708169777418403,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.003956799664724647,
+   "0.9": 0.013145970635308151,
+   "0.99": 0.021885356518486422,
+   "1.0": 0.027526294607588694
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.0010065957903862,
+   "0.9": 0.020871639251708984,
+   "0.99": 0.15881140887737316,
+   "1.0": 0.21967124938964844
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/compact_lr1e-06_k2.pt": {
+  "tokens": 4457,
+  "episodes": 64,
+  "rows": 304,
+  "rows_per_episode": {
+   "mean": 4.75,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.35315234462643036,
+   "episode": 0.38074938299304467
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.36708456981880966,
+   "episode": 0.390625
+  },
+  "mismatch_token_frac": 0.2743998205070675,
+  "mismatch_token_frac_A_nonzero": 0.39553686934023286,
+  "episodes_with_mismatch_frac": 0.6875,
+  "D_c": 0.929117876851705,
+  "cos_c": 0.6038702666599691,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.0064179970726011065,
+   "0.9": 0.02358309717016472,
+   "0.99": 0.04848812238393681,
+   "1.0": 0.08927431505155535
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.0015460401773452759,
+   "0.9": 0.03144664764404297,
+   "0.99": 0.12758052349090576,
+   "1.0": 1.018099069595337
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/compact_lr1e-06_k3.pt": {
+  "tokens": 4924,
+  "episodes": 64,
+  "rows": 283,
+  "rows_per_episode": {
+   "mean": 4.421875,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.35499593826157594,
+   "episode": 0.4543054427294882
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.34913457363945977,
+   "episode": 0.4375
+  },
+  "mismatch_token_frac": 0.1837936636880585,
+  "mismatch_token_frac_A_nonzero": 0.29996685449121646,
+  "episodes_with_mismatch_frac": 0.46875,
+  "D_c": 0.7967243962935794,
+  "cos_c": 0.6907212592132314,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.006584471058844924,
+   "0.9": 0.028532642215509732,
+   "0.99": 0.06563406223995424,
+   "1.0": 0.09535806446426742
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.0017547160387039185,
+   "0.9": 0.03710119724273681,
+   "0.99": 0.15382861137390103,
+   "1.0": 1.308267593383789
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/full_lr1e-05_k1.pt": {
+  "tokens": 4151,
+  "episodes": 64,
+  "rows": 298,
+  "rows_per_episode": {
+   "mean": 4.65625,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.4129125511924837,
+   "episode": 0.6157552397012768
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.43080038508414414,
+   "episode": 0.578125
+  },
+  "mismatch_token_frac": 0.2616237051312937,
+  "mismatch_token_frac_A_nonzero": 0.3545543584720862,
+  "episodes_with_mismatch_frac": 0.625,
+  "D_c": 0.857211153161053,
+  "cos_c": 0.6790637859635753,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.05349567795872953,
+   "0.9": 0.1626265502841832,
+   "0.99": 0.501197688558306,
+   "1.0": 0.9748960831410519
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.0021270252764225006,
+   "0.9": 0.2628604471683502,
+   "0.99": 1.9333778619766235,
+   "1.0": 8.357282400131226
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/full_lr1e-05_k2.pt": {
+  "tokens": 4003,
+  "episodes": 64,
+  "rows": 278,
+  "rows_per_episode": {
+   "mean": 4.34375,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.3479890082438171,
+   "episode": 0.44766425181114167
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.38308075927744545,
+   "episode": 0.484375
+  },
+  "mismatch_token_frac": 0.20909318011491382,
+  "mismatch_token_frac_A_nonzero": 0.3109212481426449,
+  "episodes_with_mismatch_frac": 0.5625,
+  "D_c": 0.6333537914403882,
+  "cos_c": 0.7974648943720756,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.05168999846743619,
+   "0.9": 0.1604598525738669,
+   "0.99": 0.3872064862903395,
+   "1.0": 0.9173182877169287
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.0018713995814323425,
+   "0.9": 0.29059245586395344,
+   "0.99": 1.2200843048095706,
+   "1.0": 9.511143565177917
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/full_lr1e-05_k3.pt": {
+  "tokens": 3564,
+  "episodes": 64,
+  "rows": 292,
+  "rows_per_episode": {
+   "mean": 4.5625,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.4180695847362514,
+   "episode": 0.46520763187429853
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.45787043346720957,
+   "episode": 0.5
+  },
+  "mismatch_token_frac": 0.19865319865319866,
+  "mismatch_token_frac_A_nonzero": 0.26029411764705884,
+  "episodes_with_mismatch_frac": 0.5625,
+  "D_c": 0.7555527857347529,
+  "cos_c": 0.6894528163553298,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.047539643507358655,
+   "0.9": 0.1547450847939298,
+   "0.99": 0.38074741358179864,
+   "1.0": 0.5689637858551834
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.002820086170686409,
+   "0.9": 0.31209671050310206,
+   "0.99": 1.3105970937013611,
+   "1.0": 6.272992134094238
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/full_lr1e-06_k1.pt": {
+  "tokens": 4151,
+  "episodes": 64,
+  "rows": 298,
+  "rows_per_episode": {
+   "mean": 4.65625,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.3688267887256083,
+   "episode": 0.4109853047458444
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.38302824123096124,
+   "episode": 0.421875
+  },
+  "mismatch_token_frac": 0.2864370031317755,
+  "mismatch_token_frac_A_nonzero": 0.3881815213842638,
+  "episodes_with_mismatch_frac": 0.671875,
+  "D_c": 0.8177195342715404,
+  "cos_c": 0.6594852289701489,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.0046615356152910105,
+   "0.9": 0.013473724707855702,
+   "0.99": 0.028050509214785208,
+   "1.0": 0.062040561601160484
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.0003124965005554259,
+   "0.9": 0.02237468957901001,
+   "0.99": 0.1452445387840271,
+   "1.0": 0.6364030838012695
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/full_lr1e-06_k2.pt": {
+  "tokens": 4003,
+  "episodes": 64,
+  "rows": 278,
+  "rows_per_episode": {
+   "mean": 4.34375,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.2613040219835124,
+   "episode": 0.2840369722707969
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.3238730536932437,
+   "episode": 0.328125
+  },
+  "mismatch_token_frac": 0.2355733200099925,
+  "mismatch_token_frac_A_nonzero": 0.350297176820208,
+  "episodes_with_mismatch_frac": 0.578125,
+  "D_c": 0.8360496594985768,
+  "cos_c": 0.7056773350067286,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.0052250327110118615,
+   "0.9": 0.01843949608643485,
+   "0.99": 0.034612576506344875,
+   "1.0": 0.061084606629852566
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.00029230653308331966,
+   "0.9": 0.02864100933074953,
+   "0.99": 0.1369554924964905,
+   "1.0": 0.6629321575164795
+  }
+ },
+ "experiments/e4_gpt2_replay/results/arrays/full_lr1e-06_k3.pt": {
+  "tokens": 3564,
+  "episodes": 64,
+  "rows": 292,
+  "rows_per_episode": {
+   "mean": 4.5625,
+   "max": 5
+  },
+  "eps": [
+   0.0003,
+   0.0004
+  ],
+  "zeroed_token_frac": {
+   "row": 0.3998316498316498,
+   "episode": 0.3658810325476992
+  },
+  "zeroed_episode_weighted": {
+   "row": 0.4426271564548053,
+   "episode": 0.421875
+  },
+  "mismatch_token_frac": 0.21801346801346802,
+  "mismatch_token_frac_A_nonzero": 0.28566176470588234,
+  "episodes_with_mismatch_frac": 0.59375,
+  "D_c": 0.7581277074798537,
+  "cos_c": 0.6716474905116153,
+  "abs_m_row_minus_m_episode_quantiles": {
+   "0.5": 0.006910043491363861,
+   "0.9": 0.02482583776342472,
+   "0.99": 0.052807802309148014,
+   "1.0": 0.09395447585688999
+  },
+  "abs_delta_quantiles": {
+   "0.5": 0.0005182671593502164,
+   "0.9": 0.04625736474990847,
+   "0.99": 0.19402942597866057,
+   "1.0": 0.8308610916137695
+  }
+ }
+}

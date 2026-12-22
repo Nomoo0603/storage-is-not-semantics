@@ -1,0 +1,108 @@
+% E7: generated numbers come from paper/e7_tables.tex (make_e7_tables.py); the text quotes the same analysis files.
+E4 and E6 found the per-minibatch turn-vs-episode difference below minibatch sampling noise.
+That does not make it harmless: a difference that is \emph{systematic} does not shrink with
+batch size, while the noise does. E7 measures how the difference scales with batch size.
+
+\paragraph{Decomposition.} For a batch $B$ of $n$ complete GRPO groups, write
+$\Delta_B=g_{\rm turn}(B)-g_{\rm ep}(B)=\frac1n\sum_{g\in B}\Delta_g$ with i.i.d.\ per-group
+terms (Sec.~\ref{sec:theory}). Then
+\[
+\mathbb E\|\Delta_B\|^2=\|b\|^2+\frac{\mathrm{tr}\,\Sigma_\Delta}{n},\qquad
+\mathbb E\|g_{\rm ep}(B)-\mu\|^2=\frac{\mathrm{tr}\,\Sigma_G}{n},\qquad
+n^\ast=\frac{\mathrm{tr}\,\Sigma_G}{\|b\|^2},
+\]
+with $b=\mathbb E[\Delta_g]$ the systematic part and $\mu=\mathbb E[g_{\rm ep}]$ the expected episode gradient. For two disjoint batches,
+$\mathbb E\langle\Delta_B,\Delta_{B'}\rangle=\|b\|^2$ at every $n$: a persistent $b$ shows as a
+cross-product that stays flat while the noise falls like $1/n$. This is the gradient-noise-scale
+construction of McCandlish et al.\ (arXiv 1812.06162), applied to the difference of two
+objectives; $\|b\|^2$ is estimated by a U-statistic over distinct groups.
+
+\paragraph{Design (preregistered).} Two independent pools of 256 complete groups (2048 sampled
+episodes each) at one fixed policy $\theta_0+\lambda u$, with $\lambda$ chosen on a separate pilot
+pool for a realistic clip rate. Per-group gradients for the episode unit and five alternatives:
+turn rows, a length-matched random partition (the episode's own turn lengths in random order),
+random cuts, 16-token blocks and per-token ratios. Sums and per-group Gram matrices are exact
+(fp64); sub-batches use a CountSketch. Intervals are delete-one-group jackknife; verdicts were
+applied by a script committed before any confirmatory analysis.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\linewidth]{../experiments/e7_batch_scaling/runs/confB_mid/discrepancy_vs_batch_predicted_from_confA.pdf}
+\caption{Pool B's disjoint batches (points) against the prediction from pool A's estimates
+(dashed; nothing fitted to these points). The cross-product $\langle\Delta_B,\Delta_{B'}\rangle$
+stays flat at $\|b\|^2$ while the sampling noise falls like $1/n$; they cross near
+$n\approx 60$ groups.}\label{fig:e7}
+\end{figure}
+
+\input{e7_tables.tex}
+
+\paragraph{Results (Table~\ref{tab:e7}, Fig.~\ref{fig:e7}).}
+\begin{itemize}
+\item \textbf{A systematic part exists} in both pools ($z=7.4$ and $6.9$). Pooled, it equals the
+sampling noise at $n^\ast=59$ groups [50, 74], about 475 episodes per step.
+\item \textbf{The model predicts independent data.} Each pool's three estimates predict the
+other pool's directly observed $\|\Delta_B\|^2$, $\langle\Delta_B,\Delta_{B'}\rangle$ and
+$\|g_B-g_{B'}\|^2/2$ at $n=1,\dots,64$: 1 of 21 and 0 of 21 checks miss by more than 2 SE.
+Pooled, the cross-product stays at 1.1--1.3 from $n=2$ to 256 while the noise term falls from
+37 to 0.19.
+\item \textbf{Segment lengths, not cut placement.} The length-matched random partition gives
+nearly the same $b$: $\|b_{\rm turn}-b_{\rm perm}\|^2/\|b_{\rm turn}\|^2=0.07$ [0.04, 0.10].
+Random cuts and 16-token blocks give $n^\ast=80$ and 85. Any chunking of an episode into
+shorter rows is in scope.
+\item \textbf{What $b$ does.} $\kappa=\langle b,\mu\rangle/\|\mu\|^2=0.32$ [0.25, 0.39]: the turn-row gradient's component
+along the episode gradient $\mu$ is about 32\% larger. With $\cos(b,\mu)=0.67$, $b$'s component along $\mu$ is 45\% of $\|b\|^2$; the other 55\% changes the direction. The orthogonal part alone equals the noise at
+$n^\ast_\perp=108$ [87, 144] groups (exploratory, not preregistered).
+\item \textbf{A negative result.} E4's exploratory horizon (accumulated difference overtakes
+accumulated noise after 15--26 steps of 8 groups) fails its preregistered test:
+$T_c(8)=6.0$ [5.0, 7.7]. The 15--26 figure is withdrawn.
+\item \textbf{Gates.} The correction's credit equals the episode credit in real arithmetic; in
+fp32 it differs by at most $1.4\times10^{-6}$ (relative) in every group, and its parameter
+gradient by at most $9.5\times10^{-7}$.
+\end{itemize}
+\textbf{Scope.} One small model, one toy game, one drift direction, fixed $\theta$. $n^\ast$
+depends on model, task, clip range and drift, so it is not a production estimate.
+
+\paragraph{Online (E8, preregistered).} Three paired runs start from the same $\theta_0$ with
+the same seeds. Each iteration samples 16 groups and takes two Adam steps of 8 groups (gradient
+clipping 1.0). Minibatch 0 is on-policy, where every unit gives the same gradient. Minibatch 1
+is one step off-policy, and there we measure $\Delta_t$ and the noise $\xi_t$. Arms:
+\emph{episode} (32 iterations), \emph{turn} (16) and \emph{corrected} (turn rows plus the
+correction, 3). Along a trajectory, the role of $\|b\|^2$ is played by
+$U_\Delta=\mathrm{mean}_{s\ne t}\langle\Delta_s,\Delta_t\rangle$. The horizon at which the summed
+systematic part equals the summed noise is $T^\ast=V/U_\Delta$ steps, with $V$ the mean
+$\|\xi_t\|^2$ (Table~\ref{tab:e8}).
+\begin{itemize}
+\item \textbf{Per step, the difference is about as large as at fixed $\theta$; across steps it
+decorrelates.} The episode arm's mean $\|\Delta_t\|^2$ is 2.72, against 2.98 expected
+from E7 at 8 groups; its noise is 11.3, against 9.18. But $U_\Delta=0.163\pm0.097$, against
+$\|b\|^2=1.24$ at fixed $\theta$. Adjacent iterations align most
+($\langle\Delta_s,\Delta_{s+1}\rangle=0.80\pm0.14$, 0.65 of $\|b\|^2$) and lag 16 not at all
+($-0.10\pm0.14$). The all-pairs mean $U_\Delta$ therefore depends on the window length.
+\item \textbf{The systematic part persists, marginally} (preregistered E8-H1: $z=1.68>1.645$).
+The interval is approximate because iterations are correlated. The control, the same statistic
+for the noise, is $0.001\pm0.23$.
+\item \textbf{The online horizon is longer than E7's}: $T^\ast=69$ steps [31, $\infty$)
+(equivalently 554 groups), against $7.4$ [6.2, 9.2], about $9\times$ at the point estimate and
+at least about $4\times$ at the 95\% lower limit. $T_{\rm cross}=53.5$ [23.8, $\infty$)
+against $T_c(8)=6.0$ [5.0, 7.7]. The intervals do not overlap. E4's 15--26 overlaps the online
+$T_{\rm cross}$ interval only at its upper end. By the preregistered rule it is still not
+promoted, because E7 rejects it.
+\item \textbf{The one observed trajectory} (no test): the accumulated $\|\sum\Delta_t\|^2$
+exceeded the accumulated $\|\sum\xi_t\|^2$ from iteration 15 to 29 (ratio 1.02--1.62), then
+0.98, 1.03 and 0.69 at 30--32. It includes the per-step variance, so it does not estimate
+$T^\ast$.
+\item \textbf{A design difference we did not isolate.} E7 applies one drift (one Adam step) to
+every group. Online, each iteration's drift is its own minibatch-0 step: the clip fraction at
+minibatch 1 ranges from 0 to 0.35 across iterations, mean 0.125 against E7's 0.196. A $b$ that
+depends on the drift direction would lose alignment across steps.
+\item \textbf{Turn arm.} No persistent part over 16 iterations ($z=-0.10$). Over the same 16
+iterations the episode arm gives $z=1.40$ (exploratory), so the arms cannot be told apart.
+\item \textbf{The correction, end to end.} The corrected arm's credit equals the episode credit
+to $\le7.0\times10^{-7}$ (relative) in every group, and verl's patched statistic reproduces the
+episode statistic to $1.0\times10^{-10}$. Rollouts are identical at iteration 0. After one update
+the parameters differ at rounding level, and later rollouts differ, so the preregistered
+parameter check after 3 iterations does not apply. Its threshold ($10^{-5}$ of the parameter
+norm) was also too loose: the difference was 0.39 of the distance moved.
+\end{itemize}
+So $n^\ast=59$ answers the batch-size question for one update. Over training with small steps,
+the systematic part accumulated more slowly in this run: averaged over all pairs of its 32
+steps, $U_\Delta$ is about $1/8$ of $\|b\|^2$.

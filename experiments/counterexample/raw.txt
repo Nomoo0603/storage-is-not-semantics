@@ -1,0 +1,144 @@
+
+== 1. exact (mpmath, 50 digits), reviewer's knife-edge instance: a = 0.9992
+   two-token segment ratio a^-1/2 = 1.00040024016; minus threshold 1+eps_h = 2.4016e-7
+   token/whole  loss             -1.0  dL/du  -0.333333333333  clipfrac 0.0
+   token/A      loss             -1.0  dL/du  -0.333066666667  clipfrac 0.666666666667
+   token/B      loss             -1.0  dL/du   0.333066666667  clipfrac 0.666666666667
+   seq/whole    loss             -1.0  dL/du  -0.333333333333  clipfrac 0.0
+   seq/A        loss          -0.9998  dL/du          -0.4996  clipfrac 0.666666666667
+   seq/B        loss          -0.9998  dL/du           0.4996  clipfrac 0.666666666667
+
+== 1. exact (mpmath, 50 digits), large-margin instance: a = 0.99
+   two-token segment ratio a^-1/2 = 1.00503781526; minus threshold 1+eps_h = 0.00463782
+   token/whole  loss             -1.0  dL/du  -0.333333333333  clipfrac 0.0
+   token/A      loss  -0.996933333333  dL/du            -0.33  clipfrac 0.666666666667
+   token/B      loss  -0.996933333333  dL/du             0.33  clipfrac 0.666666666667
+   seq/whole    loss             -1.0  dL/du  -0.333333333333  clipfrac 0.0
+   seq/A        loss          -0.9952  dL/du           -0.495  clipfrac 0.666666666667
+   seq/B        loss          -0.9952  dL/du            0.495  clipfrac 0.666666666667
+
+== 2-4. normalised softmax policy (3 contexts x 3 tokens), a = 0.9992
+   torch.float64   realised ratios ['0.9992000', '1.0016019', '0.9992000']
+      whole/gspo         loss -1.0000000  dL/du -0.3333333
+      whole/gspo-token   loss -1.0000000  dL/du -0.3333333
+      A/gspo             loss -1.0000000  dL/du -0.3330667
+      A/gspo-token       loss -1.0000000  dL/du -0.3330667
+      B/gspo             loss -1.0000000  dL/du +0.3330667
+      B/gspo-token       loss -1.0000000  dL/du +0.3330667
+   torch.float32   realised ratios ['0.9992000', '1.0016021', '0.9992002']
+      whole/gspo         loss -1.0000001  dL/du -0.3333334
+      whole/gspo-token   loss -1.0000002  dL/du -0.3333334
+      A/gspo             loss -1.0000000  dL/du -0.3330667
+      A/gspo-token       loss -1.0000000  dL/du -0.3330667
+      B/gspo             loss -1.0000000  dL/du +0.3330667
+      B/gspo-token       loss -1.0000000  dL/du +0.3330667
+   torch.bfloat16  realised ratios ['1.0000000', '1.0000000', '0.9921875']
+      whole/gspo         loss -0.9960938  dL/du -0.3300781
+      whole/gspo-token   loss -0.9960938  dL/du -0.3300781
+      A/gspo             loss -1.0000000  dL/du -0.1669922
+      A/gspo-token       loss -1.0000000  dL/du -0.1669922
+      B/gspo             loss -1.0000000  dL/du -0.0019531
+      B/gspo-token       loss -1.0000000  dL/du -0.0019531
+   central finite differences (float64) vs autograd, dL/du:
+      whole  h=1e-03: -0.333333  h=1e-05: -0.333333  h=1e-07: -0.333333  h=1e-09: -0.333333
+      A      h=1e-03: -0.333067  h=1e-05: -0.333067  h=1e-07: -0.333067  h=1e-09: -0.333067
+      B      h=1e-03: -0.000294  h=1e-05: +0.007606  h=1e-07: +0.333067  h=1e-09: +0.333067
+      full 9-logit gradient whole  autograd-vs-FD max abs err 3.56e-08
+      full 9-logit gradient A      autograd-vs-FD max abs err 3.78e-08
+      full 9-logit gradient B      autograd-vs-FD max abs err 1.02e-07
+   full-gradient cosine: cos(A, whole) +0.5535  cos(B, whole) +0.6846  cos(A, B) +0.0000
+   relative discrepancy D(A,whole) 0.8328  D(B,whole) 0.7289
+
+== 2-4. normalised softmax policy (3 contexts x 3 tokens), a = 0.99
+   torch.float64   realised ratios ['0.9900000', '1.0203041', '0.9900000']
+      whole/gspo         loss -1.0000000  dL/du -0.3333333
+      whole/gspo-token   loss -1.0000000  dL/du -0.3333333
+      A/gspo             loss -0.9969333  dL/du -0.3300000
+      A/gspo-token       loss -0.9969333  dL/du -0.3300000
+      B/gspo             loss -0.9969333  dL/du +0.3300000
+      B/gspo-token       loss -0.9969333  dL/du +0.3300000
+   torch.float32   realised ratios ['0.9900001', '1.0203041', '0.9900002']
+      whole/gspo         loss -1.0000001  dL/du -0.3333334
+      whole/gspo-token   loss -1.0000002  dL/du -0.3333334
+      A/gspo             loss -0.9969333  dL/du -0.3300000
+      A/gspo-token       loss -0.9969333  dL/du -0.3300000
+      B/gspo             loss -0.9969334  dL/du +0.3300001
+      B/gspo-token       loss -0.9969334  dL/du +0.3300001
+   torch.bfloat16  realised ratios ['0.9843750', '1.0234375', '0.9843750']
+      whole/gspo         loss -0.9960938  dL/du -0.3339844
+      whole/gspo-token   loss -0.9960938  dL/du -0.3339844
+      A/gspo             loss -0.9960938  dL/du -0.3281250
+      A/gspo-token       loss -0.9960938  dL/du -0.3281250
+      B/gspo             loss -0.9960938  dL/du -0.0068359
+      B/gspo-token       loss -0.9960938  dL/du -0.0068359
+   central finite differences (float64) vs autograd, dL/du:
+      whole  h=1e-03: -0.333333  h=1e-05: -0.333333  h=1e-07: -0.333333  h=1e-09: -0.333333
+      A      h=1e-03: -0.330000  h=1e-05: -0.330000  h=1e-07: -0.330000  h=1e-09: -0.330000
+      B      h=1e-03: +0.330000  h=1e-05: +0.330000  h=1e-07: +0.330000  h=1e-09: +0.330000
+      full 9-logit gradient whole  autograd-vs-FD max abs err 8.30e-08
+      full 9-logit gradient A      autograd-vs-FD max abs err 2.11e-08
+      full 9-logit gradient B      autograd-vs-FD max abs err 3.89e-08
+   full-gradient cosine: cos(A, whole) +0.5574  cos(B, whole) +0.6873  cos(A, B) +0.0000
+   relative discrepancy D(A,whole) 0.8303  D(B,whole) 0.7264
+
+== 5. real framework GSPO code (pinned commits), a = 0.9992
+   slime    gspo                         dL/du  whole: -0.117851  A: -0.117757  B: +0.117757
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss +0.0000000  credit(t1,t2,t3) -0.117757 +0.000000 +0.000000
+            B      loss +0.0000000  credit(t1,t2,t3) +0.000000 +0.000000 -0.117757
+   verl     gspo/token-mean              dL/du  whole: -0.117851  A: -0.096148  B: +0.096148
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss +0.2886747  credit(t1,t2,t3) -0.096148 +0.000000 +0.000000
+            B      loss +0.2886747  credit(t1,t2,t3) +0.000000 +0.000000 -0.096148
+   verl     gspo/seq-mean-token-mean     dL/du  whole: -0.117851  A: -0.192296  B: +0.192296
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss +0.0000770  credit(t1,t2,t3) -0.192296 +0.000000 +0.000000
+            B      loss +0.0000770  credit(t1,t2,t3) +0.000000 +0.000000 -0.192296
+   skyrl    gspo/token_mean              dL/du  whole: -0.117851  A: -0.117757  B: +0.117757
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss +0.0000000  credit(t1,t2,t3) -0.117757 +0.000000 +0.000000
+            B      loss +0.0000000  credit(t1,t2,t3) +0.000000 +0.000000 -0.117757
+   skyrl    gspo/sequence_mean           dL/du  whole: -0.117851  A: -0.235513  B: +0.235513
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss -0.2356076  credit(t1,t2,t3) -0.235513 +0.000000 +0.000000
+            B      loss -0.2356076  credit(t1,t2,t3) +0.000000 +0.000000 -0.235513
+   trl      gspo (seq IS, grpo agg)      dL/du  whole: -0.117834  A: -0.192263  B: +0.192263
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117834 -0.117834 -0.117834
+            A      loss +0.0000770  credit(t1,t2,t3) -0.192263 +0.000000 +0.000000
+            B      loss +0.0000770  credit(t1,t2,t3) +0.000000 +0.000000 -0.192263
+   nemo-rl  gspo                         dL/du  whole: -0.166667  A: -0.235513  B: +0.235513
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.166667 -0.166667 -0.166667
+            A      loss -0.1379762  credit(t1,t2,t3) -0.235513 +0.000000 +0.000000
+            B      loss -0.1379762  credit(t1,t2,t3) +0.000000 +0.000000 -0.235513
+
+== 5. real framework GSPO code (pinned commits), a = 0.99
+   slime    gspo                         dL/du  whole: -0.117851  A: -0.116672  B: +0.116672
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss +0.0010842  credit(t1,t2,t3) -0.116672 +0.000000 +0.000000
+            B      loss +0.0010842  credit(t1,t2,t3) +0.000000 +0.000000 -0.116672
+   verl     gspo/token-mean              dL/du  whole: -0.117851  A: -0.095263  B: +0.095263
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss +0.2895600  credit(t1,t2,t3) -0.095263 +0.000000 +0.000000
+            B      loss +0.2895600  credit(t1,t2,t3) +0.000000 +0.000000 -0.095263
+   verl     gspo/seq-mean-token-mean     dL/du  whole: -0.117851  A: -0.190525  B: +0.190525
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss +0.0018476  credit(t1,t2,t3) -0.190525 +0.000000 +0.000000
+            B      loss +0.0018476  credit(t1,t2,t3) +0.000000 +0.000000 -0.190525
+   skyrl    gspo/token_mean              dL/du  whole: -0.117851  A: -0.116672  B: +0.116672
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss +0.0010842  credit(t1,t2,t3) -0.116672 +0.000000 +0.000000
+            B      loss +0.0010842  credit(t1,t2,t3) +0.000000 +0.000000 -0.116672
+   skyrl    gspo/sequence_mean           dL/du  whole: -0.117851  A: -0.233345  B: +0.233345
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117851 -0.117851 -0.117851
+            A      loss -0.2334392  credit(t1,t2,t3) -0.233345 +0.000000 +0.000000
+            B      loss -0.2334392  credit(t1,t2,t3) +0.000000 +0.000000 -0.233345
+   trl      gspo (seq IS, grpo agg)      dL/du  whole: -0.117834  A: -0.190493  B: +0.190493
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.117834 -0.117834 -0.117834
+            A      loss +0.0018472  credit(t1,t2,t3) -0.190493 +0.000000 +0.000000
+            B      loss +0.0018472  credit(t1,t2,t3) +0.000000 +0.000000 -0.190493
+   nemo-rl  gspo                         dL/du  whole: -0.166667  A: -0.233345  B: +0.233345
+            whole  loss +0.0000000  credit(t1,t2,t3) -0.166667 -0.166667 -0.166667
+            A      loss -0.1358078  credit(t1,t2,t3) -0.233345 +0.000000 +0.000000
+            B      loss -0.1358078  credit(t1,t2,t3) +0.000000 +0.000000 -0.233345
+
+wrote /home/user/unitprobe/experiments/counterexample/results.json

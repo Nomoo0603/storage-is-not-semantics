@@ -1,0 +1,60 @@
+experiments/e4_gpt2_replay/results/arrays/compact_lr1e-05_k1.pt: 4359 tokens, 64 episodes, 279 rows (mean 4.36/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.4106  episode 0.4907
+  zeroed (episode-weighted): row 0.4089  episode 0.4688
+  clip-decision mismatch: 0.1705 of tokens, 0.4688 of episodes
+  credit gap D_c = 0.7944597310499429, cos = 0.6899149984436839
+experiments/e4_gpt2_replay/results/arrays/compact_lr1e-05_k2.pt: 4457 tokens, 64 episodes, 304 rows (mean 4.75/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.4602  episode 0.5822
+  zeroed (episode-weighted): row 0.4407  episode 0.5625
+  clip-decision mismatch: 0.1508 of tokens, 0.5312 of episodes
+  credit gap D_c = 0.594238088305645, cos = 0.8469768965448142
+experiments/e4_gpt2_replay/results/arrays/compact_lr1e-05_k3.pt: 4924 tokens, 64 episodes, 283 rows (mean 4.42/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.4517  episode 0.4880
+  zeroed (episode-weighted): row 0.4199  episode 0.4375
+  clip-decision mismatch: 0.0871 of tokens, 0.3438 of episodes
+  credit gap D_c = 0.5506098994243517, cos = 0.8376618481157373
+experiments/e4_gpt2_replay/results/arrays/compact_lr1e-06_k1.pt: 4359 tokens, 64 episodes, 279 rows (mean 4.36/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.3072  episode 0.2345
+  zeroed (episode-weighted): row 0.3218  episode 0.2656
+  clip-decision mismatch: 0.1961 of tokens, 0.5000 of episodes
+  credit gap D_c = 0.6467790199077685, cos = 0.7708169777418403
+experiments/e4_gpt2_replay/results/arrays/compact_lr1e-06_k2.pt: 4457 tokens, 64 episodes, 304 rows (mean 4.75/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.3532  episode 0.3807
+  zeroed (episode-weighted): row 0.3671  episode 0.3906
+  clip-decision mismatch: 0.2744 of tokens, 0.6875 of episodes
+  credit gap D_c = 0.929117876851705, cos = 0.6038702666599691
+experiments/e4_gpt2_replay/results/arrays/compact_lr1e-06_k3.pt: 4924 tokens, 64 episodes, 283 rows (mean 4.42/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.3550  episode 0.4543
+  zeroed (episode-weighted): row 0.3491  episode 0.4375
+  clip-decision mismatch: 0.1838 of tokens, 0.4688 of episodes
+  credit gap D_c = 0.7967243962935794, cos = 0.6907212592132314
+experiments/e4_gpt2_replay/results/arrays/full_lr1e-05_k1.pt: 4151 tokens, 64 episodes, 298 rows (mean 4.66/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.4129  episode 0.6158
+  zeroed (episode-weighted): row 0.4308  episode 0.5781
+  clip-decision mismatch: 0.2616 of tokens, 0.6250 of episodes
+  credit gap D_c = 0.857211153161053, cos = 0.6790637859635753
+experiments/e4_gpt2_replay/results/arrays/full_lr1e-05_k2.pt: 4003 tokens, 64 episodes, 278 rows (mean 4.34/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.3480  episode 0.4477
+  zeroed (episode-weighted): row 0.3831  episode 0.4844
+  clip-decision mismatch: 0.2091 of tokens, 0.5625 of episodes
+  credit gap D_c = 0.6333537914403882, cos = 0.7974648943720756
+experiments/e4_gpt2_replay/results/arrays/full_lr1e-05_k3.pt: 3564 tokens, 64 episodes, 292 rows (mean 4.56/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.4181  episode 0.4652
+  zeroed (episode-weighted): row 0.4579  episode 0.5000
+  clip-decision mismatch: 0.1987 of tokens, 0.5625 of episodes
+  credit gap D_c = 0.7555527857347529, cos = 0.6894528163553298
+experiments/e4_gpt2_replay/results/arrays/full_lr1e-06_k1.pt: 4151 tokens, 64 episodes, 298 rows (mean 4.66/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.3688  episode 0.4110
+  zeroed (episode-weighted): row 0.3830  episode 0.4219
+  clip-decision mismatch: 0.2864 of tokens, 0.6719 of episodes
+  credit gap D_c = 0.8177195342715404, cos = 0.6594852289701489
+experiments/e4_gpt2_replay/results/arrays/full_lr1e-06_k2.pt: 4003 tokens, 64 episodes, 278 rows (mean 4.34/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.2613  episode 0.2840
+  zeroed (episode-weighted): row 0.3239  episode 0.3281
+  clip-decision mismatch: 0.2356 of tokens, 0.5781 of episodes
+  credit gap D_c = 0.8360496594985768, cos = 0.7056773350067286
+experiments/e4_gpt2_replay/results/arrays/full_lr1e-06_k3.pt: 3564 tokens, 64 episodes, 292 rows (mean 4.56/episode), eps=[0.0003, 0.0004]
+  zeroed (token): row 0.3998  episode 0.3659
+  zeroed (episode-weighted): row 0.4426  episode 0.4219
+  clip-decision mismatch: 0.2180 of tokens, 0.5938 of episodes
+  credit gap D_c = 0.7581277074798537, cos = 0.6716474905116153

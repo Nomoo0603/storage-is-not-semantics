@@ -1,0 +1,9 @@
+[
+ {
+  "lam": 1.5e-07,
+  "clip_episode_all": 0.08571131014372006,
+  "clip_episode_A_nonzero": 0.10675371843652716,
+  "clip_turn_all": 0.16942650836631257,
+  "tok_delta_std_mean": 0.0018887831747633754
+ }
+]

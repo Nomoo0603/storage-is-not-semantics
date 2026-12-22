@@ -1,0 +1,2383 @@
+{
+ "3": {
+  "rules_version": 3,
+  "missing": [],
+  "rows": {
+   "slime-2457": {
+    "commit_pre": "d06df4d77a1fbcf7bdc48e13071cf649e670133a",
+    "commit_post": "58b0878679de339ec7844b45d884a87955a134be",
+    "reference": "pre-freeze",
+    "calibration_dropped": [],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3": {
+      "pre_fail": {
+       "R15": 35,
+       "R16": 37,
+       "R17": 35
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R15": 35,
+       "R16": 37,
+       "R17": 35
+      },
+      "pre_trials_flagged": 39,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R15",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "R15": 35,
+       "R16": 37,
+       "R17": 35
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R15": 35,
+       "R16": 37,
+       "R17": 35
+      },
+      "pre_trials_flagged": 39,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R15",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "transformers-ga": {
+    "commit_pre": "transformers==4.45.2",
+    "commit_post": "transformers==4.46.0",
+    "reference": "post hoc (spec pg='nll')",
+    "calibration_dropped": [],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {
+       "R12": 40
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R12": 40
+      },
+      "pre_trials_flagged": 40,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R12",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3": {
+      "pre_fail": {
+       "R12": 40,
+       "R16": 40
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R12": 40,
+       "R16": 40
+      },
+      "pre_trials_flagged": 42,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R12",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "R12": 46,
+       "R16": 46
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R12": 46,
+       "R16": 46
+      },
+      "pre_trials_flagged": 48,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R12",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "slime-2247": {
+    "commit_pre": "351e559f11a605468062feb14aded300562e6d5d",
+    "commit_post": "78156c53cce2c5733fdbddb939ebf5e029d6dbfe",
+    "reference": "pre-freeze",
+    "calibration_dropped": [],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3on": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     }
+    }
+   },
+   "skyrl-1353": {
+    "commit_pre": "a91f6e52fc121ed0a4491191a2073394aa0c0f84",
+    "commit_post": "9d7bca91a505970211ec844f10bf5c072e921163",
+    "reference": "pre-freeze",
+    "calibration_dropped": [],
+    "arms": {
+     "A0": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.0,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A1": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.3,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A2": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.05,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.05,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.0,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "skyrl-1507": {
+    "commit_pre": "5cf22c5cb58ddcfab054e29204a33000b2bd8a9c",
+    "commit_post": "76b718782c4bd704b1e5dd57625fe1545165b071",
+    "reference": "pre-freeze",
+    "calibration_dropped": [],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3": {
+      "pre_fail": {
+       "R15": 50,
+       "R16": 27,
+       "R17": 50,
+       "R18": 50
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R15": 50,
+       "R16": 27,
+       "R17": 50,
+       "R18": 50
+      },
+      "pre_trials_flagged": 50,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R15",
+       "sigma": 0.05,
+       "shrunk_tokens": 4,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "R15": 52,
+       "R16": 28,
+       "R17": 52,
+       "R18": 52
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R15": 52,
+       "R16": 28,
+       "R17": 52,
+       "R18": 52
+      },
+      "pre_trials_flagged": 52,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R15",
+       "sigma": 0.0,
+       "shrunk_tokens": 4,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "prime-2562": {
+    "commit_pre": "ea2f390045885105483cc568e2976b8d547b379a",
+    "commit_post": "1d9ca92551163dfb643ae164642dc84b7e1b5553",
+    "reference": "post hoc",
+    "calibration_dropped": [],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {
+       "R13": 48,
+       "R14": 48
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R13": 48,
+       "R14": 48
+      },
+      "pre_trials_flagged": 48,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R13",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3": {
+      "pre_fail": {
+       "R13": 48,
+       "R14": 48,
+       "R17": 43
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R13": 48,
+       "R14": 48,
+       "R17": 43
+      },
+      "pre_trials_flagged": 49,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R13",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "R13": 48,
+       "R14": 48,
+       "R17": 43
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R13": 48,
+       "R14": 48,
+       "R17": 43
+      },
+      "pre_trials_flagged": 49,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R13",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "openrlhf-gspo": {
+    "commit_pre": "6eb5724f8e98603d321432c6f207ffc2e3b8455d",
+    "commit_post": "1b23ecf0b17f0842138f9a6a3216fa21baff5355",
+    "reference": "pre-freeze",
+    "calibration_dropped": [],
+    "arms": {
+     "A0": {
+      "pre_fail": {
+       "ref": 46
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 46
+      },
+      "pre_trials_flagged": 46,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A1": {
+      "pre_fail": {
+       "ref": 46
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 46
+      },
+      "pre_trials_flagged": 46,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.3,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A2": {
+      "pre_fail": {
+       "ref": 45
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 45
+      },
+      "pre_trials_flagged": 45,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3": {
+      "pre_fail": {
+       "ref": 45
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 45
+      },
+      "pre_trials_flagged": 45,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "ref": 46
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 46
+      },
+      "pre_trials_flagged": 46,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "verl-5366": {
+    "commit_pre": "cb60e7096e574948e76055b72fcf97b347aa6825",
+    "commit_post": "3671d37fe72b9d8841b242075102611940a15606",
+    "reference": "pre-freeze",
+    "calibration_dropped": [],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3": {
+      "pre_fail": {
+       "R07": 1
+      },
+      "post_fail": {
+       "R07": 1
+      },
+      "discriminating": {},
+      "pre_trials_flagged": 1,
+      "post_trials_flagged": 1,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": true
+     },
+     "A3on": {
+      "pre_fail": {
+       "R07": 1
+      },
+      "post_fail": {
+       "R07": 1
+      },
+      "discriminating": {},
+      "pre_trials_flagged": 1,
+      "post_trials_flagged": 1,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": true
+     }
+    }
+   }
+  },
+  "not_built": {
+   "nemo-rl-3882": "duplicate-prompt groups: axis not in the generator",
+   "trl-6024": "pure per-step rescaling: recorded as `scale`, never a detection"
+  },
+  "controls": {
+   "control:nemo-rl:dr-grpo (no std)": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3on": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    }
+   },
+   "control:nemo-rl:grpo-nokl/no-loo": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 6,
+     "trials": 60,
+     "fail": {
+      "R10": 6
+     }
+    },
+    "A3on": {
+     "flagged": 6,
+     "trials": 60,
+     "fail": {
+      "R10": 6
+     }
+    }
+   },
+   "control:prime-rl:grpo/ipo/token (default)": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3on": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    }
+   },
+   "control:skyrl:grpo/token_mean": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3on": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    }
+   },
+   "control:skyrl:rloo/token_mean": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3on": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    }
+   }
+  },
+  "detected": {
+   "A0": [
+    "openrlhf-gspo",
+    "skyrl-1353"
+   ],
+   "A1": [
+    "openrlhf-gspo",
+    "skyrl-1353"
+   ],
+   "A2": [
+    "openrlhf-gspo",
+    "prime-2562",
+    "skyrl-1353",
+    "transformers-ga"
+   ],
+   "A3": [
+    "openrlhf-gspo",
+    "prime-2562",
+    "skyrl-1353",
+    "skyrl-1507",
+    "slime-2457",
+    "transformers-ga"
+   ],
+   "A3on": [
+    "openrlhf-gspo",
+    "prime-2562",
+    "skyrl-1353",
+    "skyrl-1507",
+    "slime-2457",
+    "transformers-ga"
+   ]
+  },
+  "fp_bugs": {
+   "A0": [],
+   "A1": [],
+   "A2": [],
+   "A3": [
+    "verl-5366"
+   ],
+   "A3on": [
+    "verl-5366"
+   ]
+  },
+  "fp_controls": {
+   "A0": [],
+   "A1": [],
+   "A2": [],
+   "A3": [],
+   "A3on": []
+  },
+  "shrunk_tokens_A3": [
+   3,
+   3,
+   2,
+   4,
+   3,
+   3
+  ],
+  "kill": {
+   "K-A (<5 bugs built)": {
+    "built": 8,
+    "triggered": false
+   },
+   "K-B (A1 detects all of A3's, or all but one)": {
+    "A3_only": [
+     "prime-2562",
+     "skyrl-1507",
+     "slime-2457",
+     "transformers-ga"
+    ],
+    "triggered": false
+   },
+   "K-C (A3 < 60% or any unexplained FP)": {
+    "A3_rate_built": "6/8",
+    "A3_rate_incl_not_built": "6/10",
+    "fp_on_post_fix": [
+     "verl-5366"
+    ],
+    "fp_on_controls": [],
+    "control_flags_traced_to_code": [
+     "control:nemo-rl:grpo-nokl/no-loo"
+    ],
+    "triggered": true
+   },
+   "K-D (>=80% of A3 detections also on-policy)": {
+    "also_A3on": "6/6",
+    "triggered": true
+   }
+  },
+  "success": {
+   "A3 >= 80%": "6/8 built; 6/10 incl. not built",
+   "0 unexplained FP": false,
+   "median shrunk <= 8 tokens": 3.0,
+   "A1 misses >= 2 that A3 catches": 4
+  }
+ },
+ "4": {
+  "rules_version": 4,
+  "missing": [],
+  "rows": {
+   "slime-2457": {
+    "commit_pre": "d06df4d77a1fbcf7bdc48e13071cf649e670133a",
+    "commit_post": "58b0878679de339ec7844b45d884a87955a134be",
+    "reference": "pre-freeze",
+    "calibration_dropped": [
+     "R07"
+    ],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3": {
+      "pre_fail": {
+       "R15": 35,
+       "R16": 37,
+       "R17": 35
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R15": 35,
+       "R16": 37,
+       "R17": 35
+      },
+      "pre_trials_flagged": 39,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R15",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "R15": 35,
+       "R16": 37,
+       "R17": 35
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R15": 35,
+       "R16": 37,
+       "R17": 35
+      },
+      "pre_trials_flagged": 39,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R15",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "transformers-ga": {
+    "commit_pre": "transformers==4.45.2",
+    "commit_post": "transformers==4.46.0",
+    "reference": "post hoc (spec pg='nll')",
+    "calibration_dropped": [
+     "R08"
+    ],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {
+       "R12": 40
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R12": 40
+      },
+      "pre_trials_flagged": 40,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R12",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3": {
+      "pre_fail": {
+       "R12": 40,
+       "R16": 40
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R12": 40,
+       "R16": 40
+      },
+      "pre_trials_flagged": 42,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R12",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "R12": 46,
+       "R16": 46
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R12": 46,
+       "R16": 46
+      },
+      "pre_trials_flagged": 48,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R12",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "slime-2247": {
+    "commit_pre": "351e559f11a605468062feb14aded300562e6d5d",
+    "commit_post": "78156c53cce2c5733fdbddb939ebf5e029d6dbfe",
+    "reference": "pre-freeze",
+    "calibration_dropped": [
+     "R07"
+    ],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3on": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     }
+    }
+   },
+   "skyrl-1353": {
+    "commit_pre": "a91f6e52fc121ed0a4491191a2073394aa0c0f84",
+    "commit_post": "9d7bca91a505970211ec844f10bf5c072e921163",
+    "reference": "pre-freeze",
+    "calibration_dropped": [
+     "R07"
+    ],
+    "arms": {
+     "A0": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.0,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A1": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.3,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A2": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.05,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.05,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "ref": 60
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 60
+      },
+      "pre_trials_flagged": 60,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.0,
+       "shrunk_tokens": 2,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "skyrl-1507": {
+    "commit_pre": "5cf22c5cb58ddcfab054e29204a33000b2bd8a9c",
+    "commit_post": "76b718782c4bd704b1e5dd57625fe1545165b071",
+    "reference": "pre-freeze",
+    "calibration_dropped": [
+     "R07"
+    ],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3": {
+      "pre_fail": {
+       "R15": 50,
+       "R16": 27,
+       "R17": 50,
+       "R18": 50
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R15": 50,
+       "R16": 27,
+       "R17": 50,
+       "R18": 50
+      },
+      "pre_trials_flagged": 50,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R15",
+       "sigma": 0.05,
+       "shrunk_tokens": 4,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "R15": 52,
+       "R16": 28,
+       "R17": 52,
+       "R18": 52
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R15": 52,
+       "R16": 28,
+       "R17": 52,
+       "R18": 52
+      },
+      "pre_trials_flagged": 52,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R15",
+       "sigma": 0.0,
+       "shrunk_tokens": 4,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "prime-2562": {
+    "commit_pre": "ea2f390045885105483cc568e2976b8d547b379a",
+    "commit_post": "1d9ca92551163dfb643ae164642dc84b7e1b5553",
+    "reference": "post hoc",
+    "calibration_dropped": [
+     "R11"
+    ],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {
+       "R13": 48,
+       "R14": 48
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R13": 48,
+       "R14": 48
+      },
+      "pre_trials_flagged": 48,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R13",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3": {
+      "pre_fail": {
+       "R13": 48,
+       "R14": 48,
+       "R17": 43
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R13": 48,
+       "R14": 48,
+       "R17": 43
+      },
+      "pre_trials_flagged": 49,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R13",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "R13": 48,
+       "R14": 48,
+       "R17": 43
+      },
+      "post_fail": {},
+      "discriminating": {
+       "R13": 48,
+       "R14": 48,
+       "R17": 43
+      },
+      "pre_trials_flagged": 49,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "R13",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "openrlhf-gspo": {
+    "commit_pre": "6eb5724f8e98603d321432c6f207ffc2e3b8455d",
+    "commit_post": "1b23ecf0b17f0842138f9a6a3216fa21baff5355",
+    "reference": "pre-freeze",
+    "calibration_dropped": [
+     "R07"
+    ],
+    "arms": {
+     "A0": {
+      "pre_fail": {
+       "ref": 46
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 46
+      },
+      "pre_trials_flagged": 46,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A1": {
+      "pre_fail": {
+       "ref": 46
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 46
+      },
+      "pre_trials_flagged": 46,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.3,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A2": {
+      "pre_fail": {
+       "ref": 45
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 45
+      },
+      "pre_trials_flagged": 45,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3": {
+      "pre_fail": {
+       "ref": 45
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 45
+      },
+      "pre_trials_flagged": 45,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.05,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     },
+     "A3on": {
+      "pre_fail": {
+       "ref": 46
+      },
+      "post_fail": {},
+      "discriminating": {
+       "ref": 46
+      },
+      "pre_trials_flagged": 46,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "detected",
+      "false_positive": false,
+      "first": {
+       "oracle": "ref",
+       "sigma": 0.0,
+       "shrunk_tokens": 3,
+       "shrunk_episodes": 2,
+       "shrunk_sigma": 0.0
+      }
+     }
+    }
+   },
+   "verl-5366": {
+    "commit_pre": "cb60e7096e574948e76055b72fcf97b347aa6825",
+    "commit_post": "3671d37fe72b9d8841b242075102611940a15606",
+    "reference": "pre-freeze",
+    "calibration_dropped": [
+     "R07"
+    ],
+    "arms": {
+     "A0": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A1": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A2": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     },
+     "A3on": {
+      "pre_fail": {},
+      "post_fail": {},
+      "discriminating": {},
+      "pre_trials_flagged": 0,
+      "post_trials_flagged": 0,
+      "trials": 60,
+      "errors": 0,
+      "state": "missed",
+      "false_positive": false
+     }
+    }
+   }
+  },
+  "not_built": {
+   "nemo-rl-3882": "duplicate-prompt groups: axis not in the generator",
+   "trl-6024": "pure per-step rescaling: recorded as `scale`, never a detection"
+  },
+  "controls": {
+   "control:nemo-rl:dr-grpo (no std)": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3on": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    }
+   },
+   "control:nemo-rl:grpo-nokl/no-loo": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 6,
+     "trials": 60,
+     "fail": {
+      "R10": 6
+     }
+    },
+    "A3on": {
+     "flagged": 6,
+     "trials": 60,
+     "fail": {
+      "R10": 6
+     }
+    }
+   },
+   "control:prime-rl:grpo/ipo/token (default)": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3on": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    }
+   },
+   "control:skyrl:grpo/token_mean": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3on": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    }
+   },
+   "control:skyrl:rloo/token_mean": {
+    "A2": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    },
+    "A3on": {
+     "flagged": 0,
+     "trials": 60,
+     "fail": {}
+    }
+   }
+  },
+  "detected": {
+   "A0": [
+    "openrlhf-gspo",
+    "skyrl-1353"
+   ],
+   "A1": [
+    "openrlhf-gspo",
+    "skyrl-1353"
+   ],
+   "A2": [
+    "openrlhf-gspo",
+    "prime-2562",
+    "skyrl-1353",
+    "transformers-ga"
+   ],
+   "A3": [
+    "openrlhf-gspo",
+    "prime-2562",
+    "skyrl-1353",
+    "skyrl-1507",
+    "slime-2457",
+    "transformers-ga"
+   ],
+   "A3on": [
+    "openrlhf-gspo",
+    "prime-2562",
+    "skyrl-1353",
+    "skyrl-1507",
+    "slime-2457",
+    "transformers-ga"
+   ]
+  },
+  "fp_bugs": {
+   "A0": [],
+   "A1": [],
+   "A2": [],
+   "A3": [],
+   "A3on": []
+  },
+  "fp_controls": {
+   "A0": [],
+   "A1": [],
+   "A2": [],
+   "A3": [],
+   "A3on": []
+  },
+  "shrunk_tokens_A3": [
+   3,
+   3,
+   2,
+   4,
+   3,
+   3
+  ],
+  "kill": {
+   "K-A (<5 bugs built)": {
+    "built": 8,
+    "triggered": false
+   },
+   "K-B (A1 detects all of A3's, or all but one)": {
+    "A3_only": [
+     "prime-2562",
+     "skyrl-1507",
+     "slime-2457",
+     "transformers-ga"
+    ],
+    "triggered": false
+   },
+   "K-C (A3 < 60% or any unexplained FP)": {
+    "A3_rate_built": "6/8",
+    "A3_rate_incl_not_built": "6/10",
+    "fp_on_post_fix": [],
+    "fp_on_controls": [],
+    "control_flags_traced_to_code": [
+     "control:nemo-rl:grpo-nokl/no-loo"
+    ],
+    "triggered": false
+   },
+   "K-D (>=80% of A3 detections also on-policy)": {
+    "also_A3on": "6/6",
+    "triggered": true
+   }
+  },
+  "success": {
+   "A3 >= 80%": "6/8 built; 6/10 incl. not built",
+   "0 unexplained FP": true,
+   "median shrunk <= 8 tokens": 3.0,
+   "A1 misses >= 2 that A3 catches": 4
+  },
+  "held_out": {
+   "rows": {
+    "openrlhf-df78645": {
+     "fixed_side": "later",
+     "commit_pre": "cb621dbb9079ba58aa90b444e7abe6f6ce252626",
+     "commit_fixed": "c5bebd1438903c5a2d492af994275434843e3f3d",
+     "calibration_dropped": [
+      "R07"
+     ],
+     "arms": {
+      "A0": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      },
+      "A1": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      },
+      "A2": {
+       "pre_fail": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "post_fail": {},
+       "discriminating": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "pre_trials_flagged": 53,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "R12",
+        "sigma": 0.05,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0
+       }
+      },
+      "A3": {
+       "pre_fail": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "post_fail": {},
+       "discriminating": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "pre_trials_flagged": 53,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "R12",
+        "sigma": 0.05,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0,
+        "shrunk_valid": true
+       }
+      },
+      "A3on": {
+       "pre_fail": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "post_fail": {},
+       "discriminating": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "pre_trials_flagged": 53,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "R12",
+        "sigma": 0.0,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0
+       }
+      }
+     }
+    },
+    "slime-1372": {
+     "fixed_side": "post",
+     "commit_pre": "60bfe04fee2c434dbea46bb2512db2a77a0a312d",
+     "commit_fixed": "166441911f2f59428100323d95fb957a5057cec8",
+     "calibration_dropped": [
+      "R08"
+     ],
+     "arms": {
+      "A0": {
+       "pre_fail": {
+        "ref": 15
+       },
+       "post_fail": {},
+       "discriminating": {
+        "ref": 15
+       },
+       "pre_trials_flagged": 15,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "ref",
+        "sigma": 0.0,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0,
+        "shrunk_valid": false,
+        "shrunk_tokens_frozen": 2
+       }
+      },
+      "A1": {
+       "pre_fail": {
+        "ref": 15
+       },
+       "post_fail": {},
+       "discriminating": {
+        "ref": 15
+       },
+       "pre_trials_flagged": 15,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "ref",
+        "sigma": 0.05,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0,
+        "shrunk_valid": false,
+        "shrunk_tokens_frozen": 2
+       }
+      },
+      "A2": {
+       "pre_fail": {
+        "ref": 15
+       },
+       "post_fail": {},
+       "discriminating": {
+        "ref": 15
+       },
+       "pre_trials_flagged": 15,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "ref",
+        "sigma": 0.3,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0,
+        "shrunk_valid": false,
+        "shrunk_tokens_frozen": 2
+       }
+      },
+      "A3": {
+       "pre_fail": {
+        "ref": 15
+       },
+       "post_fail": {},
+       "discriminating": {
+        "ref": 15
+       },
+       "pre_trials_flagged": 15,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "ref",
+        "sigma": 0.3,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0,
+        "shrunk_valid": false,
+        "shrunk_tokens_frozen": 2
+       }
+      },
+      "A3on": {
+       "pre_fail": {
+        "ref": 15
+       },
+       "post_fail": {},
+       "discriminating": {
+        "ref": 15
+       },
+       "pre_trials_flagged": 15,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "ref",
+        "sigma": 0.0,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0,
+        "shrunk_valid": false,
+        "shrunk_tokens_frozen": 2
+       }
+      }
+     }
+    },
+    "verl-5417": {
+     "fixed_side": "post",
+     "commit_pre": "03396b02bc3888bb58b63a1a3d4463bd6f0e7ff3",
+     "commit_fixed": "b8d91ef8d9f9ac09f6c885e380f656237a1de698",
+     "calibration_dropped": [
+      "R07"
+     ],
+     "arms": {
+      "A0": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      },
+      "A1": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      },
+      "A2": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      },
+      "A3": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      },
+      "A3on": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      }
+     }
+    },
+    "skyrl-1296": {
+     "fixed_side": "post",
+     "commit_pre": "49427ac934e8103470842f23e7057da230c42ed4",
+     "commit_fixed": "bf243b8d64bf5afd0c64ccd8b6af6d2285b800be",
+     "calibration_dropped": [
+      "R07"
+     ],
+     "arms": {
+      "A0": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      },
+      "A1": {
+       "pre_fail": {},
+       "post_fail": {},
+       "discriminating": {},
+       "pre_trials_flagged": 0,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "missed",
+       "false_positive": false
+      },
+      "A2": {
+       "pre_fail": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "post_fail": {},
+       "discriminating": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "pre_trials_flagged": 53,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "R12",
+        "sigma": 0.05,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0
+       }
+      },
+      "A3": {
+       "pre_fail": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "post_fail": {},
+       "discriminating": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "pre_trials_flagged": 53,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "R12",
+        "sigma": 0.05,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0,
+        "shrunk_valid": true
+       }
+      },
+      "A3on": {
+       "pre_fail": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "post_fail": {},
+       "discriminating": {
+        "R12": 46,
+        "R13": 48,
+        "R14": 34
+       },
+       "pre_trials_flagged": 53,
+       "post_trials_flagged": 0,
+       "trials": 60,
+       "errors": 0,
+       "state": "detected",
+       "false_positive": false,
+       "first": {
+        "oracle": "R12",
+        "sigma": 0.0,
+        "shrunk_tokens": 3,
+        "shrunk_episodes": 2,
+        "shrunk_sigma": 0.0
+       }
+      }
+     }
+    }
+   },
+   "not_built": {
+    "trl-4454": "GFPO filtering inside the generation method; not buildable as a hybrid SUT"
+   },
+   "detected": {
+    "A0": [
+     "slime-1372"
+    ],
+    "A1": [
+     "slime-1372"
+    ],
+    "A2": [
+     "openrlhf-df78645",
+     "skyrl-1296",
+     "slime-1372"
+    ],
+    "A3": [
+     "openrlhf-df78645",
+     "skyrl-1296",
+     "slime-1372"
+    ],
+    "A3on": [
+     "openrlhf-df78645",
+     "skyrl-1296",
+     "slime-1372"
+    ]
+   },
+   "n_included": 5,
+   "fp_on_fixed_side": {
+    "A0": [],
+    "A1": [],
+    "A2": [],
+    "A3": [],
+    "A3on": []
+   }
+  }
+ }
+}

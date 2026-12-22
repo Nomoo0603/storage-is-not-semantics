@@ -1,0 +1,30 @@
+screen.jsonl: 0 done, 126 to run
+  20/126
+  40/126
+  60/126
+  80/126
+  100/126
+  120/126
+{"regime": ["R1", 4, 0.05], "best_clipped": {"unit": "episode", "lr": 0.05, "clip": [0.0192, 0.0256], "cal_final": 0.9990533034006756, "cal_auc": 0.9704067290243176, "cal_zero": 0.0626582364556897}, "best_noclip": {"unit": "episode", "lr": 0.02, "clip": null, "cal_final": 0.9985758701960247, "cal_auc": 0.9657783647709423, "cal_zero": 0.0}, "gap": 0.0004774332046508789, "pass": false}
+screen.jsonl: 126 done, 126 to run
+  20/126
+  40/126
+  60/126
+  80/126
+  100/126
+  120/126
+{"regime": ["R2", 4, 0.3], "best_clipped": {"unit": "episode", "lr": 0.02, "clip": [0.0048, 0.0064], "cal_final": 0.9789009829362234, "cal_auc": 0.8618660142645239, "cal_zero": 0.30260276408342174}, "best_noclip": {"unit": "episode", "lr": 0.01, "clip": null, "cal_final": 0.9778593262036641, "cal_auc": 0.8554680837773615, "cal_zero": 0.0}, "gap": 0.001041656732559293, "pass": false}
+screen.jsonl: 252 done, 126 to run
+  20/126
+  40/126
+  60/126
+  80/126
+  100/126
+=== 17:01:42 restart after container reboot at ~17:00 UTC (screen resumes from screen.jsonl; R1/R2 decision lines will be re-appended, recomputed from the same rows)
+screen.jsonl: 354 done, 0 to run
+{"regime": ["R1", 4, 0.05], "best_clipped": {"unit": "episode", "lr": 0.05, "clip": [0.0192, 0.0256], "cal_final": 0.9990533034006756, "cal_auc": 0.9704067290243176, "cal_zero": 0.0626582364556897}, "best_noclip": {"unit": "episode", "lr": 0.02, "clip": null, "cal_final": 0.9985758701960247, "cal_auc": 0.9657783647709423, "cal_zero": 0.0}, "gap": 0.0004774332046508789, "pass": false}
+screen.jsonl: 354 done, 0 to run
+{"regime": ["R2", 4, 0.3], "best_clipped": {"unit": "episode", "lr": 0.02, "clip": [0.0048, 0.0064], "cal_final": 0.9789009829362234, "cal_auc": 0.8618660142645239, "cal_zero": 0.30260276408342174}, "best_noclip": {"unit": "episode", "lr": 0.01, "clip": null, "cal_final": 0.9778593262036641, "cal_auc": 0.8554680837773615, "cal_zero": 0.0}, "gap": 0.001041656732559293, "pass": false}
+screen.jsonl: 354 done, 24 to run
+  20/24
+{"regime": ["R3", 8, 0.3], "best_clipped": {"unit": "episode", "lr": 0.02, "clip": [0.0012, 0.0016], "cal_final": 0.9939152618249257, "cal_auc": 0.8722047990167306, "cal_zero": 0.48645363086895993}, "best_noclip": {"unit": "episode", "lr": 0.005, "clip": null, "cal_final": 0.9929821292559305, "cal_auc": 0.860399965836356, "cal_zero": 0.0}, "gap": 0.0009331325689951875, "pass": false}

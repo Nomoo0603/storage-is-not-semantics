@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/raw/
+dist/
+paper/main.aux
+paper/main.log
+paper/main.out
+
+# replay checkpoints (GB-sized, regenerable)
+experiments/e4_gpt2_replay/results/ckpt/
+experiments/e6_qwen_replay/results/ckpt/
+# E7/E8 large binaries (regenerable; sizes 0.1-0.5 GB each)
+experiments/e7_batch_scaling/runs/**/sketch.f32
+experiments/e7_batch_scaling/runs/**/sums.pt
+experiments/e7_batch_scaling/runs/*.pt
+experiments/e7_batch_scaling/data/old_*.pt
+experiments/e8_online/runs/**/*.pt
+experiments/e8_online/runs/**/sketch.f32

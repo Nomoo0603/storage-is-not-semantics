@@ -1,0 +1,88 @@
+{
+ "bug": "transformers-ga",
+ "side": "post",
+ "commit": "transformers==4.46.0",
+ "multirow": true,
+ "points": {
+  "on": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "status": "na",
+    "detail": "N/A: DP not emulated for the Trainer SUT"
+   },
+   "X3": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X5": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "pass",
+    "ok": true,
+    "rel_err": {
+     "mb1": 0.0,
+     "pad": 0.0,
+     "split": 1.4055300620683322e-16
+    },
+    "na": [
+     "dp2"
+    ],
+    "L0": 1.5797926413489705
+   }
+  },
+  "off": {
+   "X1": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X2": {
+    "status": "na",
+    "detail": "N/A: DP not emulated for the Trainer SUT"
+   },
+   "X3": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X5": {
+    "ok": true,
+    "err": 0.0,
+    "scale_only": false,
+    "k": 1.0,
+    "status": "pass"
+   },
+   "X4": {
+    "status": "pass",
+    "ok": true,
+    "rel_err": {
+     "mb1": 0.0,
+     "pad": 0.0,
+     "split": 1.446756946642445e-16
+    },
+    "na": [
+     "dp2"
+    ],
+    "L0": 1.5347747625497177
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3991.78it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/user/unitprobe/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+1/128 at 17:37:00
+9/128 at 17:38:34
+17/128 at 17:40:14
+25/128 at 17:41:28
+33/128 at 17:42:38
+41/128 at 17:43:54
+49/128 at 17:45:25
+57/128 at 17:46:35
+65/128 at 17:48:42
+73/128 at 17:50:00
+81/128 at 17:51:30
+89/128 at 17:52:52
+97/128 at 17:54:19
+105/128 at 17:55:39
+113/128 at 17:57:00
+121/128 at 17:58:27
