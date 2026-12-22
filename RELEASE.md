@@ -60,7 +60,29 @@ refuses if a public file still links to an excluded one.
 4. Still not done: a run of the test suites from the tarball on a clean machine with the
    pinned framework clones (`scripts/setup.sh`, `scripts/setup_correction.sh`).
 
-## Dry run (latest: 2026-12-18 ~00:20 UTC, tarball from commit 53df618; nothing published)
+## Release check (2026-12-22, tarball from commit d6ca76f)
+```
+$ bash scripts/make_release.sh
+built dist/release/unitprobe-d6ca76f.tar.gz (533 files, excluded: OUTREACH.md)
+```
+The public copy's first release commit holds exactly these files: every blob matches commit
+d6ca76f, and only `OUTREACH.md` is missing. Checks run on the extracted tarball, with this
+project's virtualenv and no framework clones:
+
+| command (run inside the extracted tree) | raw result |
+|---|---|
+| `python -I minimal_repro.py` | `assertions passed` |
+| `python -m pytest -q tests` | `19 passed, 11 skipped in 2.17s` |
+| `python -m pytest -q tools` | `6 passed, 21 skipped in 0.08s` |
+
+Every skip is a missing framework clone (`<fw>/<framework> missing (run scripts/setup.sh)`, or
+`patched verl worktree not present`). In a checkout of the public copy's commit, with the
+pinned verl clones supplied through `VERL_PATCHED` and `VERL_ORIGINAL`, `python reproduce.py`
+exits 0: `127 passed` for the correction, every E7/E8 analysis recomputed with
+`max rel. diff vs committed 0.0e+00`, and verdicts and paper tables `identical`. A scan of the
+extracted files for credentials and email addresses found none.
+
+## Earlier dry run (2026-12-18 ~00:20 UTC, tarball from commit 53df618; nothing published)
 ```
 $ bash scripts/make_release.sh
 built dist/release/unitprobe-53df618.tar.gz (426 files, excluded: OUTREACH.md)
