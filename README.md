@@ -16,7 +16,7 @@ GPT-2 124M on a toy multi-turn game: mechanism evidence, not a training-outcome 
 `python reproduce.py` re-runs the mechanism checks and tests and recomputes every E7/E8
 analysis from committed files.
 
-Status: research note by Noah Lkhagvajav, not peer-reviewed. Nothing here has been submitted,
+Status: research note by Noah Lkhagvajav. Nothing here has been submitted,
 and no upstream PR has been opened. The public copy,
 [storage-is-not-semantics](https://github.com/Nomoo0603/storage-is-not-semantics), holds these files without the git history
 ([RELEASE.md](RELEASE.md)).

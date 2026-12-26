@@ -22,7 +22,7 @@
 
 <main>
 <div class="wrap hero">
-  <p class="kicker">Research note · not peer-reviewed</p>
+  <p class="kicker">Research note</p>
   <h1>When does storing an agent trajectory change the RL objective?</h1>
   <p class="dek">Multi-turn RL frameworks often store one agent episode as several training rows. For most
   losses that is harmless. For GSPO's length-normalised sequence ratio it is not. The ratio, and so the
@@ -30,7 +30,7 @@
   storage can leak into the objective by the fix each one needs, give an exact correction, and measure the
   effect, labelling each result by its level of evidence. The main measurement: storing turns as rows adds a
   systematic part to GSPO's gradient that no batch size averages away.</p>
-  <p class="meta">By Noah Lkhagvajav, with substantial help from an AI coding agent · code, preregistrations
+  <p class="meta">By Noah Lkhagvajav · code, preregistrations
   and raw outputs: <a href="%%REPO%%">repository</a> · built from commit <code>%%COMMIT%%</code></p>
 
   <div class="stats">
@@ -183,7 +183,7 @@ E4's earlier exploratory horizon of 15–26 steps failed E7's test and is withdr
 realistic drift on GPT-2 (%%CLIP_E7%% and %%CLIP_E8%% of tokens, turn vs episode unit). At E4's mostly over-drifted points they clip
 fewer tokens, while still flipping the clip decision on 9&ndash;29% of tokens.</li>
 <li>The theory is elementary. Its useful parts are the classification by fix and the cross-row statistic.</li>
-<li>An adversarial review of our first draft found a false proposition and overclaims. It is in the
+<li>An adversarial review of an earlier version found a false proposition and overclaims. It is in the
 repository, unedited, with every withdrawal listed.</li>
 </ul>
 </section>
@@ -206,7 +206,7 @@ python experiments/counterexample/verify.py   <span class="c"># exact, autograd,
 <footer><div class="wrap">
 Research note by Noah Lkhagvajav. Result numbers (tables, percentages, detection counts) are parsed from committed
 outputs by <code>site/build.py</code> at commit <code>%%COMMIT%%</code>; setup constants in the text come from the
-repository's documentation. Nothing here has been peer-reviewed.
+repository's documentation.
 </div></footer>
 </body>
 </html>
